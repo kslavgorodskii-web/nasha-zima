@@ -33,6 +33,15 @@ html,body{margin:0;height:100%;background:#0b0e1c;overflow:hidden;touch-action:n
 html,body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 #tasks{right:12px;top:12px;font-size:9px;line-height:1.9;background:rgba(255,248,230,.95);color:#3a2230;border:2px solid #b5653d;padding:8px 10px;border-radius:3px;display:none;transform:rotate(1.5deg);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
 #tasks b{display:block;color:#b23a48;margin-bottom:2px}#tasks .ok{color:#3b8a4a;text-decoration:line-through}
+#paint{position:absolute;inset:0;background:rgba(10,8,24,.72);display:none;align-items:center;justify-content:center;z-index:6}
+#paint .pbox{background:#f7efe2;border:4px solid #3a2230;border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:96vw;font-family:'Press Start 2P',monospace}
+#paint .pt{font-size:11px;color:#3a2230;text-align:center;line-height:1.6}
+#pcv{width:min(64vh,82vw,420px);height:min(64vh,82vw,420px);image-rendering:pixelated;background:#fff;border:3px solid #8a5a3c;touch-action:none;cursor:crosshair}
+#paint .pal{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:min(82vw,440px)}
+#paint .pal i{width:30px;height:30px;border:3px solid #3a2230;border-radius:6px;display:block;cursor:pointer}
+#paint .pal i.on{outline:3px solid #ff6b8a;outline-offset:2px}
+#paint .pbt{display:flex;gap:10px}#paint .pbt button{font-family:inherit;font-size:11px;padding:10px 14px;border:3px solid #3a2230;border-radius:8px;background:#ffd36b;color:#3a2230;cursor:pointer}
+#paint .pbt button[data-a=clear]{background:#e8e0d0}
 #card{position:absolute;inset:0;background:rgba(10,8,24,.6);display:none;align-items:center;justify-content:center;z-index:5}
 #card .cb{width:min(86vw,420px);background:#fff8ec;border:4px solid #b23a48;box-shadow:6px 6px 0 #3a2230;padding:22px 20px 18px;font-family:'Press Start 2P',monospace;color:#3a2230;text-align:center;animation:pop2 .4s}
 #card .ct{font-size:11px;color:#b23a48;margin-bottom:14px}#card .cx{font-size:11px;line-height:2}#card .cp{display:none;max-width:100%;max-height:34vh;margin:0 auto 12px;border:3px solid #3a2230;image-rendering:auto}#card .cf{font-size:9px;margin:14px 0 16px;color:#8a6a6a;text-align:right}
@@ -71,6 +80,7 @@ body.mg #hud,body.mg #menu,body.dl #menu{display:none!important}
 <button id="act"></button>
 <div id="menu" class="ui"><button id="bCh">Главы</button><button id="bMap">Карта</button></div>
 <div id="choice" class="ui"></div>
+<div id="paint"><div class="pbox"><div class="pt"></div><canvas id="pcv" width="16" height="16"></canvas><div class="pal"></div><div class="pbt"><button data-a="clear">Стереть</button><button data-a="ok">Готово ♥</button></div></div></div>
 <div id="chl"></div>
 <div id="title" class="ui">
   <h1>Наша зима</h1>
@@ -573,7 +583,7 @@ const st=Object.assign({got:[],placed:[],done:{},days:{}},JSON.parse(localStorag
 const save=()=>localStorage.setItem(SAVE,JSON.stringify(st));
 const p={x:HX+170,y:HY+300,dir:'down',fl:false,fr:0,ft:0};const bot={x:HX+130,y:HY+300,dir:'down',fl:false,fr:0,ft:0};
 let scene='title',cam={x:0,y:0},t=0;
-const NAMES=['малыш','зайка','кися','бусинка','солнышко','родная','моя девочка','Софочка'];const nm=()=>NAMES[Math.random()*NAMES.length|0];
+const NAMES=['малыш','зайка','кися','бусинка','солнышко','родная','моя девочка','Софочка'];const nm=()=>NAMES[Math.random()*NAMES.length|0];const pick=a=>a[Math.random()*a.length|0];
 
 /* ---------- речь бота ---------- */
 const bubble=document.getElementById('bubble');let bubT=0,queue=[];
@@ -799,42 +809,55 @@ const CATS=CATC.map(([a,d])=>art(14,12,c=>{px(c,3,5,8,6,a);px(c,2,1,6,5,a);px(c,
 const DOG=art(18,13,c=>{px(c,3,4,11,6,'#b07840');px(c,12,1,5,6,'#b07840');px(c,15,4,3,2,'#8a5a30');px(c,17,4,1,1,'#1a1a1a');px(c,14,2,1,1,'#1a1a1a');px(c,12,0,2,3,'#7a4a20');px(c,1,3,3,1,'#b07840');px(c,4,10,2,3,'#8a5a30');px(c,11,10,2,3,'#8a5a30');px(c,6,10,2,3,'#8a5a30');px(c,4,5,8,1,'#d8a870')});
 const LITM=art(16,30,c=>{px(c,0,0,16,30,'#b8203a');px(c,0,0,16,2,'#e04a64');px(c,2,4,12,14,'#2a1a20');for(let i=0;i<3;i++)for(let j=0;j<2;j++){px(c,3+i*4,5+j*7,3,6,'#d9d9e0');px(c,3+i*4,7+j*7,3,2,'#ffd36b')}px(c,2,20,12,4,'#ffd36b');px(c,0,28,16,2,'#6e1020');px(c,1,-0,14,1,SNOW)});
 let FUN=null;
-const FOOD={shaurma:{n:'ШАУРМА',col:'#c97a2a',dish:'Шаурма',ing:['лаваш','курица','огурчики','помидоры','соус'],extra:['ананас','мармелад','варенье']},
-  rolls:{n:'РОЛЛЫ',col:'#2b2b33',dish:'Роллы',ing:['нори','рис','лосось','сыр','огурец'],extra:['кетчуп','сгущёнка','майонез']},
-  pizza:{n:'ПИЦЦА',col:'#d8393a',dish:'Пицца',ing:['тесто','томатный соус','сыр','пепперони','грибы'],extra:['шоколад','рыбьи палочки','пельмени']}};
-const KIOSK={};Object.entries(FOOD).forEach(([k,v])=>KIOSK[k]=art(44,40,c=>{px(c,2,12,40,26,'#e8e0d0');px(c,2,12,40,2,'#ffffff');px(c,0,4,44,9,v.col);px(c,0,2,44,3,SNOW);for(let x=0;x<44;x+=8)px(c,x,13,4,3,v.col);
-  px(c,6,18,32,12,'#ffe3a0');px(c,6,18,32,2,'#fff7dc');px(c,4,30,36,3,'#9a8f84');px(c,4,36,4,4,'#5a5040');px(c,36,36,4,4,'#5a5040')}));
-let foodCD=0;
-function startFood(k){const F=FOOD[k];const order=F.ing.slice(0,3+(Math.random()<0.5?1:0));let i=0;
-  const ask=()=>{const opts=[...order.slice(i,i+1),...F.ing.filter(x=>!order.slice(0,i+1).includes(x)).slice(0,2),F.extra[Math.random()*F.extra.length|0]].sort(()=>Math.random()-0.5);
-    choiceOpen=true;chEl.innerHTML=`<div class="q">${F.dish} для кисы: ${order.map((x,j)=>j<i?'<s>'+x+'</s>':x).join(' → ')}<br>Что кладём ${i+1}-м?</div>`+opts.map(o=>`<button data-o="${o}">${o}</button>`).join('');chEl.style.display='flex';
-    chEl.querySelectorAll('button').forEach(bt=>bt.onclick=e=>{e.stopPropagation();chEl.style.display='none';choiceOpen=false;
-      if(bt.dataset.o===order[i]){sfx('pick');i++;if(i<order.length)ask();else{sfx('ok');st.hearts+=5;st.food=(st.food||0)+1;save();for(let q=0;q<10;q++)spawnW('heart');talk(`${F.dish} готова!`,'@С приятного аппетита ♥','Приятного аппетита, кись. +5 ♥')}}
-      else{sfx('no');talk(F.extra.includes(bt.dataset.o)?`${bt.dataset.o}?? В ${F.dish.toLowerCase()}? Капец хахахаха`:'Не по порядку, бьин хахахаха. Ещё разок');afterQ.unshift(ask)}})};
-  talk(`Хочешь ${F.dish.toLowerCase()}? Давай соберём по рецепту`);afterQ.push(ask)}
+/* ---------- художка ---------- */
+const PCOL=['#ffffff','#2b2f3a','#d8393a','#ff8aa8','#ffb347','#ffd36b','#7be0a0','#3f8a5a','#7fb2ff','#2f4a9a','#a87ad8','#8a5a3c'];
+const PTHEME=['котика','сердечко','ёлку','снеговика','нас двоих','Lit Energy с гранатом','собачку, которая лает на Кирюша','море в Сочи','что хочешь'];
+const PRAISE=['Капец, как красиво! Вот что значит художка','Я это в рамочку повешу, серьёзно','Ты у меня художница, я всегда знал','Хахахаха, это шедевр, без шуток','Мяу! Это лучше, чем в Эрмитаже'];
+let paintAct=null,pcol=1,pdata=null;const pEl=document.getElementById('paint'),pcv=document.getElementById('pcv'),pcx=pcv.getContext('2d');
+function pDraw(){for(let i=0;i<256;i++){pcx.fillStyle=PCOL[pdata[i]];pcx.fillRect(i%16,i/16|0,1,1)}}
+function openPaint(a){paintAct=a;choiceOpen=true;pdata=new Array(256).fill(0);const n=(st.arts||[]).length;
+  pEl.querySelector('.pt').innerHTML=`Художка ✎<br>Нарисуй ${PTHEME[n%PTHEME.length]}`;
+  const pal=pEl.querySelector('.pal');pal.innerHTML=PCOL.map((c,i)=>`<i data-c="${i}" style="background:${c}" class="${i===pcol?'on':''}"></i>`).join('');
+  pal.querySelectorAll('i').forEach(el=>el.onclick=e=>{e.stopPropagation();pcol=+el.dataset.c;pal.querySelectorAll('i').forEach(q=>q.classList.toggle('on',q===el))});
+  pDraw();pEl.style.display='flex';sfx('pick')}
+{let down=false;const at=e=>{const r=pcv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*16|0,y=(e.clientY-r.top)/r.height*16|0;if(x>=0&&x<16&&y>=0&&y<16){pdata[y*16+x]=pcol;pDraw()}};
+  pcv.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();down=true;pcv.setPointerCapture(e.pointerId);at(e)});
+  pcv.addEventListener('pointermove',e=>{if(down)at(e)});pcv.addEventListener('pointerup',()=>down=false);pcv.addEventListener('pointercancel',()=>down=false)}
+pEl.addEventListener('pointerdown',e=>e.stopPropagation());pEl.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+pEl.querySelectorAll('.pbt button').forEach(bt=>bt.onclick=e=>{e.stopPropagation();if(bt.dataset.a==='clear'){pdata.fill(0);pDraw();return}
+  const filled=pdata.filter(v=>v).length;if(filled<6){talk('Ну нарисуй хоть что-нибудь хахахаха');return}
+  pEl.style.display='none';choiceOpen=false;st.arts=st.arts||[];st.arts.push(pdata.map(v=>v.toString(16)).join(''));if(st.arts.length>8)st.arts.shift();artCv=null;
+  const first=!st.done.paint;st.done.paint=1;st.hearts=(st.hearts||0)+3;sfx('ok');for(let k=0;k<10;k++)spawn('heart',p.x,p.y-30);
+  talk('@С тадааам','@С ну как, булка?',pick(PRAISE),first?'Повешу на мольберт в спальне. Рисуй ещё, тут влезет целая выставка':'Добавил в нашу галерею на мольберте ♥');
+  const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes('paint')&&!(st.days[d]||{}).paint){st.days[d]=st.days[d]||{};st.days[d].paint=1;save();if(dayDone(d))pendingCard=d}
+  save()});
+let artCv=null;
+function drawEasel(X){const ex=X+302,ey=150;px(b,ex+4,ey+10,2,50,'#6e4a34');px(b,ex+30,ey+10,2,50,'#6e4a34');px(b,ex+17,ey+6,2,48,'#5a3a28');px(b,ex,ey+42,36,3,'#8a5a3c');
+  px(b,ex+1,ey+5,34,36,'#8a5a3c');px(b,ex+2,ey+6,32,34,'#ffffff');const A=st.arts||[];
+  if(A.length){if(!artCv){artCv=mkCanvas(16,16,c=>{const a=A[A.length-1];for(let i=0;i<256;i++){c.fillStyle=PCOL[parseInt(a[i],16)];c.fillRect(i%16,i/16|0,1,1)}})}b.drawImage(artCv,ex+2,ey+7,32,32);
+    if(A.length>1){b.font='5px "Press Start 2P"';b.fillStyle='#ffe3a0';b.textAlign='center';b.fillText('×'+A.length,ex+18,ey+54)}}
+  else{px(b,ex+12,ey+16,12,10,'#ffb3c6');px(b,ex+14,ey+14,3,3,'#ffb3c6');px(b,ex+19,ey+14,3,3,'#ffb3c6');px(b,ex+15,ey+26,6,2,'#ffb3c6')}
+  px(b,ex+36,ey+40,8,2,'#d8393a');px(b,ex+38,ey+38,2,2,'#7fb2ff')}
 function funInit(){if(FUN||!MAPS.rostov)return;const m=MAPS.rostov,P=walkPts(m),S0=m.spots;let sd=77;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const cats=[];for(let k=0;k<400&&cats.length<10;k++){const q=P[r()*P.length|0];if(q[1]<260||q[1]>3080||q[0]<120||q[0]>m.W-120)continue;if(cats.every(c=>Math.hypot(c.x-q[0],c.y-q[1])>500))cats.push({x:q[0],y:q[1],c:cats.length%CATS.length,id:cats.length})}
   const lit=[[S0.kex,-70],[S0.pgGate,110],[S0.station,150],[S0.house,-170],[S0.junior,-150],[S0.church,140]].map(([v,dx])=>({x:v.x+dx,y:v.y-2}));
-  const food=[['shaurma',S0.station,-150],['rolls',S0.astor,120],['pizza',S0.house,170]].map(([k,v,dx])=>({k,x:v.x+dx,y:v.y-13}));
-  const dogs=[S0.astor,S0.market,S0.pgGate].map((v,i)=>({x0:v.x+160,y:v.y+4,x:v.x+160,dir:1,ph:i,bark:0}));FUN={cats,lit,dogs,food}}
+  const dogs=[S0.astor,S0.market,S0.pgGate].map((v,i)=>({x0:v.x+160,y:v.y+4,x:v.x+160,dir:1,ph:i,bark:0}));FUN={cats,lit,dogs}}
 function funTick(dt){if(scene!=='world'||M.id!=='rostov'||CS||MG)return;funInit();litT=Math.max(0,litT-dt);bumpCD-=dt;litCD-=dt;
   FUN.cats.forEach(c=>{if(st.cats.includes(c.id))return;if(Math.hypot(c.x-p.x,c.y-p.y)<22){st.cats.push(c.id);save();sfx('ok');for(let k=0;k<6;k++)spawnW('heart');
-    const n=st.cats.length;say(n<10?`Мяу! Ещё одна кися (${n}/10). Но главная кися — ты ♥`:'Все 10 кись найдены! Но самая любимая кися — всё равно ты ♥',3.5);if(n===10){st.hearts+=20;save()}}});
-  FUN.lit.forEach(l=>{if(Math.hypot(l.x-p.x,l.y-p.y)<20&&litCD<=0){litCD=4;if(litT>0)return;if(st.hearts>=5){st.hearts-=5;save();litT=25;sfx('reward');say('Lit Energy с гранатом! Полетели ⚡ (−5 ♥)',3)}else say('Lit Energy стоит 5 ♥ — собирай сердечки',2.5)}});
-  foodCD-=dt;FUN.food.forEach(o=>{if(Math.hypot(o.x-p.x,o.y-p.y)<24&&foodCD<=0&&!dCur&&!choiceOpen&&!busy){foodCD=12;startFood(o.k)}});
+    const n=st.cats.length;if(n===1||n===10)talk('@С мяяяу ♥');say(n<10?`Мяу! Ещё одна кися (${n}/10). Но главная кися — ты ♥`:'Все 10 кись найдены! Но самая любимая кися — всё равно ты ♥',3.5);if(n===10){st.hearts+=20;save()}}});
+  FUN.lit.forEach(l=>{if(Math.hypot(l.x-p.x,l.y-p.y)<20&&litCD<=0){litCD=4;if(litT>0)return;if(st.hearts>=5){st.hearts-=5;save();litT=25;sfx('reward');if(!st.litOnce){st.litOnce=1;save();talk('@С ураааа, лит с гранатом!')}say('Lit Energy с гранатом! Полетели ⚡ (−5 ♥)',3)}else say('Lit Energy стоит 5 ♥ — собирай сердечки',2.5)}});
   FUN.dogs.forEach(d=>{d.x+=d.dir*22*dt;if(Math.abs(d.x-d.x0)>90)d.dir*=-1;d.bark=Math.max(0,d.bark-dt);
     if(Math.hypot(d.x-bot.x,d.y-bot.y)<46&&d.bark<=0){d.bark=6;sfx('no');st.dogs=(st.dogs||0)+1;save();say(st.dogs===1?'На меня все собаки лают и не дружат со мной хахахаха':['Ну вот опять','За что они меня так','Гав тебе тоже','Кись, спасай'][st.dogs%4],2.6)}})}
 function funDraw(ds){if(!FUN||M.id!=='rostov')return;const vis=(x,y)=>x>cam.x-40&&x<cam.x+VW+40&&y>cam.y-40&&y<cam.y+VH+60;
   FUN.cats.forEach(c=>{if(!vis(c.x,c.y))return;const img=CATS[c.c],got=st.cats.includes(c.id);ds.push({y:c.y,f:()=>{const x=Math.round(c.x-7-cam.x),y=Math.round(c.y-12-cam.y);b.drawImage(img,x,y);if(!got&&(t*1.3+c.id)%3<0.5){b.font='5px "Press Start 2P"';b.fillStyle='#fff';b.textAlign='center';b.fillText('мяу',x+7,y-4)}}})});
   FUN.lit.forEach(l=>{if(!vis(l.x,l.y))return;ds.push({y:l.y,f:()=>{const x=Math.round(l.x-8-cam.x),y=Math.round(l.y-30-cam.y);b.drawImage(LITM,x,y);b.font='5px "Press Start 2P"';b.fillStyle='#fff';b.textAlign='center';b.fillText('LIT',x+8,y+23)}})});
-  FUN.food.forEach(o=>{if(!vis(o.x,o.y))return;ds.push({y:o.y,f:()=>{const img=KIOSK[o.k],x=Math.round(o.x-22-cam.x),y=Math.round(o.y-40-cam.y);b.drawImage(img,x,y);b.font='5px "Press Start 2P"';b.fillStyle='#fff';b.textAlign='center';b.fillText(FOOD[o.k].n,x+22,y+9)}})});
   FUN.dogs.forEach(d=>{if(!vis(d.x,d.y))return;ds.push({y:d.y,f:()=>{const x=Math.round(d.x-9-cam.x),y=Math.round(d.y-13-cam.y+((t*8|0)%2));if(d.dir<0){b.save();b.translate(x+18,y);b.scale(-1,1);b.drawImage(DOG,0,0);b.restore()}else b.drawImage(DOG,x,y);if(d.bark>4.5){b.font='5px "Press Start 2P"';b.fillStyle='#fff';b.textAlign='center';b.fillText('ГАВ!',x+9,y-4)}}})})}
 const QOK=['Правильно! Умница моя ♥','Помнишь! Я горжусь тобой ♥','Вот это память хахахаха ♥','Да! Ты лучшая ♥'],QNO=['Неа хахахаха. Подумай ещё','Мимо, малыш. Попробуй ещё разок','Эээ, как так хахахаха. Ещё раз','Не-а. Я в тебя верю, давай ещё'];
 function askQuiz(q){const o=q.opts.map((t0,i)=>[t0,i]).sort(()=>Math.random()-0.5);choiceOpen=true;
   chEl.innerHTML=`<div class="q">Помнишь? ${q.q}</div>`+o.map(([t0,i])=>`<button data-i="${i}">${t0}</button>`).join('');chEl.style.display='flex';
   chEl.querySelectorAll('button').forEach(bt=>bt.onclick=e=>{e.stopPropagation();chEl.style.display='none';choiceOpen=false;
     if(+bt.dataset.i===q.a){sfx('ok');st.hearts+=3;save();for(let k=0;k<10;k++)spawnW('heart');talk(pick(['@С ураааа','@С помню, булка хахахаха','@С мяу, это легко','@С умммм… да!']),QOK[Math.random()*QOK.length|0],...(q.ok||[]))}
-    else{sfx('no');talk(pick(['@С бьин','@С капец','@С ой']),QNO[Math.random()*QNO.length|0]);afterQ.unshift(()=>askQuiz(q))}})}
+    else{sfx('no');talk(pick(['@С бьин','@С капец','@С ой, булка, не помню']),QNO[Math.random()*QNO.length|0]);afterQ.unshift(()=>askQuiz(q))}})}
 const chEl=document.getElementById('choice');
 function askChoice(c){choiceOpen=true;chEl.innerHTML=`<div class="q">${c.q}</div>`+c.opts.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('');chEl.style.display='flex';
   chEl.querySelectorAll('button').forEach(bt=>bt.onclick=e=>{e.stopPropagation();chEl.style.display='none';choiceOpen=false;talk(...c.opts[+bt.dataset.i][1])})}
@@ -968,7 +991,7 @@ function renderWorld(){
   if(M.id==='rostov'&&Math.random()<0.15)smoke.push({x:HX+254+Math.random()*8,y:HY,a:1});
   smoke.forEach(s=>{s.y-=0.35;s.x+=Math.sin(s.y/8)*0.3;s.a-=0.006;b.fillStyle=`rgba(220,226,240,${Math.max(0,s.a)*0.6})`;b.fillRect(Math.round(s.x-cam.x),Math.round(s.y-cam.y),3,3)});
   for(let i=smoke.length-1;i>=0;i--)if(smoke[i].a<=0)smoke.splice(i,1);
-  const ls=lights.filter(o=>o.x>cam.x-90&&o.x<cam.x+VW+90&&o.y>cam.y-90&&o.y<cam.y+VH+90);if(M.cars)M.cars.forEach(c=>{const fx=c.h?c.x+c.dir*36:c.x,fy=c.h?c.y-12:c.y+(c.dir>0?0:-30);if(fx>cam.x-60&&fx<cam.x+VW+60&&fy>cam.y-60&&fy<cam.y+VH+60)ls.push({x:fx+(c.h?c.dir*14:0),y:fy+(c.h?0:c.dir*10),r:30,col:'rgba(255,240,190,.25)'})});{const sp=stepPos(curStep());if(sp)ls.push({x:sp.x,y:sp.y-10,r:30,col:'rgba(255,240,180,.3)'})}if(FUN&&M.id==='rostov')FUN.food.concat(FUN.lit).forEach(o=>{if(Math.abs(o.x-cam.x-VW/2)<VW&&Math.abs(o.y-cam.y-VH/2)<VH)ls.push({x:o.x,y:o.y-20,r:40,col:'rgba(255,200,140,.25)'})});trail.forEach(h=>{if(Math.abs(h.x-cam.x-VW/2)<VW&&Math.abs(h.y-cam.y-VH/2)<VH)ls.push({x:h.x,y:h.y-12,r:26,col:'rgba(255,110,150,.35)'})});ls.push({x:p.x,y:p.y-20,r:40,col:'rgba(0,0,0,0)'},{x:bot.x,y:bot.y-20,r:36,col:'rgba(0,0,0,0)'});
+  const ls=lights.filter(o=>o.x>cam.x-90&&o.x<cam.x+VW+90&&o.y>cam.y-90&&o.y<cam.y+VH+90);if(M.cars)M.cars.forEach(c=>{const fx=c.h?c.x+c.dir*36:c.x,fy=c.h?c.y-12:c.y+(c.dir>0?0:-30);if(fx>cam.x-60&&fx<cam.x+VW+60&&fy>cam.y-60&&fy<cam.y+VH+60)ls.push({x:fx+(c.h?c.dir*14:0),y:fy+(c.h?0:c.dir*10),r:30,col:'rgba(255,240,190,.25)'})});{const sp=stepPos(curStep());if(sp)ls.push({x:sp.x,y:sp.y-10,r:30,col:'rgba(255,240,180,.3)'})}trail.forEach(h=>{if(Math.abs(h.x-cam.x-VW/2)<VW&&Math.abs(h.y-cam.y-VH/2)<VH)ls.push({x:h.x,y:h.y-12,r:26,col:'rgba(255,110,150,.35)'})});ls.push({x:p.x,y:p.y-20,r:40,col:'rgba(0,0,0,0)'},{x:bot.x,y:bot.y-20,r:36,col:'rgba(0,0,0,0)'});
   lightLayer(M.id==='sochi'?0.35:0.55,ls);
 }
 /* ---------- дом: 4 комнаты ---------- */
@@ -976,8 +999,7 @@ const LX=360,BX=840,WX=1200,IW=1500,DOORX=LX+240;
 const ROOMS=[[0,LX],[LX,BX],[BX,WX],[WX,IW]],RNAME=['Кухня','Гостиная','Спальня','Ванная'];let rIdx=1,fadeA=0;const roomAt=x=>x<LX?0:x<BX?1:x<WX?2:3;
 const RS=[{x:LX+30,y:70,w:100,h:118,tree:1},{x:LX+385,y:60,w:80,h:96},{x:148,y:198,w:84,h:16},{x:LX+292,y:236,w:76,h:20},{x:BX+40,y:140,w:112,h:52},{x:WX+178,y:140,w:94,h:32}];
 [LX,BX,WX].forEach(x=>{RS.push({x:x-4,y:140,w:8,h:44},{x:x-4,y:230,w:8,h:40})});
-const roomSolids=()=>RS.filter(r=>!r.tree||st.placed.includes('tree'));
-const pick=a=>a[Math.random()*a.length|0];
+RS.push({x:BX+306,y:192,w:26,h:8});const roomSolids=()=>RS.filter(r=>!r.tree||st.placed.includes('tree'));
 const ACTS=[
  {id:'sink',x:95,y:156,mx:95,my:96,label:'Помыть посуду',fx:2.5,lines:()=>['Давай я мою, а ты вытираешь','Вот так. Чистота ♥']},
  {id:'stove',x:182,y:156,mx:182,my:94,label:'Сварить какао',fx:3,lines:()=>[`Какао с зефирками для моей ${pick(['кисы','малышки','родной'])}`,'Осторожно, горячее! Поставлю на стол']},
@@ -986,7 +1008,7 @@ const ACTS=[
  {id:'plant',x:LX+143,y:156,mx:LX+143,my:100,label:'Полить цветок',fx:2.5,lines:()=>['Цветочек тоже хочет пить','Смотри, распустился! Как ты, когда улыбаешься']},
  {id:'fire',x:LX+447,y:174,mx:LX+426,my:88,label:'Разжечь камин',fx:2,lines:()=>['Сейчас разожгу','Иди погрей руки. Они у тебя вечно ледяные']},
  {id:'sofa',x:LX+330,y:226,mx:LX+330,my:206,label:'Посидеть вместе',fx:6,pose:'sofa',lines:()=>['Иди ко мне','Вот бы так весь вечер… Только мы вдвоём']},
- {id:'movie',x:LX+235,y:226,mx:LX+235,my:150,label:'Кино с чипсиками',fx:9,pose:'sofa',lines:()=>['@С под фильм чипсики тема','Тема! Я взял твои любимые','Только не засыпай на середине хахахаха','…','Ну вот, уснула. Укрою тебя пледом ♥']},
+ {id:'paint',x:BX+300,y:206,mx:BX+318,my:150,label:'Порисовать (художка)',fx:1,lines:()=>[]},
  {id:'cat',x:BX+284,y:190,mx:BX+284,my:134,label:'Погладить котика',fx:3,lines:()=>['Смотри, какой соня','Мяу! Он говорит, что тоже тебя любит']},
  {id:'lights',x:BX+172,y:156,mx:BX+172,my:84,label:'Включить гирлянду',fx:1.5,lines:()=>['Щёлк!','Теперь как в сказке, правда?']},
  {id:'music',x:BX+225,y:156,mx:BX+225,my:92,label:'Поставить пластинку',fx:2,toggle:1,lines:()=>['Наша музыка ♪','Потом потанцуем?']},
@@ -1000,7 +1022,7 @@ const DAYS=[
  ['sink','plant','cat','Доброе утро, Софочка ♥ Второй день без тебя, капец как тяжело. Котик за тобой присмотрит, а я издалека, но всё равно рядом'],
  ['lights','music','bed','Помнишь 10 марта 2025? Я попросил у тебя умные часы на урок перевода. Вот с этого всё и началось, бусинка'],
  ['wash','bath','fridge','Сегодня 27-е, наше число. 27 марта ровно в 00:00 я написал тебе «твой любимый». С тех пор так и есть'],
- ['fire','movie','music','День заботы о себе: ванна с пеной, вкусняшки и никаких грустных мыслей. Ты это заслужила, моя девочка'],
+ ['fire','paint','music','День заботы о себе: ванна с пеной, вкусняшки и никаких грустных мыслей. Ты это заслужила, моя девочка'],
  ['stove','table','cat','11 лет в одной гимназии, в параллельных классах. 11 лет я ходил мимо самой красивой девочки. Больше мимо не прохожу'],
  ['plant','lights','fridge','Знаю, ты не любишь Новый год. Пусть он будет просто нашим вечером: гирлянда, музыка и я рядом, хоть и через экран'],
  ['fire','music','sofa','С Новым годом, моя родная. Прости, что я опять уехал. В этом году я любил тебя бесконечно сильно, в следующем буду ещё сильнее'],
@@ -1008,7 +1030,7 @@ const DAYS=[
  ['wash','bath','music','Мы написали друг другу 326 213 сообщений. «Люблю» там почти 11 400 раз. И мне всё равно мало'],
  ['sink','table','plant','Половина пути позади. Держись, кись, я уже скоро. Ути моя умничка, ты так хорошо держишься'],
  ['fridge','lights','sofa','Помнишь, как ты ехала на поезде на игру ради гранта? Ты была такая смелая. Я горжусь тобой каждый день'],
- ['music','movie','lights','Потанцуем? Включай музыку. Когда вернусь, мы наконец снимем наш тикток'],
+ ['paint','sofa','lights','Потанцуем? Включай музыку. Когда вернусь, мы наконец снимем наш тикток'],
  ['stove','table','music','Сегодня можно ничего не делать, просто погрейся и отдохни. Я написал тебе «умничка» почти 5 000 раз, и каждый раз по делу'],
  ['plant','bath','lights','30 марта 2025 ты первая сказала «люблю тебя», утром. Я весь день ходил счастливый, а вечером сказал в ответ'],
  ['sofa','cat','fire','Последние дни тянутся дольше всех. Но мы справимся, вместе. Ты моё солнышко'],
@@ -1047,18 +1069,18 @@ function setMusic(on){musicOn=on;if(!on)return;try{actx=actx||new(window.AudioCo
       g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+0.05)});
     i++;setTimeout(tick,320)};tick()}
 function doAct(a){
+  if(a.id==='paint'){openPaint(a);return}
   if(a.need&&!st.done[a.need]){talk(a.needLine);return}
   const first=!st.done[a.id];
   if(a.toggle){if(musicOn){setMusic(false);say('Тишина… тоже хорошо',2.5);return}setMusic(true)}
   st.done[a.id]=1;save();fx[a.id]=a.fx;
   if(a.pose){pose={id:a.pose,t:a.fx,back:{x:a.x,y:a.y}};
-    if(a.id==='movie'){fx.movie=a.fx}
     if(a.pose==='sofa'){p.x=LX+318;p.y=240;bot.x=LX+343;bot.y=240;p.dir=bot.dir='down';p.fr=bot.fr=0}}
   talk(...a.lines());
   const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes(a.id)&&!(st.days[d]||{})[a.id]){st.days[d]=st.days[d]||{};st.days[d][a.id]=1;save();if(dayDone(d))pendingCard=d}}
 function roomTick(dt,v){
   st.got.forEach(id=>{if(st.placed.includes(id))return;const s=SLOTS[id];if(Math.hypot(p.x-s.x,p.y-s.y)<18){st.placed.push(id);save();hud();
-    if(st.placed.length===ITEMS.length){talk('Смотри, как стало красиво…',`Ёлка, гирлянда, подарки — это наш Новый год, ${nm()}. Только наш`,'А теперь давай сделаем дом ещё уютнее ♥');chapter('Глава 3<br>Дни до встречи ♥',5);talk('Теперь каждый день здесь будут три маленьких дела','Сделаешь все три — получишь открытку от меня. Записка в углу подскажет ♥')}
+    if(st.placed.length===ITEMS.length){talk('@С капец, как красиво… ураааа','Смотри, как стало красиво…',`Ёлка, гирлянда, подарки — это наш Новый год, ${nm()}. Только наш`,'А теперь давай сделаем дом ещё уютнее ♥');chapter('Глава 3<br>Дни до встречи ♥',5);talk('Теперь каждый день здесь будут три маленьких дела','Сделаешь все три — получишь открытку от меня. Записка в углу подскажет ♥')}
     else say(['Красиво!','Так уютнее, правда?','Тебе идёт уют, '+nm(),'Ещё чуть-чуть, и будет сказка'][st.placed.length%4])}});
   for(const k in fx)if(fx[k]>0&&!dCur)fx[k]-=dt;
   if(pendingCard!==null&&!dCur&&!pose&&!cardOpen){openCard(pendingCard);pendingCard=null}
@@ -1123,7 +1145,7 @@ function drawBedroom(){const X=BX;
   ob(b,X+36,84,118,58,'#6e4a34');px(b,X+38,80,114,6,'#7e5a40');px(b,X+42,88,106,3,'#5a3a28');
   const on=!!st.done.lights;for(let x=X+30;x<X+172;x++){const y=62+Math.round(Math.sin((x-X)/12)*4);px(b,x,y,1,1,'#3a3040');if((x-X)%10===0)px(b,x-1,y+1,3,3,on?(((x-X)/10+Math.floor(t*1.5))%3?'#ffd98a':'#ffb3c6'):'#5a5a6a')}
   ob(b,X+40,120,110,70,'#f2ece2');px(b,X+46,122,44,15,'#ffffff');px(b,X+46,134,44,3,'#e0dcd4');px(b,X+96,122,44,15,'#ffffff');px(b,X+96,134,44,3,'#e0dcd4');
-  drawPlaid(X);
+  drawPlaid(X);drawEasel(X);
   ob(b,X+158,112,28,28,'#7a5038');px(b,X+160,124,24,2,'#5a3a28');px(b,X+170,102,6,10,'#d9c27a');ob(b,X+163,92,20,10,on?'#ffd27a':'#e8c88a');px(b,X+163,92,20,2,'#f6e2b0');
   ob(b,X+196,108,62,32,'#8a5a3c');px(b,X+196,122,62,1,'#6e4a34');px(b,X+224,112,6,2,'#d9c27a');px(b,X+224,128,6,2,'#d9c27a');
   ob(b,X+204,98,42,10,'#2a2a30');px(b,X+210,99,20,7,'#111');px(b,X+218,101,4,3,musicOn&&(Math.floor(t*6)%2)?'#f28aa0':'#d8393a');px(b,X+236,96,2,6,'#b0b7c0');px(b,X+232,100,6,2,'#b0b7c0');
@@ -1187,9 +1209,6 @@ function renderRoom(){
   st.got.forEach(id=>{if(has(id))return;const s=SLOTS[id];const a=0.5+Math.sin(t*4)*0.3;b.globalAlpha=a;b.drawImage(ICON[id],s.x-8,s.y-24);b.globalAlpha=1;
     b.fillStyle=`rgba(255,230,160,${a})`;for(let i=0;i<20;i+=4){b.fillRect(s.x-10+i,s.y-2,2,1);b.fillRect(s.x-10+i,s.y+4,2,1)}});
   if(!pose)todayLeft().forEach(a=>{const k=(Math.sin(t*5+a.x)+1)/2,yy=a.my-6;b.fillStyle=`rgba(255,236,170,${0.4+k*0.6})`;b.fillRect(a.mx,yy-2,1,5);b.fillRect(a.mx-2,yy,5,1)});
-  if(fx.movie>0){const x0=LX+276,y0=30,wd=110,h=70;px(b,x0-4,y0-6,wd+8,4,'#3a3f4c');px(b,x0,y0-2,wd,h+2,'#e8e8ee');const k=(t*0.7|0)%4,cols=[['#2a4a7a','#e8b860','#8a3a3a'],['#1a2a3a','#7ab0d8','#f0e0c0'],['#3a2a4a','#d87a9a','#ffd36b'],['#203a2a','#6ab07a','#e8e8ee']][k];
-    px(b,x0+2,y0,wd-4,h-2,cols[0]);px(b,x0+2,y0+h-22,wd-4,20,cols[1]);px(b,x0+20+((t*14)%50|0),y0+20,14,22,cols[2]);px(b,x0+60,y0+14,10,28,'#1a1a22');px(b,x0+2,y0,wd-4,1,'rgba(255,255,255,.4)');
-    px(b,LX+322,226,14,8,'#d8b040');px(b,LX+323,224,12,3,'#f0d070');for(let i=0;i<5;i++)px(b,LX+324+i*2,222+(i%2),2,2,'#ffe08a')}
   if(pose&&pose.id==='bed'){const H=HER.down[0][1],M=HIM.down[0][1];b.drawImage(H,0,0,H.width,20,BX+56,116,H.width,20);b.drawImage(M,0,0,M.width,20,BX+100,116,M.width,20);drawPlaid(BX)}
   else{const ds=[[p.y,()=>drawHer(p.x,p.y)],[bot.y,()=>drawBot(bot.x,bot.y)],[250,()=>drawSofa(false)]];ds.sort((a,c)=>a[0]-c[0]).forEach(d=>d[1]())}
   drawParts();
@@ -1197,7 +1216,6 @@ function renderRoom(){
     {x:BX+275,y:66,r:60,col:'rgba(140,170,255,.15)'},{x:BX+172,y:98,r:st.done.lights?120:45,col:'rgba(255,190,120,.25)'},{x:WX+140,y:60,r:130,col:'rgba(200,230,255,.12)'}];
   if(st.done.lights)ls.push({x:BX+100,y:66,r:110,col:'rgba(255,170,190,.18)'});
   if(has('tree'))ls.push({x:LX+70,y:140,r:90,col:'rgba(255,200,120,.25)'});if(has('garland'))ls.push({x:LX+240,y:30,r:120,col:'rgba(255,180,140,.12)'});
-  if(fx.movie>0)ls.push({x:LX+331,y:64,r:120,col:`rgba(140,180,255,${0.25+Math.sin(t*9)*0.06})`});
   if(n===ITEMS.length||st.done.fire)ls.push({x:LX+426,y:120,r:110,col:'rgba(255,150,60,.35)'});
   if(fx.fridge>0)ls.push({x:282,y:90,r:60,col:'rgba(255,250,210,.25)'});
   b.restore();lightLayer(Math.max(0.08,0.6-n*0.05-daysDoneN()*0.02),ls)}

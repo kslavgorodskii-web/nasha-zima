@@ -1016,9 +1016,13 @@ const actBtn=document.getElementById('act');let actTxt='';actBtn.addEventListene
 const carBox=c=>c.h?{x:c.x-35,y:c.y-15,w:70,h:17}:{x:c.x-15,y:c.y-28,w:30,h:30};
 const inBox=(x,y,r)=>x+5>r.x&&x-5<r.x+r.w&&y>r.y&&y-5<r.y+r.h;
 const hit=(x,y,rs)=>rs.some(r=>x+5>r.x&&x-5<r.x+r.w&&y>r.y&&y-5<r.y+r.h)||(scene==='world'&&M&&M.cars&&M.cars.some(c=>{const r=carBox(c);if(inBox(p.x,p.y,r))return false;return inBox(x,y,r)}));
+/* светофоры: по очереди едут то вдоль, то поперёк, между ними пауза, чтобы перекрёсток освободился */
+function redLight(c,r){const G=M.geo;if(!G)return false;const ph=(t%14),green=c.h?ph<5.5:(ph>=7&&ph<12.5);if(green)return false;const k=G.S;
+  if(c.h){const f=c.dir>0?r.x+r.w:r.x;return G.VR.some(([n,x0,x1])=>{const a=x0*k,b2=x1*k;return c.dir>0?(f<=a+2&&a-f<22):(f>=b2-2&&f-b2<22)})}
+  const f=c.dir>0?r.y+r.h:r.y;return G.HR.some(([n,y0,y1])=>{const a=y0*k,b2=y1*k;return c.dir>0?(f<=a+2&&a-f<22):(f>=b2-2&&f-b2<22)})}
 let honkCD=0;function carsTick(dt){if(!M.cars)return;honkCD-=dt;M.cars.forEach(c=>{const r=carBox(c),pad=26;let ax,ay,aw,ah;
   if(c.h){aw=pad;ah=r.h+6;ax=c.dir>0?r.x+r.w:r.x-pad;ay=r.y-3}else{aw=r.w;ah=pad;ax=r.x;ay=c.dir>0?r.y+r.h:r.y-pad}
-  const blk=[p,bot].some(o=>o.x+5>ax-4&&o.x-5<ax+aw+4&&o.y>ay-4&&o.y-5<ay+ah+4)||M.cars.some(o=>{if(o===c)return false;const q=carBox(o);return q.x<ax+aw&&q.x+q.w>ax&&q.y<ay+ah&&q.y+q.h>ay});
+  const blk=[p,bot].some(o=>o.x+5>ax-4&&o.x-5<ax+aw+4&&o.y>ay-4&&o.y-5<ay+ah+4)||M.cars.some(o=>{if(o===c||o.h!==c.h||o.dir!==c.dir||(c.h?Math.abs(o.y-c.y):Math.abs(o.x-c.x))>8)return false;const q=carBox(o);return q.x<ax+aw&&q.x+q.w>ax&&q.y<ay+ah&&q.y+q.h>ay})||redLight(c,r);
   if(blk&&c.v>5&&honkCD<=0&&Math.hypot(p.x-c.x,p.y-c.y)<60){honkCD=8;say('Осторожно, машина!',2)}
   c.v+=((blk?0:c.sp)-c.v)*Math.min(1,dt*(blk?8:1.5));if(c.h){c.x+=c.dir*c.v*dt;if(c.x>M.W+80)c.x=-80;if(c.x<-80)c.x=M.W+80}else{c.y+=c.dir*c.v*dt;const ym=c.ymax||M.H;if(c.y>ym+40)c.y=-40;if(c.y<-40)c.y=ym+40}})}
 function move(dt){

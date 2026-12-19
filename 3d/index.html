@@ -543,11 +543,11 @@ function buildRostov(){const S=2,LW=3740,LH=1700,W=LW*S,H=LH*S;const m=newMap('r
     if(j===3&&i===10){px(w,ix0,iy0,ix1-ix0,iy1-iy0,'#d3d9e5');for(let x=ix0;x<ix1;x+=12)px(w,x,iy0,1,iy1-iy0,'#c2c9d6');for(let y=iy0;y<iy1;y+=12)px(w,ix0,y,ix1-ix0,1,'#c2c9d6');const cx=(ix0+ix1)>>1;px(w,cx-120,iy0+4,240,66,'#f2f0ea');px(w,cx-120,iy0+4,50,74,'#dfe3ec');px(w,cx+70,iy0+4,50,74,'#dfe3ec');px(w,cx-50,iy0+30,100,36,'#8fb0d0');txt(w,'ТЕАТР',cx,iy0+18,'#3a2a24',8);
       sol.push({x:cx-122,y:iy0,w:244,h:78},{x:cx-27,y:iy0+110,w:54,h:22});sp.theatre={x:cx,y:iy0+92};[-150,-80,80,150].forEach(d=>[104,146].forEach(y=>{props.push({img:LAMP,x:cx+d,y:iy0+y});lights.push({x:cx+d,y:iy0+y-40,r:50})}));return}
     if(j===1&&i===1){roofFill(ix0,iy0,ix1-ix0,iy1-iy0);const ky=iy1-74,sy=iy1-138,ay=iy1-164;
-      w.drawImage(kexArt(),350,ky);lights.push({x:378,y:ky+44,r:40},{x:420,y:ky+52,r:30});
-      const sc=schoolArt();w.drawImage(sc.cv,444,sy);txt(w,'СТАРШАЯ ГИМНАЗИЯ · 10–11',568,sy-8,'#fff3cf',6);sc.ws.forEach(([x,y])=>lights.push({x:444+x,y:sy+y,r:30}));
-      w.drawImage(astorArt(),696,ay);lights.push({x:774,y:ay+142,r:56},{x:740,y:ay+62,r:40},{x:810,y:ay+62,r:40});
-      sol.push({x:350,y:iy0,w:502,h:iy1-iy0-3});sp.kex={x:395,y:iy1+8};sp.senior={x:568,y:iy1+8};sp.astor={x:774,y:iy1+8};
-      txt(w,'КЕКС',395,ky+14,'#b04060',6);txt(w,'АСТОР',774,ay+52,'#fff',8);return}
+      /* слева направо: Астор, Кекс, старшая гимназия */w.drawImage(kexArt(),510,ky);lights.push({x:538,y:ky+44,r:40},{x:580,y:ky+52,r:30});
+      const sc=schoolArt();w.drawImage(sc.cv,604,sy);txt(w,'СТАРШАЯ ГИМНАЗИЯ · 10–11',728,sy-8,'#fff3cf',6);sc.ws.forEach(([x,y])=>lights.push({x:604+x,y:sy+y,r:30}));
+      w.drawImage(astorArt(),350,ay);lights.push({x:428,y:ay+142,r:56},{x:394,y:ay+62,r:40},{x:464,y:ay+62,r:40});
+      sol.push({x:350,y:iy0,w:502,h:iy1-iy0-3});sp.kex={x:555,y:iy1+8};sp.senior={x:728,y:iy1+8};sp.astor={x:428,y:iy1+8};
+      txt(w,'КЕКС',555,ky+14,'#b04060',6);txt(w,'АСТОР',428,ay+52,'#fff',8);return}
     if(j===7&&i===2){roofFill(ix0,iy0,ix1-ix0,iy1-iy0);const sx=ix0+27,sy=iy1-138;
       const sc=schoolArt();w.drawImage(sc.cv,sx,sy);txt(w,'МЛАДШАЯ ГИМНАЗИЯ · ВРУЧЕНИЕ',sx+124,sy-8,'#fff3cf',6);sc.ws.forEach(([x,y])=>lights.push({x:sx+x,y:sy+y,r:30}));sol.push({x:sx,y:iy0,w:248,h:iy1-iy0-3});sp.junior={x:sx+124,y:iy1+8};return}
     if(j===3&&i===0){roofFill(ix0,iy0,ix1-ix0,iy1-iy0);const sy=iy1-150;w.drawImage(stationArt(),15,sy);sol.push({x:ix0,y:iy0,w:ix1-ix0,h:iy1-iy0-3});
@@ -672,7 +672,7 @@ const CH=[
   {txt:'Дойди до младшей гимназии на Тургеневской',at:'junior',cut:'grad',mini0:'gaze',banner:'Июнь 2024<br>вручение аттестатов',
    talk:['Тогда я тебя по-настоящему увидел','И подумал: да куда мне к ней лезть'],
    choice:{q:'Подойти к ней?',opts:[['Подойти',['А я так и не подошёл. Зато теперь хожу хвостиком ♥']],['Пройти мимо',['Вот и я прошёл мимо. Больше так не делаю']]]}},
-  {txt:'Иди к старшей гимназии у Астора',at:'senior',banner:'10–11 класс',
+  {txt:'Иди к старшей гимназии',at:'senior',banner:'10–11 класс',
    talk:['Старшая гимназия, 10 и 11 класс. Мы в параллельных','11 лет рядом, и ни разу нормально не поговорили'],quiz:{q:'Сколько лет мы учились в одной гимназии?',opts:['11 лет','5 лет','3 года'],a:0,ok:['Зато теперь не замолкаем']},reward:['star']}]},
  {n:'«У меня даже пенала нет»',steps:[
   {txt:'Подойди к старшей гимназии',at:'senior',cut:'chat909',
@@ -970,7 +970,7 @@ function drawEasel(X){const ex=X+302,ey=150;px(b,ex+4,ey+10,2,50,'#6e4a34');px(b
 function funInit(){if(FUN||!MAPS.rostov)return;const m=MAPS.rostov,P=walkPts(m),S0=m.spots;let sd=77;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const cats=[];for(let k=0;k<400&&cats.length<10;k++){const q=P[r()*P.length|0];if(q[1]<260||q[1]>3080||q[0]<120||q[0]>m.W-120)continue;if(cats.every(c=>Math.hypot(c.x-q[0],c.y-q[1])>500))cats.push({x:q[0],y:q[1],c:cats.length%CATS.length,id:cats.length})}
   const lit=[[S0.kex,-70],[S0.pgGate,110],[S0.station,150],[S0.house,-170],[S0.junior,-150],[S0.church,140]].map(([v,dx])=>({x:v.x+dx,y:v.y-2}));
-  const dogs=[S0.astor,S0.market,S0.pgGate].map((v,i)=>({x0:v.x+160,y:v.y+4,x:v.x+160,dir:1,ph:i,bark:0}));FUN={cats,lit,dogs}}
+  const dogs=[S0.astor,S0.market,S0.pgGate].map((v,i)=>({x0:v.x+(i?160:-130),y:v.y+4,x:v.x+(i?160:-130),dir:1,ph:i,bark:0}));FUN={cats,lit,dogs}}
 /* автомат LIT: подходишь — появляется кнопка */
 const LITACT={lit:1,label:'Автомат LIT'};
 st.our=st.our||[];
@@ -1690,7 +1690,7 @@ resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
-<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=8a464440", "./js/core.js": "./js/core.js?v=bbdf1176", "./js/east.js": "./js/east.js?v=0fe387ab", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=bc82c11e", "./js/ours.js": "./js/ours.js?v=26f51867", "./js/places.js": "./js/places.js?v=26f1b806", "./js/rides.js": "./js/rides.js?v=28081f1d", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
+<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=b143925e", "./js/core.js": "./js/core.js?v=bbdf1176", "./js/east.js": "./js/east.js?v=0fe387ab", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=bc82c11e", "./js/ours.js": "./js/ours.js?v=26f51867", "./js/places.js": "./js/places.js?v=26f1b806", "./js/rides.js": "./js/rides.js?v=28081f1d", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
 <script type="module" src="js/main.js?v=bc82c11e"></script>
 </body>
 </html>

@@ -62,11 +62,11 @@ export function carG(col){const g=new GB();g.cb(3.3,.6,1.45,0,.62,0,col);g.cb(3.
 export function rostov(m){cells();const S=stage(),F=new Folds(),{XB,YB}=m.geo;
   const In=(i,j)=>({x0:(XB[i][0]+14)*K,x1:(XB[i][1]-14)*K,z0:(YB[j][0]+14)*K,z1:(YB[j][1]-14)*K});
   ground(S,m,g=>{const snow=(x0,y0,x1,y1)=>{g.fillStyle='#e6ecf8';g.fillRect(x0,y0,x1-x0,y1-y0);for(let i=0;i<(x1-x0)*(y1-y0)/160;i++){g.fillStyle=i%2?'#d8e0f0':'#f4f7fd';g.fillRect(x0+R()*(x1-x0-6)|0,y0+R()*(y1-y0)|0,6,2)}};
-    YB.forEach((y,j)=>XB.forEach((x,i)=>{if(j===3&&(i===2||i>8))return;snow((x[0]+13)*2,(y[0]+13)*2,(x[1]-13)*2,(y[1]-13)*2)}));
+    YB.forEach((y,j)=>XB.forEach((x,i)=>{if(j===3&&(i===2||i>8)||j===2&&i>8)return;snow((x[0]+13)*2,(y[0]+13)*2,(x[1]-13)*2,(y[1]-13)*2)}));
     g.fillStyle='#a3abc2';g.fillRect(2150-70,(716-27)*2,140,54)});
   let shopN=0;const add=(g,z0,h)=>F.add(g.mesh(S),z0,h);
   const backs=(b,zf,h,col,x0=b.x0,x1=b.x1)=>{let z=zf;while(z>b.z0+.2){const n=Math.max(b.z0,z-5.2),hh=h-R()*1.4,g=new GB();g.box(x0,0,n,x1,hh,z,col,{s:SIDE});roofTop(g,x0,x1,hh,n,z);for(let k=0;k<(x1-x0)/9;k++)chim(g,x0+1+R()*(x1-x0-2),hh+.2,n+1+R()*3);add(g,n,hh);z=n}};
-  const spc=new Set(['3,9','3,10','1,1','7,2','3,0','3,5','3,3','6,1']);
+  const spc=new Set(['2,9','2,10','3,9','3,10','1,1','7,2','3,0','3,5','3,3','6,1']);
   YB.forEach((y,j)=>XB.forEach((xx,i)=>{const b=In(i,j),key=j+','+i;if(key==='3,2')return;
     if(!spc.has(key)){const hs=(m.fac||[]).filter(f=>f[0]>=xx[0]&&f[0]<xx[1]&&Math.abs(f[1]+f[3]-(y[1]-14))<1);if(hs.length){const D=Math.min(5,b.z1-b.z0),g=new GB();let mh=0;
         hs.forEach(([x,yy,wd,FF,main],n)=>{const X0=x*K,X1=(x+wd)*K,h=4+FF*.07+(n%3)*.45,z=b.z1-(n%2)*.18,shop=(OWN.find(q=>q[1]===j&&q[0]>x&&q[0]<x+wd)||[])[2]??(main||(n+i+j)%3===0?(shopN+=5)%24:null);mh=Math.max(mh,house(g,X0,X1,b.z1-D,z,h,{shop}))});
@@ -103,6 +103,9 @@ export function rostov(m){cells();const S=stage(),F=new Folds(),{XB,YB}=m.geo;
       door(g,cx,z,1.3,2.3,'#a8323e');g.geo(new T.TorusGeometry(.3,.1,6,12),cx,1.75,z+.24,'#2f7a54');g.cb(.16,.16,.1,cx,1.48,z+.3,'#e03048');add(g,z-7,7.5);
       const fe=new GB();[[b.x0,cx-w-.4],[cx+w+.4,b.x1]].forEach(([a,c])=>{for(let x=a;x<c;x+=.45)fe.box(x,0,z-.06,x+.22,1,z,'#fff6ea');fe.box(a,.35,z-.1,c,.45,z-.04,'#fff6ea');fe.box(a,.75,z-.1,c,.85,z-.04,'#fff6ea')});add(fe,z,1);F.house={x:cx+3.5,z:z-4.5,y:9.2}}}));
   towers(add,In,XB,YB,cells());horizon(S,m,cells());const et=east(S,add,In(9,3),In(10,3));
+  /* северная часть парка Революции: ограда и арка */
+  {const x0=3044*K,x1=3726*K,z0=377*K,cx=3343*K,g=new GB();[[x0,cx-20*K],[cx+20*K,x1]].forEach(([a,c])=>{for(let x=a;x<=c;x+=.6)g.box(x-.03,0,z0-.03,x+.03,1.15,z0+.03,'#23263a');g.box(a,.95,z0-.04,c,1.03,z0+.04,'#23263a');g.box(a,1.15,z0-.06,c,1.2,z0+.06,SNOWC)});[-20,20].forEach(d=>{g.box(cx+d*K-.3,0,z0-.3,cx+d*K+.3,2.2,z0+.3,'#e8dcc0');g.ball(.3,cx+d*K,2.5,z0,'#fff',{a:glow('#ffdf9a')})});g.mesh(S);
+    const a=new GB(),z=486*K;[-2.6,2.6].forEach(d=>{a.box(cx+d-.35,0,z-.35,cx+d+.35,3.6,z+.35,'#e8dcc0');a.box(cx+d-.45,3.6,z-.45,cx+d+.45,3.8,z+.45,SNOWC)});a.box(cx-4.2,3.8,z-.2,cx+4.2,4.6,z+.1,'#2f5f94');a.sign(sign('ПАРК РЕВОЛЮЦИИ','#2f5f94','#fff3cf'),cx,3.9,z+.06,.58);for(let i=0;i<13;i++)a.ball(.1,cx-4.2+i*.7,4.78,z,'#fff',{a:glow(['#ff9ab4','#ffd98a','#9fd8ff'][i%3]),seg:6,seg2:4});add(a,z+.4,4.8)}
   /* парк Горького */
   {const x0=924*K,x1=1226*K,z0=558*K,z1=716*K,cx=(x0+x1)/2,cz=(z0+z1)/2,gp=20*K;const g=new GB();const fence=(a,c,z)=>{for(let x=a;x<=c;x+=.5)g.box(x-.03,0,z-.03,x+.03,1.15,z+.03,'#23263a');g.box(a,.95,z-.04,c,1.03,z+.04,'#23263a');g.box(a,.2,z-.04,c,.27,z+.04,'#23263a');g.box(a,1.15,z-.06,c,1.2,z+.06,SNOWC)};
     [z0+.2,z1-.2].forEach(z=>{fence(x0,cx-gp,z);fence(cx+gp,x1,z)});[x0+.2,x1-.2].forEach(x=>[[z0,cz-14*K],[cz+14*K,z1]].forEach(([a,c])=>{for(let z=a;z<c;z+=.5)g.box(x-.03,0,z-.03,x+.03,1.15,z+.03,'#23263a');g.box(x-.05,1,a,x+.05,1.1,c,'#23263a');g.box(x-.06,1.12,a,x+.06,1.18,c,SNOWC)}));
@@ -115,4 +118,4 @@ export function rostov(m){cells();const S=stage(),F=new Folds(),{XB,YB}=m.geo;
   const big=m.solids.filter(r=>r.w>120&&r.h>70),lp=[],bare=[],bench=[],pine=[];m.props.forEach(o=>{const x=o.x/U,z=o.y/U;if(big.some(r=>o.x>r.x&&o.x<r.x+r.w&&o.y>r.y&&o.y<r.y+r.h))return;if(o.img===LAMP||o.img===LAMPT)lp.push([x,z]);else if(o.img===BARE)bare.push([x,z,(o.x*7)%6,1.05+((o.x*13)%5)*.07]);else if(o.img===BENCH)bench.push([x,z]);else if(PINE.includes(o.img))pine.push([x,z,(o.x*3)%6,.95+((o.y*7)%5)*.09]);
     else if(o.img===SNOWMAN){const g=new GB();g.ball(.62,x,.5,z,SNOWC);g.ball(.45,x,1.3,z,SNOWC);g.ball(.33,x,1.92,z,SNOWC);g.geo(new T.ConeGeometry(.07,.35,6),x,1.92,z+.42,'#ff8a3a',{r:[Math.PI/2,0,0]});[-.12,.12].forEach(d=>g.ball(.05,x+d,2.02,z+.3,'#1a1a20',{seg:5,seg2:4}));g.cb(.75,.12,.75,x,1.62,z,'#d8394a');g.cyl(.34,.34,.06,x,2.15,z,'#23263a',10);g.cyl(.23,.23,.4,x,2.2,z,'#23263a',10);g.mesh(S)}});
   inst(S,lampG(),lp);halos(S,lp);street(S,lp);const ot=ours({S});inst(S,bareG(),bare);inst(S,benchG(),bench);const pg=pineG().build();pine.forEach(([x,z,r,s])=>{const o=new T.Mesh(pg,MAT);o.position.set(x,0,z);o.rotation.y=r;o.castShadow=o.receiveShadow=true;S.add(o);F.trees.push({o,x,z,s,k:s})});
-  return{S,F,L:new Lamps(S,lp),id:'rostov',wheel:et.info,parts:ot.parts,tick:(dt,tt)=>{ot(tt);et(tt)},zone(x,z){const a=q=>{const dx=Math.max(q.x0-x,0,x-q.x1),dz=Math.max(q.z0-z,0,z-q.z1-3);return Math.max(0,1-Math.hypot(dx,dz)/6)};return Math.max(a(In(9,3)),a(In(10,3)))}}}
+  return{S,F,L:new Lamps(S,lp),id:'rostov',wheel:et.info,parts:ot.parts,tick:(dt,tt,x,z)=>{ot(tt);et(tt,x,z)},zone(x,z){const a=q=>{const dx=Math.max(q.x0-x,0,x-q.x1),dz=Math.max(q.z0-z,0,z-q.z1-3);return Math.max(0,1-Math.hypot(dx,dz)/6)};return Math.max(a(In(9,3)),a(In(10,3)))}}}

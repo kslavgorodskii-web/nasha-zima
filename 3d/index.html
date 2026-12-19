@@ -1217,20 +1217,23 @@ let mapOpen=false;
 const mapc=document.getElementById('mapc'),mx=mapc.getContext('2d');
 const MAPL=[['kex','Кекс','#f28aa0'],['senior','Старшая гимназия','#e8b840'],['astor','Астор','#7f94b0'],['pg','ПГ','#5aa860'],['duma','Дума','#e98f9a'],['station','Вокзал','#c9a060'],['house','Наш дом','#d8393a'],['market','Рынок','#3f8a5a'],['church','Собор','#e0b030'],['junior','Младшая гимназия','#e8b840'],['revol','Парк Революции','#5a8fe0'],['theatre','Театр Горького','#8a94a8']];
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-let MAPPINS=[],MAPT=null,mapS=null,MAPH=null;
+let MAPPINS=[],MAPT=null;
 const taxiOK=()=>scene==='world'&&M.id==='rostov'&&!CS&&!dCur&&!MG;
 function freeNear(x,y){for(let d=0;d<120;d+=6)for(const [dx,dy] of [[0,d],[0,-d],[d,0],[-d,0],[d,d],[-d,d]]){const nx=x+dx,ny=y+dy;if(!hit(nx,ny,solids)&&!hit(nx-22,ny,solids))return[nx,ny]}return[x,y]}
 function taxiTo(x,y,name){mapOpen=false;const [nx,ny]=freeNear(x,y);sfx('pick');fadeA=1.8;p.x=nx;p.y=ny;p.dir='down';bot.x=nx-22;bot.y=ny;bot.dir='down';
   st.taxi=(st.taxi||0)+1;save();if(!name)say(pick(['Приехали!','Быстро домчали','Без пробок хахахаха']),2);else say(st.taxi===1?`Такси до «${name}». Приехали! Ходить пешком больше не обязательно ♥`:pick([`Приехали: ${name}`,`Такси до «${name}», без пробок хахахаха`,`${name}! Быстро домчали`]),2.6)}
-function mapTap(e){const x=e.clientX,y=e.clientY;if(MAPH&&Math.abs(x-MAPH.x)<150&&Math.abs(y-MAPH.y)<22){mapS=mapS?0:1;return true}if(MAPT&&Math.hypot(x-MAPT.x,y-MAPT.y)<MAPT.r){taxiTo(MAPT.tx,MAPT.ty,null);return true}
+function mapTap(e){const x=e.clientX,y=e.clientY;if(MAPT&&Math.hypot(x-MAPT.x,y-MAPT.y)<MAPT.r){taxiTo(MAPT.tx,MAPT.ty,null);return true}
   let best=null,bd=1e9;MAPPINS.forEach(q=>{const b0=q.box,inB=b0&&x>=b0.x&&x<=b0.x+b0.w&&y>=b0.y&&y<=b0.y+b0.h,d=Math.hypot(x-q.x,y-q.y);if((d<q.r||inB)&&d<bd){bd=d;best=q}});
   if(best){const v=MAPS.rostov.spots[best.key];taxiTo(v.x,v.y+10,best.name);return true}return false}
 function drawMapHD(){const m=MAPS.rostov,G=m.geo;const on=mapOpen&&G&&(scene==='room'||M.id==='rostov');mapc.style.display=on?'block':'none';if(!on)return false;
   const dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(mapc.width!==W*dpr*1|0||mapc.height!==H*dpr|0){mapc.width=W*dpr|0;mapc.height=H*dpr|0}
   const c=mx;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#0b0e1c';c.fillRect(0,0,W,H);
-  const top=Math.max(44,H*0.08),bot=34,half=W<700&&W<H,VWm=half?2300:G.LW,k=Math.min((W-24)/VWm,(H-top-bot)/G.LH),mw=VWm*k,mh=G.LH*k,ox=(W-mw)/2,oy=top+(H-top-bot-mh)/2;if(mapS===null)mapS=p.x/G.S>2200?1:0;const sh0=half&&mapS?G.LW-2300:0;MAPH=half?{x:W/2,y:oy+mh+34}:null;const X=v=>ox+(v-sh0)*k,Y=v=>oy+v*k;
+  const top=Math.max(44,H*0.08),bot=34,half=W<700&&W<H,VWm=half?1890:G.LW,gap=half?20:0,k=Math.min((W-24)/VWm,(H-top-bot-gap)/(half?2:1)/G.LH),mw=VWm*k,mh=G.LH*k,ox=(W-mw)/2,oy0=top+(H-top-bot-gap-mh*(half?2:1))/2;
+  const s0=curStep&&curStep(),tg=target();MAPPINS=[];MAPT=null;
   const fs=Math.max(8,Math.min(14,Math.round(k*26))),F=n=>`${n}px "Press Start 2P"`;
   c.font=F(Math.min(18,fs+4));c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffe3ea';c.fillText('Ростов-на-Дону',W/2,top/2+2);
+  /* телефон стоймя: запад города сверху, восток снизу, всё видно сразу */
+  for(let part=0;part<(half?2:1);part++){const sh0=part?G.LW-VWm:0,oy=oy0+part*(mh+gap),X=v=>ox+(v-sh0)*k,Y=v=>oy+v*k,inM=x=>x>ox+2&&x<ox+mw-2;
   c.save();rr(c,ox-6,oy-6,mw+12,mh+12,10);c.fillStyle='#3a2230';c.fill();rr(c,ox,oy,mw,mh,6);c.clip();
   c.fillStyle='#fbf7ef';c.fillRect(ox,oy,mw,mh);
   // главные улицы
@@ -1263,15 +1266,14 @@ function drawMapHD(){const m=MAPS.rostov,G=m.geo;const on=mapOpen&&G&&(scene==='
     c.strokeStyle='rgba(58,34,48,.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(p0.x,p0.y);c.lineTo(Math.max(best.x,Math.min(best.x+tw,p0.x)),Math.max(best.y,Math.min(best.y+th,p0.y)));c.stroke();
     c.fillStyle='rgba(58,34,48,.25)';rr(c,best.x+2,best.y+2,tw,th,th/2);c.fill();c.fillStyle='#fffdf7';rr(c,best.x,best.y,tw,th,th/2);c.fill();c.strokeStyle=p0.col;c.lineWidth=2;c.stroke();
     c.fillStyle='#3a2230';c.textAlign='center';c.fillText(p0.name,best.x+tw/2,best.y+th/2+1);p0.box=best});
-  MAPPINS=taxiOK()?pins.map(q=>({key:q.key,name:q.name,x:q.x,y:q.y,r:pr+8,box:q.box})):[];MAPT=null;
+  if(taxiOK())pins.forEach(q=>MAPPINS.push({key:q.key,name:q.name,x:q.x,y:q.y,r:pr+8,box:q.box}));
   pins.forEach(p0=>{c.fillStyle='#3a2230';c.beginPath();c.arc(p0.x,p0.y,pr+1.5,0,7);c.fill();c.fillStyle=p0.col;c.beginPath();c.arc(p0.x,p0.y,pr,0,7);c.fill();c.fillStyle='rgba(255,255,255,.6)';c.beginPath();c.arc(p0.x-pr*0.3,p0.y-pr*0.3,pr*0.35,0,7);c.fill()});
   // цель и мы
-  const tg=target();if(tg&&scene!=='room'){const x=X(tg.x/G.S),y=Y(tg.y/G.S),pl=(t*2)%1;if(taxiOK())MAPT={x,y,r:pr+12,tx:tg.x,ty:tg.y};c.strokeStyle=`rgba(255,211,107,${1-pl})`;c.lineWidth=3;c.beginPath();c.arc(x,y,pr+pl*pr*3,0,7);c.stroke();
+  if(tg&&scene!=='room'&&inM(X(tg.x/G.S))){const x=X(tg.x/G.S),y=Y(tg.y/G.S),pl=(t*2)%1;if(taxiOK())MAPT={x,y,r:pr+12,tx:tg.x,ty:tg.y};c.strokeStyle=`rgba(255,211,107,${1-pl})`;c.lineWidth=3;c.beginPath();c.arc(x,y,pr+pl*pr*3,0,7);c.stroke();
     c.font=F(Math.round(fs*1.8));c.fillStyle='#3a2230';c.fillText('★',x+1.5,y+1.5);c.fillStyle='#ffd36b';c.fillText('★',x,y)}
-  const hv=scene==='room'?m.spots.house:p,x=X(hv.x/G.S),y=Y(hv.y/G.S),pul=1+Math.sin(t*6)*0.18;
-  c.fillStyle='rgba(255,107,138,.3)';c.beginPath();c.arc(x,y,pr*2.2*pul,0,7);c.fill();c.fillStyle='#ffffff';c.beginPath();c.arc(x,y,pr+2,0,7);c.fill();c.fillStyle='#ff6b8a';c.beginPath();c.arc(x,y,pr,0,7);c.fill();
-  const s0=curStep&&curStep(),lg=`● мы   ★ ${s0&&s0.txt?s0.txt:'цель'}`;let lf=Math.max(7,fs-2);c.font=F(lf);while(lf>5&&c.measureText(lg).width>W-16){lf--;c.font=F(lf)}c.fillStyle='#ffe3ea';c.textAlign='center';
-  if(MAPH){c.font=F(9);c.fillStyle='#ffd36b';rr(c,MAPH.x-150,MAPH.y-17,300,34,8);c.fill();c.fillStyle='#3a2230';c.fillText(mapS?'◀ Кекс, ПГ, дом':'Парк Революции, театр ▶',MAPH.x,MAPH.y+1);c.fillStyle='#ffe3ea';c.font=F(lf)}
+  const hv=scene==='room'?m.spots.house:p,x=X(hv.x/G.S),y=Y(hv.y/G.S),pul=1+Math.sin(t*6)*0.18;if(inM(x)){
+  c.fillStyle='rgba(255,107,138,.3)';c.beginPath();c.arc(x,y,pr*2.2*pul,0,7);c.fill();c.fillStyle='#ffffff';c.beginPath();c.arc(x,y,pr+2,0,7);c.fill();c.fillStyle='#ff6b8a';c.beginPath();c.arc(x,y,pr,0,7);c.fill()}}
+  const lg=`● мы   ★ ${s0&&s0.txt?s0.txt:'цель'}`;let lf=Math.max(7,fs-2);c.font=F(lf);while(lf>5&&c.measureText(lg).width>W-16){lf--;c.font=F(lf)}c.fillStyle='#ffe3ea';c.textAlign='center';
   c.fillText(lg,W/2,H-bot/2-4);c.font=F(Math.max(6,Math.min(lf,fs-2)));c.fillStyle='rgba(255,227,234,.6)';c.fillText(taxiOK()?'нажми на место или ★ — доедем на такси':'нажми, чтобы закрыть',W/2,H-6);
   return true}
 function renderMap(){if(drawMapHD())return;const m=MAPS[scene==='room'?'rostov':M.id];const k=Math.min((VW-16)/m.W,(VH-40)/m.H),mw=m.W*k|0,mh=m.H*k|0,ox=(VW-mw)>>1,oy=((VH-mh)>>1)+8;

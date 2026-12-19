@@ -25,4 +25,4 @@ export function east(S,add,P,Q){const cx=(P.x0+P.x1)/2,wz=P.z0+5.6,RW=7.6,HY=9.2
     // фонтан на площади
     const f=new GB(),fz=Q.z0+(110+11)*2/U;f.cyl(3,3,.5,c,0,fz,'#9aa4b6',20);f.cyl(2.7,2.7,.06,c,.48,fz,'#cfe9fa',20);f.cyl(.5,.35,1.5,c,.5,fz,'#b0b9ca',10);f.cyl(1.3,1.5,.22,c,1.9,fz,'#b0b9ca',14);for(let i=0;i<14;i++){const a=i/14*6.283;f.geo(new T.ConeGeometry(.07,.8,5),c+Math.cos(a)*1.35,1.55,fz+Math.sin(a)*1.35,'#e4f2ff',{r:[Math.PI,0,0]})}f.ball(.5,c,2.3,fz,SNOWC);f.mesh(S);
     const l=new T.PointLight('#ffd9a0',40,16,1.5);l.position.set(c,5,z+4);S.add(l);const l2=new T.PointLight('#ff9ab8',36,18,1.5);l2.position.set(cx,6,wz+5);S.add(l2)}
-  return tt=>{const a=tt*.09;w.rotation.z=a;cabs.forEach((m,i)=>{const q=a+i/12*6.283;m.position.set(cx+Math.cos(q)*RW,HY+Math.sin(q)*RW,wz);m.rotation.z=Math.sin(tt*1.3+i)*.04})}}
+  const info={cx,wz,HY,RW,ride:null},tick=tt=>{const a=info.ride??tt*.09;w.rotation.z=a;cabs.forEach((m,i)=>{m.visible=info.ride==null||i>0;const q=a+i/12*6.283;m.position.set(cx+Math.cos(q)*RW,HY+Math.sin(q)*RW,wz);m.rotation.z=Math.sin(tt*1.3+i)*.04})};return Object.assign(tick,{info})}

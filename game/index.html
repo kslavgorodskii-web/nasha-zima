@@ -521,7 +521,6 @@ const OUR=[
  {id:'alp',n:'Альпаки',ride:'alp',go:'Покормить альпак',x:1980,y:1240,ox:2020,oy:1204,s:0,h:3.6,r:90,t:['@С АЛЬПАКИИИ','Самая пушистая смотрит на тебя. Понимаю её']},
  {id:'poster',n:'Список Софы',x:1676,y:664,oy:652,s:13,h:4.1,t:['@* Список Софы: кино, альпаки, h2o, каток, лего','Вернусь, и пойдём по порядку']},
  {id:'lego',n:'Лего-собака',x:1988,y:664,oy:650,s:20,h:3,t:['@С лего собака!','Соберём вдвоём?']},
- {id:'kimi',n:'Кимикошка',x:2330,y:2842,oy:2830,s:18,h:2.3,t:['@* На лавочке спит кимикошка','Милашка. Но ты милее']},
  {id:'stop',n:'Остановка',x:470,y:666,oy:654,s:30,h:3.8,t:['@С я вышла, щас в Кекс пойду','Быстрее беги греться']},
  {id:'ozon',n:'Озон',x:3320,y:664,oy:650,s:28,h:3.7,t:['@С иду на озон. это последнее','Ты и вчера так говорила ♥']},
  {id:'labu',n:'Лабубу',x:2710,y:664,oy:650,s:12,h:3.6,t:['@С лабубуууу','Я на втором месте. Понял, принял']},
@@ -1029,7 +1028,7 @@ function funInit(){if(FUN||!MAPS.rostov)return;const m=MAPS.rostov,P=walkPts(m),
   const dogs=[S0.astor,S0.market,S0.pgGate].map((v,i)=>({x0:v.x+(i?160:-130),y:v.y+4,x:v.x+(i?160:-130),dir:1,ph:i,bark:0}));FUN={cats,lit,dogs}}
 /* автомат LIT: подходишь — появляется кнопка */
 const LITACT={lit:1,label:'Автомат LIT'};
-st.our=st.our||[];
+st.our=(st.our||[]).filter(id=>OUR.some(o=>o.id===id));
 function openOur(o){const first=!st.our.includes(o.id);if(!first&&SHOP[o.id]){openShop(o.id);return}if(!first&&o.ride){startMini(o.ride);return}if(first){st.our.push(o.id);st.hearts+=3;save();sfx('reward');for(let k=0;k<12;k++)spawnW('heart')}talk(...o.t,...(first&&st.our.length===OUR.length?['Ты нашла все наши места. Держи ещё 30 сердечек ♥']:[]));if(first&&st.our.length===OUR.length){st.hearts+=30;save()}if(SHOP[o.id])afterQ.push(()=>openShop(o.id));if(o.ride)afterQ.push(()=>startMini(o.ride))}
 const KEXACT={lit:1,shop:'kex',label:'Заглянуть в Кекс'};
 function litNear(){if(dCur)return;let bd=1;const go=(x,y,r,a)=>{const d=Math.hypot(x-p.x,(y-p.y)*1.1)/r;if(d<bd){bd=d;nearAct=a}};
@@ -1503,6 +1502,16 @@ const ACTS=[
  {id:'wash',x:WX+140,y:156,mx:WX+140,my:32,label:'Умыться',fx:2.5,lines:()=>['Умываемся, чистим зубки','Красотка в зеркале — это ты, если что']},
  {id:'toilet',x:WX+55,y:158,mx:WX+55,my:88,label:'Туалет',fx:4,lines:()=>['Всё-всё, я отворачиваюсь!','…я ничего не видел']},
  {id:'bath',x:WX+225,y:182,mx:WX+225,my:104,label:'Набрать ванну',fx:3,lines:()=>['Набираю ванну с пеной','Отдыхай, '+nm()+'. Я подожду за дверью']}];
+/* Кимико — собака Софы, живёт дома: ходит за Софой по комнатам, её можно погладить */
+const KIM={x:LX+205,y:236,dir:1,ft:0,run:0,yip:0};
+const KIMACT={id:'kimiko',label:'Погладить Кимико',fx:4,lines:()=>st.kimi?pick([['@С Кимикошка моя','Вот кто тут главная милашка. После тебя'],['@С кто тут хорошая девочка','Обе. Ты и Кимико ♥'],['Кимико за тобой присмотрит, пока я в отъезде'],['@* Кимико виляет всем телом сразу','Мне бы такую встречу в аэропорту']]):(st.kimi=1,['@С Кимикооо','А вот и Кимико. Она весь день тебя ждала'])};
+function kimTick(dt){const K=KIM,rs=roomSolids(),[r0,r1]=ROOMS[rIdx],bad=(x,y)=>x<r0+26||x>r1-26||y<186||y>258||rs.some(r=>x+8>r.x&&x-8<r.x+r.w&&y>r.y&&y-6<r.y+r.h);
+  if(roomAt(K.x)!==rIdx||bad(K.x,K.y)){let q=null;for(let d=34;d<200&&!q;d+=8)for(const [a,c] of [[-d,0],[d,0],[-d,14],[d,14],[-d,-14],[d,-14]])if(!q&&!bad(p.x+a,p.y+c))q=[p.x+a,p.y+c];if(q){K.x=q[0];K.y=q[1]}}
+  K.yip-=dt;const dx=p.x-K.x,dy=p.y+6-K.y,d=Math.hypot(dx,dy);K.go=!pose&&!dCur&&(d>(K.go?38:64));
+  if(K.go){const s=Math.min(96,40+d*.6)*dt,nx=K.x+dx/d*s,ny=K.y+dy/d*s;let mv=0;if(!bad(nx,K.y)){K.x=nx;mv=1}if(!bad(K.x,ny)){K.y=ny;mv=1}if(Math.abs(dx)>4)K.dir=dx>0?1:-1;K.run=mv;K.ft+=mv?dt:0}else{K.run=0;if(Math.abs(dx)>6)K.dir=dx>0?1:-1}
+  if(fx.kimiko>0&&Math.random()<.12){spawn('heart',K.x,K.y-16);parts[parts.length-1].z=K.y}}
+const KIMG=art(18,15,c=>{const a='#d9b48a',d='#4a3a36';px(c,2,6,11,6,a);px(c,4,9,8,3,'#f3e2cc');px(c,11,3,6,7,a);px(c,11,0,2,4,a);px(c,15,0,2,4,a);px(c,12,1,1,2,'#f0a8a8');px(c,15,1,1,2,'#f0a8a8');px(c,14,6,4,3,d);px(c,13,5,1,1,'#1a1a1a');px(c,16,5,1,1,'#1a1a1a');px(c,11,9,5,1,'#e2486f');px(c,1,6,1,2,a);px(c,3,12,2,3,a);px(c,6,12,2,3,a);px(c,10,12,2,3,a)});
+function drawKim(){const K=KIM,x=Math.round(K.x)-9,y=Math.round(K.y)-15+(K.run?(t*9|0)%2:0);shd(b,Math.round(K.x),Math.round(K.y),14);if(K.dir<0){b.save();b.translate(x+18,y);b.scale(-1,1);b.drawImage(KIMG,0,0);b.restore()}else b.drawImage(KIMG,x,y)}
 const fx={};let pose=null,nearAct=null;const parts=[];
 const DAYS=[
  ['sofa','stove','table','Ну всё, я улетел. Малыш, я уже скучаю. Сделай себе какао и знай: я думаю о тебе каждую минуту. Я тебя очень сильно люблю'],
@@ -1565,7 +1574,7 @@ function doAct(a){if(a.our){openOur(a.our);return}if(a.lit){openShop(a.shop||'li
     if(a.pose==='sofa'){p.x=LX+318;p.y=240;bot.x=LX+343;bot.y=240;p.dir=bot.dir='down';p.fr=bot.fr=0}}
   talk(...a.lines());
   const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes(a.id)&&!(st.days[d]||{})[a.id]){st.days[d]=st.days[d]||{};st.days[d][a.id]=1;save();if(dayDone(d))pendingCard=d}}
-function roomTick(dt,v){
+function roomTick(dt,v){kimTick(dt);
   st.got.forEach(id=>{if(st.placed.includes(id))return;const s=SLOTS[id];if(Math.hypot(p.x-s.x,p.y-s.y)<18){st.placed.push(id);save();hud();
     if(st.placed.length===ITEMS.length){talk('@С капец, как красиво… ураааа');chapter('Глава 3<br>Дни до встречи ♥',5);talk('Каждый день тут три маленьких дела. За все три — открытка ♥')}
     else say(['Красиво!','Так уютнее, правда?','Тебе идёт уют, '+nm(),'Ещё чуть-чуть, и будет сказка'][st.placed.length%4])}});
@@ -1587,7 +1596,7 @@ function roomTick(dt,v){
   if(st.done.bath&&r<0.05)spawn('steam',WX+225,104);
   if(fx.wash>0&&r<0.2)spawn('spark',WX+140,60);
   for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.x+=q.vx;q.y+=q.vy;q.life-=dt;if(q.life<=0)parts.splice(i,1)}
-  nearAct=null;if(!pose){let bd=31;ACTS.forEach(a=>{const d=Math.hypot(p.x-a.x,p.y-a.y);if(d<bd){bd=d;nearAct=a}})}
+  nearAct=null;if(!pose){let bd=31;ACTS.forEach(a=>{const d=Math.hypot(p.x-a.x,p.y-a.y);if(d<bd){bd=d;nearAct=a}});if(!nearAct&&Math.hypot(p.x-KIM.x,p.y-KIM.y)<46)nearAct=KIMACT}
   if(p.y>=258&&Math.abs(p.x-DOORX)<16&&v.vy>0){scene='world';fadeA=1;nearAct=null;p.x=HX+170;p.y=HY+300;p.dir='down';bot.x=HX+130;bot.y=HY+300;bot.dir='down'}}
 /* рисование комнат */
 function ob(c,x,y,w,h,col){px(c,x-1,y-1,w+2,h+2,shadeHex(col,0.36));px(c,x,y,w,h,col);if(h>3){px(c,x,y,w,1,shadeHex(col,1.18));px(c,x,y+h-2,w,2,shadeHex(col,0.8))}if(w>3){px(c,x,y+1,1,h-3,shadeHex(col,1.1));px(c,x+w-1,y+1,1,h-3,shadeHex(col,0.85))}}
@@ -1697,7 +1706,7 @@ function renderRoom(){
     b.fillStyle=`rgba(255,230,160,${a})`;for(let i=0;i<20;i+=4){b.fillRect(s.x-10+i,s.y-2,2,1);b.fillRect(s.x-10+i,s.y+4,2,1)}});
   if(!pose)todayLeft().forEach(a=>{const k=(Math.sin(t*5+a.x)+1)/2,yy=a.my-6;b.fillStyle=`rgba(255,236,170,${0.4+k*0.6})`;b.fillRect(a.mx,yy-2,1,5);b.fillRect(a.mx-2,yy,5,1)});
   if(pose&&pose.id==='bed'){const H=HER.down[0][1],M=HIM.down[0][1];b.drawImage(H,0,0,H.width,20,BX+56,116,H.width,20);b.drawImage(M,0,0,M.width,20,BX+100,116,M.width,20);drawPlaid(BX)}
-  else{const ds=[[p.y,()=>drawHer(p.x,p.y)],[bot.y,()=>drawBot(bot.x,bot.y)],[250,()=>drawSofa(false)]];ds.sort((a,c)=>a[0]-c[0]).forEach(d=>d[1]())}
+  else{const ds=[[p.y,()=>drawHer(p.x,p.y)],[bot.y,()=>drawBot(bot.x,bot.y)],[250,()=>drawSofa(false)]];if(roomAt(KIM.x)===rIdx)ds.push([KIM.y,drawKim]);ds.sort((a,c)=>a[0]-c[0]).forEach(d=>d[1]())}
   drawParts();
   const ls=[{x:LX+240,y:60,r:150},{x:LX+340,y:74,r:50,col:'rgba(140,170,255,.15)'},{x:190,y:58,r:120,col:'rgba(255,210,140,.18)'},{x:95,y:60,r:50,col:'rgba(140,170,255,.12)'},
     {x:BX+275,y:66,r:60,col:'rgba(140,170,255,.15)'},{x:BX+172,y:98,r:st.done.lights?120:45,col:'rgba(255,190,120,.25)'},{x:WX+140,y:60,r:130,col:'rgba(200,230,255,.12)'}];

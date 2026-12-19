@@ -27,6 +27,9 @@ html,body{margin:0;height:100%;background:#0b0e1c;overflow:hidden;touch-action:n
 #hint{bottom:14px;left:50%;transform:translateX(-50%);font-size:9px;opacity:.75;text-align:center;white-space:nowrap}
 #title{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,12,30,.55);pointer-events:auto;text-align:center}
 #title h1{font-size:30px;margin:0 0 14px;color:#ffe3ea;text-shadow:3px 3px 0 #b23a48}
+#gate{display:none;max-width:min(88vw,460px);font-size:11px;line-height:1.9}#title.locked #start,#title.locked>p{display:none}#title.locked{background:rgba(10,12,30,.78)}#title.locked #gate{display:block}body:has(#title.locked) #hint{visibility:hidden}
+#gate .gt{color:#ffe3a0;font-size:13px;margin-bottom:18px}#gate ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:left}#gate li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border:2px solid #f2c9d4;border-radius:4px;padding:10px 12px}#gate li b{color:#ff8fa0;font-weight:400;font-size:14px}#gate svg{width:26px;height:26px;flex:none;margin-left:auto}#gate .gs{color:#cfd6ff;font-size:9px;margin-top:16px}#gate button{margin-top:4px}
+#gate .cd{display:flex;gap:8px;justify-content:center;margin:4px 0 20px}#gate .cd div{background:#fffaf0;color:#3a2230;border:3px solid #3a2230;border-radius:4px;padding:12px 4px 8px;width:64px;font-size:20px;line-height:1.3}#gate .cd i{display:block;font-style:normal;font-size:7px;margin-top:6px;color:#b23a48}
 #title p{font-size:10px;margin:0 0 30px;color:#cfd6ff}
 #title button,#act{font-family:'Press Start 2P',monospace;font-size:12px;background:#d8393a;color:#fff;border:3px solid #fff;padding:14px 22px;cursor:pointer;box-shadow:4px 4px 0 #6e1f2a}
 #banner{left:50%;top:22%;transform:translate(-50%,-50%);font-size:14px;color:#ffe3ea;text-shadow:2px 2px 0 #b23a48;opacity:0;transition:opacity 1s;text-align:center;line-height:1.8}
@@ -102,6 +105,7 @@ body.cafe #hud,body.cafe #menu,body.cafe #tasks,body.cafe #act,body.mg #hud,body
   <h1>Наша зима</h1>
   <p>маленький мир для моей кисы</p>
   <button id="start">Начать</button>
+  <div id="gate"></div>
 </div>
 <script>
 /* ---------- палитра и генерация спрайтов ---------- */
@@ -628,8 +632,10 @@ function icon2(c,id){const r=(a,bq,cc,d,e)=>px(c,a,bq,cc,d,e);
 
 /* ---------- состояние ---------- */
 const SAVE='nasha_zima_v1';
-const st=Object.assign({got:[],placed:[],done:{},days:{}},JSON.parse(localStorage.getItem(SAVE)||'{}'));
-const save=()=>localStorage.setItem(SAVE,JSON.stringify(st));
+// две копии: если основная запись испортится, игра поднимется со второй
+const readSave=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:null}catch(e){return null}};
+const st=Object.assign({got:[],placed:[],done:{},days:{}},readSave(SAVE)||readSave(SAVE+'_copy')||{});
+const save=()=>{try{const v=JSON.stringify(st);localStorage.setItem(SAVE,v);localStorage.setItem(SAVE+'_copy',v)}catch(e){}};
 const p={x:HX+170,y:HY+300,dir:'down',fl:false,fr:0,ft:0};const bot={x:HX+130,y:HY+300,dir:'down',fl:false,fr:0,ft:0};
 let scene='title',cam={x:0,y:0},t=0;
 const NAMES=['малыш','зайка','кися','бусинка','солнышко','родная','моя девочка','Софочка'];const nm=()=>NAMES[Math.random()*NAMES.length|0];const pick=a=>a[Math.random()*a.length|0];
@@ -727,11 +733,12 @@ function nextAct(){const c=CS;c.i++;c.t=0;const a=c.a[c.i];if(!a){c.end=true;ret
 function endAct(){const c=CS,a=c.a[c.i];if(a.phone)c.ph=null;if((a.scene||a.title)&&!a.keep)c.ov=null;nextAct()}
 /* тряска: датчик движения на телефоне и айпаде, мышка или палец — запасной вариант */
 const SHK={k:0,e:0,x:0,n:0,on:0,t:0};
-function shakeAsk(){try{const D=window.DeviceMotionEvent;if(D&&D.requestPermission)D.requestPermission().catch(()=>{})}catch(e){}}
+function shakeAsk(){try{const D=window.DeviceMotionEvent;if(D&&D.requestPermission){SHK.ask=1;D.requestPermission().then(r=>{SHK.ask=r==='granted'?0:2}).catch(()=>{SHK.ask=1})}}catch(e){}}
+['touchend','click'].forEach(k=>addEventListener(k,()=>{const a=CS&&CS.a[CS.i];if(a&&a.shake&&SHK.ask===1&&!SHK.on)shakeAsk()}));
 function shakeHit(f,x){const a=CS&&CS.a[CS.i];if(!a||!a.shake)return;SHK.k=Math.min(1,SHK.k+f);SHK.e=Math.min(1,SHK.e+f*5);SHK.x=Math.max(-1,Math.min(1,x));SHK.q=(SHK.q||0)+f;if(SHK.q>.2){SHK.q=0;sfx('step');try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}}
 {let g=null,lt=0;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;SHK.on=1;const n=performance.now(),dt=Math.min(.1,(n-lt)/1000);lt=n;if(!g){g=[a.x,a.y,a.z];return}const k=Math.min(1,dt*4),h=[a.x,a.y,a.z].map((v,i)=>{g[i]+=(v-g[i])*k;return v-g[i]}),m=Math.hypot(...h);if(m>4.5)shakeHit(Math.min(16,m-3)*dt/15,(Math.abs(h[0])>Math.abs(h[1])?h[0]:h[1])/10)})}
 {let d=null;addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY]});addEventListener('pointerup',()=>{d=null});addEventListener('pointercancel',()=>{d=null});addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d[0],dy=e.clientY-d[1];d=[e.clientX,e.clientY];shakeHit(Math.hypot(dx,dy)/(Math.min(innerWidth,900)*5),dx/40)})}
-function shakeUI(){const cx=VW>>1,y=VH-Math.max(30,VH*.2|0)-20,w=Math.min(150,VW-60),z=Math.sin(t*16)*(t%1.6<.7?3:0);const s=touch?(SHK.on||SHK.t<6?(Math.min(innerWidth,innerHeight)<600?'Потряси телефон':'Потряси планшет'):'Поводи пальцем туда-сюда'):'Схвати шар мышкой и тряси';
+function shakeUI(){const cx=VW>>1,y=VH-Math.max(30,VH*.2|0)-20,w=Math.min(150,VW-60),z=Math.sin(t*16)*(t%1.6<.7?3:0);const s=touch?(SHK.on||(isSecureContext&&SHK.ask!==2&&SHK.t<6)?(Math.min(innerWidth,innerHeight)<600?'Потряси телефон':'Потряси планшет'):'Поводи пальцем туда-сюда'):'Схвати шар мышкой и тряси';
   txt(b,s,cx+z,y-8,'#ffe3a0',7);b.fillStyle='rgba(20,14,34,.75)';b.fillRect(cx-w/2-2,y+4,w+4,10);b.fillStyle='#ff5f86';b.fillRect(cx-w/2,y+6,Math.round(w*SHK.k),6);b.fillStyle='#ffd0dc';b.fillRect(cx-w/2,y+6,Math.round(w*SHK.k),2)}
 function cutTick(dt){const c=CS;SHK.e=Math.max(0,SHK.e-dt*.8);SHK.x*=Math.max(0,1-dt*9);if(c.ov)c.ov.t+=dt;if(c.ph)c.ph.t+=dt;c.subShown+=dt*40;
   c.sp.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=50*dt;q.vx*=0.98;q.l-=dt});c.sp=c.sp.filter(q=>q.l>0);
@@ -1558,11 +1565,32 @@ function hud(){hudEl.innerHTML='';const left=ITEMS.filter(it=>!st.placed.include
 function chapter(html,sec){const bn=document.getElementById('banner');bn.innerHTML=html;bn.style.opacity=1;clearTimeout(chapter.t);chapter.t=setTimeout(()=>bn.style.opacity=0,(sec||4)*1000)}
 /* ---------- старт ---------- */
 document.getElementById('bMus').onclick=e=>{e.stopPropagation();BGM.on=!BGM.on;st.bgm=BGM.on?1:0;save();bgmStart();bgmBtn()};
-document.getElementById('start').onclick=()=>{BGM.on=st.bgm!==0;bgmBtn();bgmStart();document.getElementById('title').style.display='none';hudEl.style.display='flex';document.getElementById('menu').style.display='flex';hud();scene='world';if(M.id==='sochi'){p.x=M.spots.arrive.x+10;p.y=M.spots.arrive.y;bot.x=p.x-20;bot.y=p.y}
+document.getElementById('start').onclick=()=>{if(GATE.tick())return;BGM.on=st.bgm!==0;bgmBtn();bgmStart();document.getElementById('title').style.display='none';hudEl.style.display='flex';document.getElementById('menu').style.display='flex';hud();scene='world';if(M.id==='sochi'){p.x=M.spots.arrive.x+10;p.y=M.spots.arrive.y;bot.x=p.x-20;bot.y=p.y}
   if(st.ch||st.cs||st.got.length)talk(pick(['@С привет, булка ♥','@С мяу','@С я тут, булка']),`С возвращением, ${nm()} ♥`);
-  else{const go=()=>{chapter('Пролог<br>Наш Ростов',4);talk('Привет, Софочка ♥','Я улечу всего на две недельки. Но мне хочется, чтобы ты каждый день была со мной','Поэтому я сделал тебе наш Ростов','Кекс, ПГ, наше первое «люблю»… Давай вспомним всё с самого начала','Ещё с тех времён, когда мы просто учились в параллельных классах','Собирай сердечки: их можно менять на мои купоны. Исполню каждый, когда вернусь ♥','За каждую главу — украшение для нашего дома. К моему возвращению он будет самым уютным ♥',(touch?'Води пальцем по экрану, чтобы ходить':'Ходи стрелками или WASD'),'Стрелка и записка в углу подскажут, куда идти. А если потеряешься — жми «Карта». Лень идти — жми «Такси» ♥')};if(st.intro)go();else{st.intro=1;save();shakeAsk();SHK.k=SHK.t=0;playCut('intro');afterQ.push(go)}}
+  else{const go=()=>{chapter('Пролог<br>Наш Ростов',4);talk('Привет, Софочка ♥','Я улечу всего на две недельки. Но мне хочется, чтобы ты каждый день была со мной','Поэтому я сделал тебе наш Ростов','Кекс, ПГ, наше первое «люблю»… Давай вспомним всё с самого начала','Ещё с тех времён, когда мы просто учились в параллельных классах','Собирай сердечки: их можно менять на мои купоны. Исполню каждый, когда вернусь ♥','За каждую главу — украшение для нашего дома. К моему возвращению он будет самым уютным ♥',(touch?'Води пальцем по экрану, чтобы ходить':'Ходи стрелками или WASD'),'Стрелка и записка в углу подскажут, куда идти. А если потеряешься — жми «Карта». Лень идти — жми «Такси» ♥')};if(st.intro)go();else{shakeAsk();SHK.k=SHK.t=0;playCut('intro');afterQ.push(()=>{st.intro=1;save();go()})}}
+  posLoad();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   {const h=new Date().getHours();queue.length=0;say(h>=5&&h<12?'Доброе утро, Софочка ♥':h<18&&h>=12?'Привет, моя девочка ♥':'Добрый вечер, моя девочка ♥',4)}
   document.getElementById('hint').style.display='none'};
+/* ---------- автосохранение: место на карте раз в 5 секунд и при сворачивании ---------- */
+function posSave(){if(scene==='title'||!st.intro)return;if(!CS&&!MG&&!busy&&!pose&&!CAFE)st.pos=[scene,M.id,Math.round(p.x),Math.round(p.y)];save()}
+function posLoad(){const q=st.pos;if(!q||!st.intro||q.length!==4||!isFinite(q[2])||!isFinite(q[3]))return;const[sc,map,x,y]=q;
+  if(sc==='room'){if(x<10||x>IW-30||hit(x,y,roomSolids()))return;scene='room';rIdx=roomAt(x)}else{if(map!==M.id||x<0||y<0||x>M.W||y>M.H||hit(x,y,solids))return}
+  p.x=x;p.y=y;bot.x=x;bot.y=y;steps.length=0;cam.x=x-VW/2;cam.y=y-VH/2}
+setInterval(posSave,5000);addEventListener('pagehide',posSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)posSave()});
+/* ---------- вход: сначала иконка на экране «Домой», потом ждём 24 декабря ---------- */
+const GATE=(()=>{const T=document.getElementById('title'),g=document.getElementById('gate'),ME='nz_me',ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),inApp=ios&&(!/Safari\//.test(ua)||/Telegram|Instagram|VKAndroid|FBAN|FBAV/i.test(ua)),phone=ios||/Android/.test(ua);
+  const app=()=>navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(m=>matchMedia(`(display-mode:${m})`).matches);let ask=null,shown='',timer=0;
+  const li=(n,s,i='')=>`<li><b>${n}</b><span>${s}</span>${i}</li>`,share='<svg viewBox="0 0 26 26" fill="none" stroke="#8fc0ff" stroke-width="2"><path d="M8 10H5v13h16V10h-3M13 16V3M8.500 7.500 13 3l4.500 4.500"/></svg>',plus='<svg viewBox="0 0 26 26" fill="none" stroke="#8fc0ff" stroke-width="2"><rect x="3" y="3" width="20" height="20" rx="4"/><path d="M13 8v10M8 13h10"/></svg>';
+  function install(){return'<div class="gt">Сначала поставь нашу зиму на экран «Домой» ♥</div>'+(ask?'<button id="gadd">Добавить</button><div class="gs">Потом открой игру с новой иконки</div>':'<ol>'+(inApp?li(1,'Открой эту ссылку в Safari')+li(2,'Нажми «Поделиться»',share)+li(3,'Выбери «На экран „Домой“»',plus):ios?li(1,'Нажми «Поделиться». Если её не видно, сначала «···»',share)+li(2,'Выбери «На экран „Домой“»',plus)+li(3,'Нажми «Добавить»'):li(1,'Нажми ⋮ в углу браузера')+li(2,'Выбери «Добавить на главный экран»',plus)+li(3,'Нажми «Добавить» или «Установить»'))+'</ol><div class="gs">Потом закрой браузер и открой игру с новой иконки</div>')}
+  function wait(){return'<div class="gt">Тут кое-что для тебя, киса</div><div class="cd">'+['дней','часов','минут','секунд'].map(n=>`<div><span></span><i>${n}</i></div>`).join('')+`</div><div>Откроется ${dayDate(0)} ♥</div><div class="gs">Иконку не удаляй, она сама тебя впустит</div>`}
+  const state=()=>localStorage.getItem(ME)?'':phone&&!app()?'add':Date.now()<DAY0.getTime()?'wait':'';
+  function tick(){const s=state(),k=s+(s==='add'&&ask?'!':'');if(k!==shown){shown=k;T.classList.toggle('locked',!!s);g.innerHTML=s==='add'?install():s==='wait'?wait():'';const bt=document.getElementById('gadd');if(bt)bt.onclick=()=>{const q=ask;ask=null;q.prompt();q.userChoice.finally(tick)}}
+    if(s==='wait'){const q=Math.max(0,Math.ceil((DAY0.getTime()-Date.now())/1000));[q/86400|0,(q/3600|0)%24,(q/60|0)%60,q%60].forEach((v,i)=>{g.querySelectorAll('.cd span')[i].textContent=v})}
+    if(!s){clearInterval(timer);timer=0}return s}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(timer)tick()});
+  // вход для проверки: семь быстрых касаний по названию
+  let n=0,lt=0;T.querySelector('h1').style.pointerEvents='auto';T.querySelector('h1').addEventListener('click',()=>{const z=Date.now();n=z-lt<700?n+1:1;lt=z;if(n>=7){n=0;localStorage.setItem(ME,1);tick()}});
+  timer=setInterval(tick,1000);tick();return{state,tick}})();
 let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop)}
 resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{buildWorld();if(M.id==='rostov'){p.x=HX+170;p.y=HY+300;bot.x=HX+130;bot.y=HY+300}cam.x=p.x-VW/2;cam.y=p.y-VH/2;requestAnimationFrame(loop)});

@@ -1,0 +1,23 @@
+"""Собирает 3D-версию из 2D-игры: вся логика берётся из game/index.html, рисование подменяют модули js/*.js"""
+import pathlib,shutil
+R=pathlib.Path(__file__).resolve().parent;G=R.parent/'game'
+s=(G/'index.html').read_text()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,(a[:60],s.count(a));s=s.replace(a,b)
+rep(":{x:c.x-15,y:c.y-28,w:30,h:30};",":{x:c.x-14,y:c.y-42,w:28,h:56};")
+for f in('facadeOld','facade'):
+    rep(f"function {f}(x,y,wd,F,main){{",f"function {f}(x,y,wd,F,main){{(BM.fac=BM.fac||[]).push([x,y,wd,F,main?1:0]);")
+rep("if(L>0)b.fillRect(0,0,L,VH);if(Rr<VW)b.fillRect(Rr,0,VW-Rr,VH)}","}")
+rep("if(scene==='room'||M.id==='sochi')return;b.fillRect(Math.round(f.x)","return;b.fillRect(Math.round(f.x)")
+rep("#c{position:absolute;","#gl{position:fixed;inset:0;width:100%;height:100%}#c{position:absolute;")
+rep('<canvas id="c"></canvas>','<canvas id="gl"></canvas><canvas id="c"></canvas>')
+# версия в адресе каждого модуля, чтобы браузер не брал старые файлы из кеша
+import hashlib,json
+V={f.name:hashlib.md5(f.read_bytes()).hexdigest()[:8] for f in sorted((R/'js').glob('*.js'))}
+imp=json.dumps({'imports':{f'./js/{n}':f'./js/{n}?v={v}' for n,v in V.items()}})
+rep('</body>',f'<script type="importmap">{imp}</script>\n<script type="module" src="js/main.js?v={V["main.js"]}"></script>\n</body>')
+(R/'index.html').write_text(s)
+for f in G.iterdir():
+    if f.is_file() and f.name!='index.html':shutil.copy(f,R/f.name)
+print('3d/index.html',len(s))

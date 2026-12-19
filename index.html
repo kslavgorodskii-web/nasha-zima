@@ -51,6 +51,7 @@ html,body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;ove
 #paint .pal i.on{outline:3px solid #ff6b8a;outline-offset:2px}
 #paint .pbt{display:flex;gap:10px}#paint .pbt button{font-family:inherit;font-size:11px;padding:10px 14px;border:3px solid #3a2230;border-radius:8px;background:#ffd36b;color:#3a2230;cursor:pointer}
 #paint .pbt button[data-a=clear]{background:#e8e0d0}
+body.mg #banner{display:none!important}
 #card{position:absolute;inset:0;background:rgba(10,8,24,.6);display:none;align-items:center;justify-content:center;z-index:5}
 #card .cb{width:min(86vw,420px);background:#fff8ec;border:4px solid #b23a48;box-shadow:6px 6px 0 #3a2230;padding:22px 20px 18px;font-family:'Press Start 2P',monospace;color:#3a2230;text-align:center;animation:pop2 .4s}
 #card .ct{font-size:11px;color:#b23a48;margin-bottom:14px}#card .cx{font-size:11px;line-height:2}#card .cp{display:none;max-width:100%;max-height:34vh;margin:0 auto 12px;border:3px solid #3a2230;image-rendering:auto}#card .cf{font-size:9px;margin:14px 0 16px;color:#8a6a6a;text-align:right}
@@ -610,7 +611,7 @@ let idleT=14,hintCD=0;
 /* ---------- главы ---------- */
 const CH=[
  {n:'Параллельные классы',steps:[
-  {txt:'Дойди до младшей гимназии на Тургеневской',at:'junior',cut:'grad',banner:'Июнь 2024<br>вручение аттестатов',
+  {txt:'Дойди до младшей гимназии на Тургеневской',at:'junior',cut:'grad',mini0:'gaze',banner:'Июнь 2024<br>вручение аттестатов',
    talk:['@* Младшая гимназия на Тургеневской. Вручение аттестатов за 9 класс. Все нарядные','Я тогда тебя увидел. Ну то есть по-настоящему увидел, первый раз за столько лет','Ты мне так понравилась… А я подумал: да куда мне к ней лезть вообще'],
    choice:{q:'Подойти к ней?',opts:[['Подойти',['Вот! А я тогда так и не подошёл','Зато сейчас хожу за тобой хвостиком везде ♥']],['Пройти мимо',['Вот так я тогда и сделал… И ещё полгода проходил мимо','Больше так не делаю. Даже не проси хахахаха']]]}},
   {txt:'Иди к старшей гимназии у Астора',at:'senior',banner:'10–11 класс',
@@ -618,8 +619,8 @@ const CH=[
  {n:'«У меня даже пенала нет»',steps:[
   {txt:'Подойди к старшей гимназии',at:'senior',cut:'chat909',
    talk:['@* Так началась наша переписка. 326 213 сообщений назад']},
-  {txt:'Собери ей всё для урока',fetch:[['pen','ручку','kex',[-20,8]],['case','пенал','astor',[40,10]],['watch','умные часы','pushBench',[0,-2]]],
-   talk:['Смотри: ручка, пенал и даже часы','Теперь у тебя всё есть. Я же говорил, что придумаю ♥'],quiz:{q:'Что я хотел одолжить у тебя на урок?',opts:['Умные часы','Ручку','Наушники'],a:0,ok:['А в итоге это я тебе всё принёс хахахаха']}},
+  {txt:'Собери ей всё для урока',at:'senior',talk:['@С у меня даже пенала нет','Так. До звонка меньше минуты. Я сбегаю!'],mini:'run',
+   post:['Смотри: ручка, пенал и даже часы','Теперь у тебя всё есть. Я же говорил, что придумаю ♥'],quiz:{q:'Что я хотел одолжить у тебя на урок?',opts:['Умные часы','Ручку','Наушники'],a:0,ok:['А в итоге это я тебе всё принёс хахахаха']}},
   {txt:'Иди в ПГ',at:'pg',banner:'19 марта 2025',
    talk:['@С надо нам общий тик ток аккаунт с танцами','@С как раз новый акк будет, там сто проц видео будет залетать','Ну давай, показывай движения. Я повторяю'],mini:'dance',
    post:['Залетит сто проц','Когда вернусь, снимем по-настоящему. Обещаю'],quiz:{q:'Что ты предложила завести?',opts:['Общий тикток с танцами','Общий канал','Кота'],a:0},reward:['garland','stocking']}]},
@@ -651,7 +652,7 @@ function stepPos(s){if(!s)return null;if(s.fetch){const left=s.fetch.filter(f=>!
   let best=null,bd=1e9;left.forEach(f=>{const sp=spot(f[2]);const x=sp.x+f[3][0],y=sp.y+f[3][1],d=Math.hypot(x-p.x,y-p.y);if(d<bd){bd=d;best={x,y,id:f[0],name:f[1]}}});return best}
   if(s.at)return spot(s.at,s.map);return null}
 function runStep(s){busy=true;const A=[];
-  if(s.banner)A.push(()=>chapter(s.banner,4));if(s.cut)A.push(()=>playCut(s.cut));if(s.talk)A.push(()=>talk(...lines(s.talk)));
+  if(s.banner)A.push(()=>chapter(s.banner,4));if(s.cut)A.push(()=>playCut(s.cut));if(s.mini0)A.push(()=>startMini(s.mini0));if(s.talk)A.push(()=>talk(...lines(s.talk)));
   if(s.choice)A.push(()=>askChoice(s.choice));if(s.mini)A.push(()=>startMini(s.mini));if(s.post)A.push(()=>talk(...lines(s.post)));if(s.quiz)A.push(()=>askQuiz(s.quiz));
   if(s.give)A.push(()=>{st.cf.push(s.give);say('Lit Energy с гранатом ♥',2.5)});
   if(s.hearts)A.push(()=>{for(let k=0;k<16;k++)spawnW('heart')});
@@ -667,7 +668,8 @@ function travel(id){fadeA=1;useMap(id);const s=id==='sochi'?M.spots.arrive:M.spo
 function chapterTick(){if(dCur||choiceOpen||MG||cardOpen||CS)return;if(afterQ.length){afterQ.shift()();return}
   if(busy||scene!=='world')return;const s=curStep();if(!s)return;if((s.map||'rostov')!==M.id&&!s.fetch)return;
   if(s.fetch){if(M.id!=='rostov')return;const it=stepPos(s);if(!it){runStep(s);return}if(Math.hypot(p.x-it.x,p.y-it.y)<14){st.cf.push(it.id);save();sfx('pick');const left=s.fetch.length-st.cf.length;say(`Нашла ${it.name}!`+(left?` Ещё ${left}`:''),2.5)}return}
-  const sp=stepPos(s);if(!sp||Math.hypot(p.x-sp.x,p.y-sp.y)<(s.r||20))runStep(s)}
+  const sp=stepPos(s);if(!sp||Math.hypot(p.x-sp.x,p.y-sp.y)<(s.r||20)){runStep(s);return}
+  const k=st.ch+'.'+st.cs;if(rideAsked!==k&&M.id==='rostov'){rideAsked=k;if(Math.hypot(p.x-sp.x,p.y-sp.y)>420)askRide(sp)}}
 
 /* ---------- мультики (кат-сцены) ---------- */
 let CS=null;
@@ -899,23 +901,94 @@ const wparts=[];function spawnW(type){wparts.push({type,x:p.x+(Math.random()-0.5
 
 /* ---------- мини-игры ---------- */
 let MG=null;
-function startMini(type){jv={x:0,y:0};MG={type,t:0,score:0,done:0};
+function startMini(type){jv={x:0,y:0};for(const k in keys)keys[k]=0;MG={type,t:0,score:0,done:0};
+  if(type==='gaze')Object.assign(MG,{fill:0,ph:'away',pt:2.4,stun:0,caught:0,hold:0,msg:'',mt:0,fx:[]});
+  if(type==='run')Object.assign(MG,{lane:1,x:0,v:115,dist:0,len:5200,next:130,ob:[],items:['pen','case','watch'],got:[],hearts:0,left:40,stun:0,hits:0,lastFree:1,msg:'',mt:0});
   if(type==='circles'){Object.assign(MG,{x:VW/2,items:[],need:10,got:0,stun:0,spawn:0.6})}
   if(type==='dance'){const pat=[0,1,2,3,0,2,1,3,0,0,3,3,1,2,1,2,0,1,2,3,3,2,1,0];MG.notes=pat.map((l,i)=>({l,t:2+i*0.64,s:0}));MG.end=2+pat.length*0.64+1.2;MG.fx=[];if(!musicOn)setMusic(true),MG.music=1}}
-function endMini(){const m=MG;MG=null;fadeA=0.8;
+function endMini(){const m=MG;MG=null;fadeA=0.8;for(const k in keys)keys[k]=0;jv={x:0,y:0};
+  if(m.type==='gaze')talk(m.caught===0?'Ни разу не спалился. Профессионал хахахаха':m.caught<3?'Ну спалился чуть-чуть. Ты сделала вид, что не заметила?':'Капец я палился, конечно, хахахаха');
+  if(m.type==='run'){const ok=m.left>0;st.hearts=(st.hearts||0)+m.hearts+(ok?5:0);save();
+    talk(ok?(m.hits?'Фух! Успел до звонка':'Успел и ни разу не врезался! Вообще красавчик'):'Опоздал… Зато всё принёс хахахаха',`@* Сердечек за забег: ${m.hearts+(ok?5:0)} ♥`)}
   if(m.type==='dance'){if(m.music)setMusic(false);const r=m.score/m.notes.length;talk(r>0.8?`${m.score} из ${m.notes.length}! Ты лучше всех танцуешь, это факт`:r>0.5?`${m.score} из ${m.notes.length}. Нормик! Тренируемся дальше`:`${m.score} из ${m.notes.length} хахахаха. Ничего, я тоже не попадал`)}}
 const LANE_K={arrowleft:0,a:0,arrowdown:1,s:1,arrowup:2,w:2,arrowright:3,d:3};
 const laneX=l=>(VW>>1)+(l-1.5)*26;
 function danceHit(l){if(!MG||MG.type!=='dance')return;let best=null,bd=0.2;MG.notes.forEach(n=>{if(n.s||n.l!==l)return;const d=Math.abs(n.t-MG.t);if(d<bd){bd=d;best=n}});
   if(best){best.s=1;MG.score++;MG.fx.push({l,t:0.3,ok:1})}else MG.fx.push({l,t:0.3,ok:0})}
-function miniTick(dt){const m=MG;m.t+=dt;
+/* «Не спались»: держать — смотреть на неё, отпустить, когда оборачивается */
+const gazeHold=m=>!!(m.hold||keys[' ']||keys.e||keys.enter);
+function gazeTick(m,dt){m.mt-=dt;m.stun-=dt;m.fx.forEach(q=>{q.t+=dt});m.fx=m.fx.filter(q=>q.t<1);
+  if(m.fill>=1){m.done+=dt;if(m.done>1.6)endMini();return}
+  if(m.t<2)return;
+  m.pt-=dt;if(m.pt<=0){if(m.ph==='away'){m.ph='warn';m.pt=0.62-m.fill*0.17}else if(m.ph==='warn'){m.ph='look';m.pt=0.9+Math.random()*0.7}else{m.ph='away';m.pt=Math.random()<0.25?0.8:1.4+Math.random()*1.6}}
+  const on=gazeHold(m)&&m.stun<=0;m.on=on;
+  if(on&&m.ph==='look'&&m.pt<1.5){m.caught++;m.stun=1.3;m.hold=0;m.fill=Math.max(0,m.fill-(m.caught>3?0.04:0.15));m.msg=['Спалился!','Быстро смотри в потолок','Делаю вид, что читаю','Бьин…'][m.caught%4];m.mt=1.4;sfx('no');return}
+  if(on){m.fill=Math.min(1,m.fill+dt*0.1);m.ht=(m.ht||0)-dt;if(m.ht<=0){m.ht=0.28;m.fx.push({t:0,o:Math.random()*10-5})}if(m.fill>=1)sfx('ok')}}
+function person(x,y,c1,c2,h){px(b,x-5,y-26,10,9,'#e8c0a0');px(b,x-6,y-29,12,5,h);px(b,x-7,y-17,14,11,c1);px(b,x-5,y-6,4,6,c2);px(b,x+1,y-6,4,6,c2)}
+function gazeRender(m){const g=Math.round(VH*0.66),cx=VW>>1;px(b,0,0,VW,VH,'#9fd3ee');px(b,0,g-92,VW,92,'#d9b98f');
+  for(let y=g-92;y<g;y+=8)for(let x=((y/8)&1)*8;x<VW;x+=16)px(b,x,y,15,7,'#cfab80');
+  for(let x=14;x<VW-20;x+=44){if(Math.abs(x+12-VW*0.74)<34)continue;px(b,x-2,g-76,28,40,'#fbf3e4');px(b,x,g-74,24,36,'#7fb2d8');px(b,x+11,g-74,2,36,'#fbf3e4')}
+  const hx=Math.round(VW*0.74),bx=Math.round(VW*0.24);px(b,hx-24,g-74,48,74,'#5a3a28');px(b,hx-1,g-74,2,74,'#3a2418');px(b,hx-40,g-6,80,6,'#e8e0d0');px(b,hx-48,g,96,7,'#d8cfbe');
+  px(b,0,g,VW,VH-g,'#b9b2a6');for(let x=0;x<VW;x+=24)px(b,x,g+7,1,VH-g,'#a8a195');px(b,hx-40,g-6,80,6,'#e8e0d0');px(b,hx-48,g,96,7,'#d8cfbe');px(b,0,VH-16,VW,16,'#7fb46a');
+  for(let i=0;i<6;i++){const x=hx-60+i*24,y=g-92-14+Math.round(Math.sin(t*1.5+i)*3);px(b,x-4,y-5,9,11,['#d8393a','#ffd36b','#7fb2ff'][i%3]);px(b,x,y+6,1,10,'#fff')}
+  [[0.42,0,'#fff','#2b2f3a','#5a3a28'],[0.5,8,'#f28aa0','#f28aa0','#e0b060'],[0.93,6,'#3f6a9a','#2b2f3a','#2b2b33'],[0.07,5,'#fff','#2b2f3a','#8a5a3c']].forEach(([k,d,a,c,h],i)=>person(Math.round(VW*k),g+22+d+(Math.sin(t*2+i*2)>0.8?-1:0),a,c,h));
+  const dr=(img,x,y,fl)=>{const w0=img.width*2,h0=img.height*2;b.save();b.translate(x,y);if(fl)b.scale(-1,1);b.drawImage(img,-w0/2,-h0,w0,h0);b.restore()};
+  const hd=m.ph==='look'?'down':m.ph==='warn'?'side':'up';dr(HER[hd][0][0],hx,g+14,m.ph==='warn');
+  dr(m.stun>0?HIM.up[0][0]:HIM.side[0][0],bx,g+44,false);
+  const ty=g+4-HER.down[0][0].height*2;if(m.ph==='warn')txt(b,'!',hx,ty,'#ffd36b',14);if(m.ph==='look')txt(b,'?',hx,ty,'#fff',12);
+  m.fx.forEach(q=>{const x=Math.round(bx+18+(hx-bx-36)*q.t),y=Math.round(g-4-Math.sin(q.t*3.14)*26-q.t*14+q.o);px(b,x-2,y,2,1,'#ff4f78');px(b,x+1,y,2,1,'#ff4f78');px(b,x-2,y+1,5,1,'#ff4f78');px(b,x-1,y+2,3,1,'#ff4f78');px(b,x,y+3,1,1,'#ff4f78')});
+  if(m.mt>0)txt(b,m.msg,Math.max(bx,m.msg.length*3+8),g-44,'#fff',6);
+  const bw=Math.min(200,VW-40);px(b,cx-bw/2-2,24,bw+4,12,'#3a2230');px(b,cx-bw/2,26,bw,8,'#f4dce4');px(b,cx-bw/2,26,Math.round(bw*m.fill),8,'#ff5f86');txt(b,'Влюбился',cx,15,'#3a2230',7);
+  px(b,0,VH-34,VW,34,'rgba(20,14,34,.75)');
+  if(m.fill>=1)txt(b,'Всё. Пропал окончательно ♥',cx,VH-17,'#ffe3ea',7);
+  else{txt(b,touch?'Держи палец — он смотрит на неё':'Держи пробел — он смотрит на неё',cx,VH-23,'#ffe3ea',6);txt(b,'Оборачивается? Отпускай!',cx,VH-10,'#ffd36b',6)}}
+/* «Успей до звонка»: забег по трём полосам */
+const RL=42;
+function runLane(d){const m=MG;if(!m||m.type!=='run'||m.fin)return;m.lane=Math.max(0,Math.min(2,m.lane+d))}
+function runTick(m,dt){m.mt-=dt;if(m.t<1.6)return;
+  if(m.fin){m.done+=dt;if(m.done>1.5)endMini();return}
+  m.left-=dt;m.stun-=dt;const pr=Math.min(1,m.dist/m.len),goal=m.stun>0?45:120+pr*85;m.v+=(goal-m.v)*Math.min(1,dt*5);m.dist+=m.v*dt;m.x+=((m.lane-1)*RL-m.x)*Math.min(1,dt*14);
+  const py=VH-46;m.ob.forEach(o=>{o.y+=(m.v+(o.k==='car'&&o.y>0?45:0))*dt;
+    if(o.off||Math.abs((o.l-1)*RL-m.x)>=24||Math.abs(o.y-py)>=(o.k==='car'?22:14))return;
+    if(o.k==='heart'){o.off=1;m.hearts++;sfx('pick')}
+    else if(o.k==='item'){o.off=1;if(!m.got.includes(o.id)){m.got.push(o.id);sfx('ok');m.msg={pen:'Ручка есть!',case:'Пенал есть!',watch:'Часы есть!'}[o.id];m.mt=1.3}}
+    else if(m.stun<=0){o.off=1;m.stun=0.8;m.hits++;sfx('no');m.msg=['Бьин!','Капец!','Ай, скользко','Осторожно!'][m.hits%4];m.mt=1}});
+  m.ob=m.ob.filter(o=>o.y<VH+40&&!(o.off&&(o.k==='heart'||o.k==='item')));
+  m.next-=m.v*dt;if(m.next<=0){m.next=112+Math.random()*26;
+    let fr=m.lastFree+(Math.random()*3|0)-1;fr=Math.max(0,Math.min(2,fr));m.lastFree=fr;
+    const want=m.items.find((id,i)=>!m.got.includes(id)&&pr>[0.15,0.45,0.75][i]&&!m.ob.some(o=>o.id===id));
+    if(want)m.ob.push({k:'item',id:want,l:fr,y:-24});else m.ob.push({k:'heart',l:fr,y:-24});
+    const oth=[0,1,2].filter(l=>l!==fr),n=Math.random()<0.25+pr*0.5?2:1;if(n===1)oth.splice(Math.random()*2|0,1);
+    oth.forEach(l=>m.ob.push({k:Math.random()<0.5?'car':Math.random()<0.5?'snow':'ice',l,y:-24,c:Math.random()*CAR_D.length|0}))}
+  if(m.dist>=m.len&&m.got.length===3){m.fin=1;m.ob=[];sfx('reward')}}
+function runRender(m){const cx=VW>>1,sc=m.dist,hw=RL*1.5+6;px(b,0,0,VW,VH,'#c9d2e2');
+  for(let i=-1;i<VH/64+2;i++){const y=Math.floor(i*64+sc%64),id=Math.floor(sc/64)-i;[[0,cx-hw-18],[cx+hw+18,VW]].forEach(([x0,x1],sd)=>{if(x1<=x0)return;const q=((id*7+sd*3)%OLDC.length+OLDC.length)%OLDC.length;px(b,x0,y,x1-x0,62,OLDC[q]);px(b,x0,y,x1-x0,14,'#f4f7fc');
+    for(let x=x0+6;x<x1-12;x+=20){px(b,x,y+22,11,14,(x+id)%3?'#ffe3a0':'#3a4560');px(b,x,y+42,11,14,(x+id)%2?'#3a4560':'#ffe3a0')}})}
+  px(b,cx-hw,0,hw*2,VH,'#4a5068');px(b,cx-hw-2,0,2,VH,'#fff');px(b,cx+hw,0,2,VH,'#fff');for(let y=-30+sc%30;y<VH;y+=30){px(b,cx-RL/2-1,Math.floor(y),2,14,'#aab2c8');px(b,cx+RL/2-1,Math.floor(y),2,14,'#aab2c8')}
+  const py=VH-46;m.ob.slice().sort((a,c)=>a.y-c.y).forEach(o=>{const x=cx+(o.l-1)*RL,y=Math.round(o.y);
+    if(o.k==='car')b.drawImage(CAR_D[o.c],x-16,y-17);
+    else if(o.k==='snow'){px(b,x-14,y-4,28,10,'#dfe7f4');px(b,x-10,y-9,20,6,'#fff');px(b,x-5,y-12,9,4,'#fff')}
+    else if(o.k==='ice'){px(b,x-14,y-5,28,11,'#8fc4ea');px(b,x-10,y-7,20,15,'#8fc4ea');px(b,x-7,y-4,8,2,'#e6f6ff')}
+    else if(o.k==='heart'){px(b,x-4,y-3,3,2,'#ff5f86');px(b,x+1,y-3,3,2,'#ff5f86');px(b,x-4,y-1,8,2,'#ff5f86');px(b,x-3,y+1,6,1,'#ff5f86');px(b,x-1,y+2,2,2,'#ff5f86')}
+    else{const r=11+Math.sin(t*8)*2;b.fillStyle='rgba(255,240,160,.85)';b.beginPath();b.arc(x,y,r,0,7);b.fill();b.drawImage(ICON[o.id],x-8,y-8)}});
+  const f=HIM.up[m.fin||m.t<1.6?0:Math.floor(t*(m.v/14))%4][0],x=cx+Math.round(m.x);if(!(m.stun>0&&(t*14|0)%2)){b.fillStyle='rgba(20,20,40,.35)';b.fillRect(x-9,py+12,18,3);b.drawImage(f,Math.round(x-f.width/2),py+14-f.height)}
+  px(b,0,0,VW,38,'rgba(20,14,34,.85)');txt(b,m.left>0?`До звонка ${Math.ceil(m.left)}`:'Звонок уже был…',cx,11,m.left<10?'#ff8a8a':'#ffe3ea',8);
+  m.items.forEach((id,i)=>{b.globalAlpha=m.got.includes(id)?1:0.28;b.drawImage(ICON[id],cx-34+i*26,18);b.globalAlpha=1});txt(b,`♥${m.hearts}`,VW-24,11,'#ff8aa8',7);
+  px(b,0,38,VW,3,'#3a2230');px(b,0,38,Math.round(VW*Math.min(1,m.dist/m.len)),3,'#ffd36b');
+  if(m.mt>0)txt(b,m.msg,cx,py-44,'#fff',8);if(m.fin)txt(b,m.left>0?'Успел!':'Добежал!',cx,VH>>1,'#ffd36b',12);
+  if(m.t<3.4){px(b,0,(VH>>1)-24,VW,44,'rgba(20,14,34,.8)');txt(b,'Собери ручку, пенал и часы',cx,(VH>>1)-9,'#ffe3ea',7);txt(b,touch?'Тапай слева или справа':'Стрелки влево и вправо',cx,(VH>>1)+8,'#ffd36b',7)}}
+/* сразу предложить такси к далёкому заданию */
+let rideAsked='';
+function askRide(sp){choiceOpen=true;chEl.innerHTML=`<div class="q">${curStep().txt}</div><button data-r="1">Поехали на такси</button><button>Пройдёмся, соберём сердечки</button>`;chEl.style.display='flex';
+  chEl.querySelectorAll('button').forEach(bt=>bt.onclick=e=>{e.stopPropagation();chEl.style.display='none';choiceOpen=false;if(bt.dataset.r)taxiTo(sp.x,sp.y+10,null)})}
+function miniTick(dt){const m=MG;m.t+=dt;if(m.type==='gaze'){gazeTick(m,dt);return}if(m.type==='run'){runTick(m,dt);return}
   if(m.type==='circles'){if(m.got>=m.need){m.done+=dt;if(m.done>0.8)endMini();return}
     const vx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0)+jv.x;if(m.stun>0)m.stun-=dt;else m.x=Math.max(14,Math.min(VW-14,m.x+vx*170*dt));
     m.spawn-=dt;if(m.spawn<=0){m.spawn=0.55+Math.random()*0.4;m.items.push({x:16+Math.random()*(VW-32),y:-10,v:55+Math.random()*45+m.got*3,bad:Math.random()<0.22})}
     const cy=VH-34;m.items.forEach(it=>{it.y+=it.v*dt;if(!it.gone&&Math.abs(it.y-cy)<10&&Math.abs(it.x-m.x)<16){it.gone=1;if(it.bad){m.stun=0.9}else m.got++}});
     m.items=m.items.filter(it=>!it.gone&&it.y<VH+12)}
   if(m.type==='dance'){m.notes.forEach(n=>{if(!n.s&&m.t-n.t>0.22)n.s=-1});m.fx.forEach(f=>f.t-=dt);m.fx=m.fx.filter(f=>f.t>0);if(m.t>m.end)endMini()}}
-function miniRender(){const m=MG;px(b,0,0,VW,VH,'#161a33');for(let i=0;i<40;i++)px(b,(i*53)%VW,(i*97+Math.floor(t*10)*(i%3))%VH,1,1,'#3a4270');b.textAlign='center';
+function miniRender(){const m=MG;b.textAlign='center';if(m.type==='gaze'){gazeRender(m);return}if(m.type==='run'){runRender(m);return}px(b,0,0,VW,VH,'#161a33');for(let i=0;i<40;i++)px(b,(i*53)%VW,(i*97+Math.floor(t*10)*(i%3))%VH,1,1,'#3a4270');b.textAlign='center';
   if(m.type==='circles'){txt(b,`Кружочки ${m.got}/${m.need}`,VW>>1,30,'#ffe3ea',8);
     m.items.forEach(it=>{const x=Math.round(it.x),y=Math.round(it.y);b.fillStyle=it.bad?'#6a6e80':'#ffffff';b.beginPath();b.arc(x,y,9,0,7);b.fill();b.fillStyle=it.bad?'#9aa0b4':'#f28aa0';b.beginPath();b.arc(x,y,7,0,7);b.fill();
       if(it.bad){b.fillStyle='#2b2f3a';b.fillRect(x-4,y-1,8,2)}else{b.fillStyle='#fff';b.fillRect(x-1,y-3,2,6);b.fillRect(x+1,y-2,1,4);b.fillRect(x+2,y-1,1,2)}});
@@ -939,8 +1012,8 @@ let MAPPINS=[],MAPT=null;
 const taxiOK=()=>scene==='world'&&M.id==='rostov'&&!CS&&!dCur&&!MG;
 function freeNear(x,y){for(let d=0;d<120;d+=6)for(const [dx,dy] of [[0,d],[0,-d],[d,0],[-d,0],[d,d],[-d,d]]){const nx=x+dx,ny=y+dy;if(!hit(nx,ny,solids)&&!hit(nx-22,ny,solids))return[nx,ny]}return[x,y]}
 function taxiTo(x,y,name){mapOpen=false;const [nx,ny]=freeNear(x,y);sfx('pick');fadeA=1.8;p.x=nx;p.y=ny;p.dir='down';bot.x=nx-22;bot.y=ny;bot.dir='down';
-  st.taxi=(st.taxi||0)+1;save();say(st.taxi===1?`Такси до «${name}». Приехали! Ходить пешком больше не обязательно ♥`:pick([`Приехали: ${name}`,`Такси до «${name}», без пробок хахахаха`,`${name}! Быстро домчали`]),2.6)}
-function mapTap(e){const x=e.clientX,y=e.clientY;if(MAPT&&Math.hypot(x-MAPT.x,y-MAPT.y)<MAPT.r){taxiTo(MAPT.tx,MAPT.ty,'цели');return true}
+  st.taxi=(st.taxi||0)+1;save();if(!name)say(pick(['Приехали!','Быстро домчали','Без пробок хахахаха']),2);else say(st.taxi===1?`Такси до «${name}». Приехали! Ходить пешком больше не обязательно ♥`:pick([`Приехали: ${name}`,`Такси до «${name}», без пробок хахахаха`,`${name}! Быстро домчали`]),2.6)}
+function mapTap(e){const x=e.clientX,y=e.clientY;if(MAPT&&Math.hypot(x-MAPT.x,y-MAPT.y)<MAPT.r){taxiTo(MAPT.tx,MAPT.ty,null);return true}
   let best=null,bd=1e9;MAPPINS.forEach(q=>{const b0=q.box,inB=b0&&x>=b0.x&&x<=b0.x+b0.w&&y>=b0.y&&y<=b0.y+b0.h,d=Math.hypot(x-q.x,y-q.y);if((d<q.r||inB)&&d<bd){bd=d;best=q}});
   if(best){const v=MAPS.rostov.spots[best.key];taxiTo(v.x,v.y+10,best.name);return true}return false}
 function drawMapHD(){const m=MAPS.rostov,G=m.geo;const on=mapOpen&&G&&(scene==='room'||M.id==='rostov');mapc.style.display=on?'block':'none';if(!on)return false;
@@ -1010,13 +1083,13 @@ document.getElementById('bMap').onclick=e=>{e.stopPropagation();mapOpen=!mapOpen
 const KM={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyE:'e',KeyM:'m',ArrowUp:'arrowup',ArrowDown:'arrowdown',ArrowLeft:'arrowleft',ArrowRight:'arrowright',Space:' ',Enter:'enter'};
 const kn=e=>KM[e.code]||e.key.toLowerCase();
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
-const keys={};addEventListener('keydown',e=>{const k=kn(e);if(KM[e.code])e.preventDefault();if(CS){if(!e.repeat&&['Space','Enter','KeyE'].includes(e.code))cutSkip();return}if(MG&&MG.type==='dance'&&LANE_K[k]!=null&&!e.repeat){danceHit(LANE_K[k]);return}if(k==='m'&&scene!=='title'&&!MG){mapOpen=!mapOpen;return}if(dCur&&(k===' '||k==='enter'||k==='e')){advance();e.preventDefault();return}if(!dCur&&nearAct&&scene==='room'&&(k==='e'||k===' '||k==='enter')){doAct(nearAct);e.preventDefault();return}keys[k]=1});addEventListener('keyup',e=>{keys[kn(e)]=0});
+const keys={};addEventListener('keydown',e=>{const k=kn(e);if(KM[e.code])e.preventDefault();if(CS){if(!e.repeat&&['Space','Enter','KeyE'].includes(e.code))cutSkip();return}if(MG&&MG.type==='dance'&&LANE_K[k]!=null&&!e.repeat){danceHit(LANE_K[k]);return}if(MG&&MG.type==='run'&&!e.repeat){if(k==='arrowleft'||k==='a')runLane(-1);if(k==='arrowright'||k==='d')runLane(1);return}if(k==='m'&&scene!=='title'&&!MG){mapOpen=!mapOpen;return}if(dCur&&(k===' '||k==='enter'||k==='e')){advance();e.preventDefault();return}if(!dCur&&nearAct&&scene==='room'&&(k==='e'||k===' '||k==='enter')){doAct(nearAct);e.preventDefault();return}keys[k]=1});addEventListener('keyup',e=>{keys[kn(e)]=0});
 const joy=document.getElementById('joy'),knob=document.getElementById('knob');let jv={x:0,y:0},jid=null,jo=null;
-addEventListener('pointerdown',e=>{if(scene==='title'||cardOpen||(e.target&&e.target.closest&&e.target.closest('button,#chl,#choice')))return;if(CS){cutSkip();return}if(mapOpen){if(!mapTap(e))mapOpen=false;return}if(MG&&MG.type==='dance'){const rc=cv.getBoundingClientRect();const bx=(e.clientX-rc.left)/scale;danceHit(Math.max(0,Math.min(3,Math.round((bx-(VW>>1))/26+1.5))));return}if(dCur){advance();return}if(e.pointerType==='mouse')return;jid=e.pointerId;jo={x:e.clientX,y:e.clientY};joy.style.display='block';joy.style.left=jo.x+'px';joy.style.top=jo.y+'px'});
+addEventListener('pointerdown',e=>{if(scene==='title'||cardOpen||(e.target&&e.target.closest&&e.target.closest('button,#chl,#choice')))return;if(CS){cutSkip();return}if(mapOpen){if(!mapTap(e))mapOpen=false;return}if(MG&&MG.type==='gaze'){MG.hold=1;return}if(MG&&MG.type==='run'){runLane(e.clientX<innerWidth/2?-1:1);return}if(MG&&MG.type==='dance'){const rc=cv.getBoundingClientRect();const bx=(e.clientX-rc.left)/scale;danceHit(Math.max(0,Math.min(3,Math.round((bx-(VW>>1))/26+1.5))));return}if(dCur){advance();return}if(e.pointerType==='mouse')return;jid=e.pointerId;jo={x:e.clientX,y:e.clientY};joy.style.display='block';joy.style.left=jo.x+'px';joy.style.top=jo.y+'px'});
 addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;let dx=e.clientX-jo.x,dy=e.clientY-jo.y;const d=Math.hypot(dx,dy),m=36;if(d>m){dx*=m/d;dy*=m/d}
   knob.style.transform=`translate(${dx}px,${dy}px)`;jv={x:dx/m,y:dy/m}});
 const jend=e=>{if(e.pointerId!==jid)return;jid=null;jv={x:0,y:0};joy.style.display='none';knob.style.transform=''};
-addEventListener('pointerup',jend);addEventListener('pointercancel',jend);
+addEventListener('pointerup',jend);addEventListener('pointercancel',jend);['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,()=>{if(MG)MG.hold=0}));
 const touch=matchMedia('(pointer:coarse)').matches;
 document.getElementById('hint').textContent=touch?'Води пальцем по экрану, чтобы ходить':'Стрелки или WASD — ходить';
 

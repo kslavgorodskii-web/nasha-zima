@@ -18,6 +18,15 @@ import hashlib,json
 V={f.name:hashlib.md5(f.read_bytes()).hexdigest()[:8] for f in sorted((R/'js').glob('*.js'))}
 imp=json.dumps({'imports':{f'./js/{n}':f'./js/{n}?v={v}' for n,v in V.items()}})
 rep('</body>',f'<script type="importmap">{imp}</script>\n<script type="module" src="js/main.js?v={V["main.js"]}"></script>\n</body>')
+# номер версии: игра сверяет его с сайтом и сама берёт новую (см. fresh ниже)
+ver=hashlib.md5(s.encode()).hexdigest()[:10]
+rep('</body>','''<script>
+/* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
+{const VER='%s';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(fresh,60000)}
+</script>
+</body>'''%ver)
+(R/'version.txt').write_text(ver+'\n')
 (R/'index.html').write_text(s)
 for f in G.iterdir():
     if f.is_file() and f.name!='index.html':shutil.copy(f,R/f.name)

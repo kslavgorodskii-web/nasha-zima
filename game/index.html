@@ -133,7 +133,7 @@ body.tch #act i{background:var(--rose);border:3px solid rgba(255,255,255,.85);bo
 #choice:not(.kex) .q{background:rgba(30,22,50,.86);border:1.5px solid var(--ln);border-radius:16px}#choice:not(.kex) button,#title button,#card button,#chl button{background:var(--rose);border:1.5px solid rgba(255,255,255,.6);border-radius:16px;box-shadow:0 5px 14px rgba(120,20,60,.35);transition:transform .12s}#choice:not(.kex) button[data-i="-1"]{background:rgba(58,46,84,.9)!important}
 #title button{border-radius:26px;padding:17px 32px}#chl .gf button:disabled{background:#d9c8c4;box-shadow:none;border-color:transparent}
 #card .cb,#chl .cb{border:0;border-radius:22px;box-shadow:0 16px 44px rgba(8,4,20,.5)}
-#mapb button{padding:13px 17px}#mapb #mcl{background:var(--rose);border-color:rgba(255,255,255,.55)}#mapb #mz{background:linear-gradient(160deg,#ffe07a,#ffbf3a);color:#4a2f10}
+#mapb button{padding:13px 17px}#mapb #mcl{background:var(--rose);border-color:rgba(255,255,255,.55)}#mapb #mz,#mapb #mp{background:linear-gradient(160deg,#ffe07a,#ffbf3a);color:#4a2f10;min-width:48px;font-size:15px;padding:10px 0}
 #paint .pbox{border:0;border-radius:22px}#paint .pal i{border-width:2px;border-radius:50%}#paint .pbt button{border:0;border-radius:16px;background:var(--rose);color:#fff}
 @media(min-aspect-ratio:1/1) and (min-height:600px){#menu .ic{width:58px;height:58px;min-height:0;padding:0}#menu .ic svg{width:29px;height:29px}#menu #bGift{min-height:58px;border-radius:29px;padding:0 20px}#menu #bTaxi{min-height:60px;border-radius:30px;padding:0 20px}#hud{top:calc(80px + env(safe-area-inset-top))}}
 @media(min-aspect-ratio:1/1) and (max-height:500px){#hud{top:calc(64px + env(safe-area-inset-top))}}
@@ -151,7 +151,7 @@ body.tch #act i{background:var(--rose);border:3px solid rgba(255,255,255,.85);bo
 <div id="card"><div class="cb"><div class="ct"></div><div class="cx"></div><img class="cp" alt=""><div class="cf">— твой Кирюш</div><button id="cardok">Сохранить ♥</button></div></div>
 <div id="dlg" class="ui"><div class="nm">Кирюш</div><div class="tx"></div><div class="nx"></div></div>
 <div id="joy"><svg viewBox="0 0 124 124" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M55 16l7-7 7 7M55 108l7 7 7-7M16 55l-7 7 7 7M108 55l7 7-7 7"/></svg><div id="knob"><svg viewBox="0 0 24 24" fill="#e2486f"><path d="M12 20.5C5.5 15.6 3 12.4 3 8.9 3 6.2 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.600 4 16.300 4 18.900 4 21 6.200 21 8.900c0 3.500-2.500 6.700-9 11.600z"/></svg></div></div><div id="pads"></div><div id="rot"><i></i><div id="rotT"></div><button id="rotB">Играть так</button></div>
-<button id="act"></button><button id="mgx">Хватит</button><div id="mapb"><button id="mz">Весь город</button><button id="mcl">Закрыть</button></div>
+<button id="act"></button><button id="mgx">Хватит</button><div id="mapb"><button id="mz" aria-label="Дальше">−</button><button id="mp" aria-label="Ближе">+</button><button id="mcl">Закрыть</button></div>
 <div id="menu" class="ui"><button id="bCh" class="ic" aria-label="Главы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500C10 5 7 4.500 3 4.800v13.700c4-.3 7 .2 9 1.700 2-1.500 5-2 9-1.700V4.800c-4-.3-7 .2-9 1.700zM12 6.500v13.700"/></svg></button><button id="bMap" class="ic" aria-label="Карта"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.500s7-6.300 7-11.700A7 7 0 0 0 5 9.800c0 5.400 7 11.700 7 11.700z"/><circle cx="12" cy="9.700" r="2.600"/></svg></button><button id="bTaxi" style="display:none"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.500v-4l2.200-5h11.600l2.200 5v4zM4 12.500h16M9.500 7.500V5h5v2.500"/><circle cx="7.500" cy="17" r="1.800" fill="currentColor"/><circle cx="16.500" cy="17" r="1.800" fill="currentColor"/></svg>Такси</span></button><button id="bGift" aria-label="Подарки">♥ 0</button><button id="bMus" class="ic" aria-label="Музыка">♪</button></div>
 <div id="choice" class="ui"></div>
 <div id="paint"><div class="pbox"><div class="pt"></div><canvas id="pcv" width="16" height="16"></canvas><div class="pal"></div><div class="pbt"><button data-a="clear">Стереть</button><button data-a="ok">Готово ♥</button></div></div></div>
@@ -1284,11 +1284,11 @@ function mapTap(e){const x=e.clientX,y=e.clientY;if(MAPT&&Math.hypot(x-MAPT.x,y-
 function drawMapHD(){const m=MAPS.rostov,G=m.geo;const on=mapOpen&&G&&(scene==='room'||M.id==='rostov');mapc.style.display=on?'block':'none';if(!on){MV=null;return false}
   const dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(mapc.width!==W*dpr*1|0||mapc.height!==H*dpr|0){mapc.width=W*dpr|0;mapc.height=H*dpr|0}
   const c=mx;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#0b0e1c';c.fillRect(0,0,W,H);
-  const top=Math.max(W>H?58:44,H*0.07),bot=W>H?44:98,vw=W-24,vh=H-top-bot,k0=Math.min(vw/G.LW,vh/G.LH),kB=Math.max(k0,Math.min(.3,vh/G.LH));
-  if(!MV){const o=scene==='room'?m.spots.house:p;MV={k:kB,x:o.x/G.S,y:o.y/G.S}}
-  const k=MV.k=Math.max(k0,Math.min(.75,MV.k)),lim=(v,size,view)=>size*k<=view?size/2:Math.max(view/2/k,Math.min(size-view/2/k,v));MV.x=lim(MV.x,G.LW,vw);MV.y=lim(MV.y,G.LH,vh);MV.k0=k0;MV.kB=Math.max(kB,k0*1.8);MV.cx=W/2;MV.cy=top+vh/2;
+  const top=Math.max(W>H?58:44,H*0.07),bot=W>H?44:98,vw=W-24,vh=H-top-bot,k0=Math.min(vw/G.LW,vh/G.LH);
+  if(!MV){const o=scene==='room'?m.spots.house:p;MV={k:k0,x:o.x/G.S,y:o.y/G.S}}if(MV.k0&&MV.k0!==k0)MV.k=k0;/* повернули экран — снова весь город */
+  const k=MV.k=Math.max(k0,Math.min(.75,MV.k)),lim=(v,size,view)=>size*k<=view?size/2:Math.max(view/2/k,Math.min(size-view/2/k,v));MV.x=lim(MV.x,G.LW,vw);MV.y=lim(MV.y,G.LH,vh);MV.k0=k0;MV.cx=W/2;MV.cy=top+vh/2;
   const gx=W/2-MV.x*k,gy=MV.cy-MV.y*k,ox=Math.max(12,gx),oy=Math.max(top,gy),mw=Math.min(vw,G.LW*k),mh=Math.min(vh,G.LH*k),sh0=Math.max(0,(ox-gx)/k),X=v=>gx+v*k,Y=v=>gy+v*k,far=k<k0*1.35,small=k<.16,inM=(x,y)=>x>ox+2&&x<ox+mw-2&&y>oy+2&&y<oy+mh-2;
-  if(mzB.textContent!==(far?'Ближе':'Весь город'))mzB.textContent=far?'Ближе':'Весь город';
+  mzB.style.opacity=k>k0*1.01?1:.4;
   const s0=curStep&&curStep(),tg=target();MAPPINS=[];MAPT=null;
   const fs=small?7:Math.max(8,Math.min(14,Math.round(k*30))),F=n=>`${n}px "Press Start 2P"`;
   c.font=F(Math.min(18,fs+4));c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffe3ea';c.fillText('Ростов-на-Дону',W/2,top/2+2);
@@ -1362,7 +1362,9 @@ addEventListener('pointermove',e=>{const q=MPT.get(e.pointerId);if(!q||!mapOpen|
   if(MPT.size===1){if(mMoved>8){MV.x-=(x-q.x)/MV.k;MV.y-=(y-q.y)/MV.k}}else{const o=[...MPT].find(([id])=>id!==e.pointerId)[1],d0=Math.hypot(q.x-o.x,q.y-o.y),d1=Math.hypot(x-o.x,y-o.y);MV.x-=(x-q.x)/2/MV.k;MV.y-=(y-q.y)/2/MV.k;if(d0>10)mapZoom(d1/d0,(x+o.x)/2,(y+o.y)/2)}q.x=x;q.y=y});
 addEventListener('pointerup',e=>{if(!MPT.delete(e.pointerId))return;if(mapOpen&&MV&&!MPT.size&&mMoved<=8)mapTap(e)});addEventListener('pointercancel',e=>MPT.delete(e.pointerId));
 addEventListener('wheel',e=>{if(mapOpen&&MV){e.preventDefault();mapZoom(Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.006),e.clientX,e.clientY)}},{passive:false});
-mzB.onclick=e=>{e.stopPropagation();if(!MV)return;if(mzB.textContent==='Ближе'){MV.k=MV.kB;const o=scene==='room'?MAPS.rostov.spots.house:p;MV.x=o.x/2;MV.y=o.y/2}else MV.k=MV.k0};
+mzB.onclick=e=>{e.stopPropagation();if(!MV)return;mapZoom(1/1.5,MV.cx,MV.cy)};
+/* «+» приближает к тому месту, где вы стоите */
+document.getElementById('mp').onclick=e=>{e.stopPropagation();if(!MV)return;if(MV.k<MV.k0*1.01){const o=scene==='room'?MAPS.rostov.spots.house:p;MV.x=o.x/2;MV.y=o.y/2}mapZoom(1.5,MV.cx,MV.cy)};
 document.getElementById('mcl').onclick=e=>{e.stopPropagation();mapOpen=false};
 const joy=document.getElementById('joy'),knob=document.getElementById('knob');let jv={x:0,y:0},jid=null,jo=null;
 addEventListener('pointerdown',e=>{if(scene==='title'||cardOpen||(e.target&&e.target.closest&&e.target.closest('button,#chl,#choice')))return;if(CS){cutSkip();return}if(mapOpen){mapDown(e);return}if(isRide(MG)&&MG.type!=='skate'){rideTap(Math.max(0,Math.min(2,e.clientX/innerWidth*3|0)),e);return}if(MG&&MG.type==='gaze'){MG.hold=1;return}if(MG&&MG.type==='run'){runLane(e.clientX<innerWidth/2?-1:1);return}if(MG&&MG.type==='dance'){const rc=cv.getBoundingClientRect();const bx=(e.clientX-rc.left)/scale;danceHit(Math.max(0,Math.min(3,Math.round((bx-(VW>>1))/26+1.5))));return}if(dCur){advance();return}if(e.pointerType==='mouse'||jid!==null)return;jid=e.pointerId;jo={x:e.clientX,y:e.clientY};joy.className='';joy.style.display='block';joy.style.left=jo.x+'px';joy.style.top=jo.y+'px'});

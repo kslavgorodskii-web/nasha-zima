@@ -473,7 +473,11 @@ const OUR=[
  {id:'mand',n:'Мандаринки',x:1240,y:2446,oy:2434,s:22,h:3.2,t:['@С половинку тебе','Вот это любовь']},
  {id:'wheel',n:'Колесо обозрения',ride:'wheel',go:'Прокатиться на колесе',x:6360,y:1276,s:0,h:3.2,r:70,ox:6360,oy:1262,t:['@С ого, какое высокое','Сядем вместе. Буду держать за руку']},
  {id:'theatre',n:'Театр-трактор',x:7096,y:1306,s:0,h:3.2,r:80,ox:7096,oy:1290,t:['@С хахахаха, реально трактор','Сходим сюда красивые ♥']},
- {id:'easel',n:'Художка',x:2012,y:1002,oy:988,s:12,h:2.9,t:['@С у меня художка в три','Беги. Я подожду ♥']}];
+ {id:'easel',n:'Художка',x:2012,y:1002,oy:988,s:12,h:2.9,t:['@С у меня художка в три','Беги. Я подожду ♥']},
+ {id:'merry',n:'Карусель',ride:'merry',go:'Прокатиться на карусели',x:6240,y:874,ox:6240,oy:812,s:0,h:6.4,r:80,t:['@С хочу на лошадку','Какую скажешь']},
+ {id:'vata',n:'Сладкая вата',x:6450,y:844,ox:6450,oy:818,s:0,h:4.3,r:52,t:['@С ватааа','Она больше тебя хахахаха']},
+ {id:'tir',n:'Тир',ride:'tir',go:'Пострелять в тире',x:6880,y:848,ox:6880,oy:828,s:0,h:4.6,r:66,t:['Спорим, выбью тебе мишку?','@С спорим, я сама']},
+ {id:'slide',n:'Горка',ride:'slide',go:'Скатиться с горки',x:7140,y:852,ox:7240,oy:826,s:0,h:6,r:70,t:['@С высоко…','Я сзади, держу']}];
 function buildRostov(){const S=2,LW=3740,LH=1700,W=LW*S,H=LH*S;const m=newMap('rostov',W,H,4560);seed=11;const G=w;
   const XB=[[0,310],[336,866],[910,1240],[1266,1520],[1546,1800],[1840,2100],[2126,2380],[2410,2690],[2716,2990],[3030,3330],[3356,3740]];
   const YB=[[0,110],[140,332],[362,500],[544,730],[774,880],[906,1010],[1036,1220],[1252,1420],[1450,1540]];
@@ -508,7 +512,7 @@ function buildRostov(){const S=2,LW=3740,LH=1700,W=LW*S,H=LH*S;const m=newMap('r
     for(let x=X0;x<X1;x+=3){const h=(Math.sin(x*0.31)+Math.sin(x*0.07)*1.4+2.6)|0;if(h>0){px(G,x,Y1+2,3,h,'#e3e9f2');px(G,x,Y0-h,3,h,'#e3e9f2')}}
     for(let y=Y0;y<Y1;y+=3){const h=(Math.sin(y*0.29)+Math.sin(y*0.06)*1.4+2.6)|0;if(h>0){px(G,X1+2,y,h,3,'#e3e9f2');px(G,X0-h,y,h,3,'#e3e9f2')}}};
   YB.forEach(([y0,y1],j)=>XB.forEach(([x0,x1],i)=>{if(j===3&&i===2)return;walk(x0,y0,x1,y1)}));
-  walk(910,544,1240,730);
+  walk(910,544,1240,730);walk(3300,362,3400,500);
   {const Y0=1220*S,Y1=1252*S;[Y0+18,Y0+42].forEach(y=>{px(G,0,y,W,2,'#3e4352');px(G,0,y+8,W,2,'#3e4352');px(G,0,y,W,1,'#b9bfcc');px(G,0,y+8,W,1,'#b9bfcc')})}
   // Пушкинский бульвар (пешеходный)
   walk(0,500,LW,544);px(G,0,510*S,W,24*S,'#d6dce6');for(let x=0;x<W;x+=16)px(G,x,510*S,1,24*S,'#c2c9d6');for(let x=600;x<W;x+=1400)txt(G,'ПУШКИНСКАЯ',x,522*S,'#9aa3b4',8);
@@ -524,6 +528,15 @@ function buildRostov(){const S=2,LW=3740,LH=1700,W=LW*S,H=LH*S;const m=newMap('r
   const busy=(j,i)=>j===3||i===1||i===2;
   YB.forEach(([y0,y1],j)=>XB.forEach(([x0,x1],i)=>{const ix0=x0+14,iy0=y0+14,ix1=x1-14,iy1=y1-14;
     if(j===3&&i===2)return;
+    if(j===2&&i===10)return;
+    /* северная часть парка Революции: от Горького до Пушкинской */
+    if(j===2&&i===9){const a=ix0,c=XB[10][1]-14,cx=3343;px(w,a,iy0,c-a,iy1-iy0+14,'#eef3fa');for(let k=0;k<900;k++)px(w,a+rnd()*(c-a)|0,iy0+rnd()*(iy1-iy0)|0,2,1,['#dfe7f3','#ffffff'][k%2]);
+      px(w,cx-16,iy0-14,32,iy1-iy0+28,'#d6dce6');px(w,a,iy0+62,c-a,20,'#d6dce6');for(let x=a;x<c;x+=10)px(w,x,iy0+62,1,20,'#c2c9d6');
+      px(w,3084,iy0+8,72,44,'#d8394a');px(w,3090,iy0+12,60,34,'#ffd36b');px(w,3211,iy0+12,28,26,'#ff9ab4');px(w,3408,iy0+8,64,30,'#3f6a9a');px(w,3552,iy0+22,130,16,'#bfe0f4');
+      sol.push({x:a,y:iy0,w:cx-20-a,h:5},{x:cx+20,y:iy0,w:c-cx-20,h:5},{x:3082,y:iy0+2,w:76,h:52},{x:3208,y:iy0+2,w:34,h:36},{x:3406,y:iy0+2,w:68,h:38},{x:3550,y:iy0+2,w:140,h:40},{x:cx-27,y:iy1-2,w:8,h:5},{x:cx+19,y:iy1-2,w:8,h:5});sp.revol={x:cx,y:iy1-16};
+      [[3060,26],[3182,24],[3268,22],[3300,30],[3386,28],[3496,24],[3524,34],[3708,28],[3070,104],[3190,106],[3290,102],[3400,104],[3500,106],[3600,102],[3700,106]].forEach(([x,d],q)=>{props.push({img:q%3===1?BARE:PINE[q%2],x,y:iy0+d});sol.push({x:x-4,y:iy0+d-4,w:8,h:4})});
+      [3130,3250,3440,3560,3660].forEach(x=>{props.push({img:BENCH,x,y:iy0+98});sol.push({x:x-14,y:iy0+90,w:28,h:8})});
+      [[3066,62],[3180,60],[3262,60],[3318,60],[3388,60],[3492,60],[3536,92],[3708,60]].forEach(([x,d])=>{props.push({img:LAMP,x,y:iy0+d});lights.push({x,y:iy0+d-40,r:50})});return}
     if(j===3&&i===9){px(w,ix0,iy0,ix1-ix0,iy1-iy0,'#eef3fa');for(let k=0;k<400;k++)px(w,ix0+rnd()*(ix1-ix0)|0,iy0+rnd()*(iy1-iy0)|0,2,1,'#dfe7f3');const cx=(ix0+ix1)>>1;px(w,cx-16,iy0,32,iy1-iy0,'#d6dce6');px(w,ix0,iy0+104,ix1-ix0,20,'#d6dce6');
       w.strokeStyle='#e8ecf6';w.lineWidth=4;w.beginPath();w.arc(cx,iy0+50,44,0,7);w.stroke();w.strokeStyle='#7fb2ff';w.lineWidth=1;for(let q=0;q<8;q++){const a=q*.785;w.beginPath();w.moveTo(cx,iy0+50);w.lineTo(cx+Math.cos(a)*44,iy0+50+Math.sin(a)*44);w.stroke()}
       sol.push({x:cx-46,y:iy0+42,w:92,h:18});sp.wheel={x:cx,y:iy0+84};for(let q=0;q<14;q++){const x=ix0+16+(q%7)*38,y=iy0+(q<7?82:150)+(q*13)%14;if(Math.abs(x-cx)<40)continue;props.push({img:q%3?PINE[q%2]:BARE,x,y});sol.push({x:x-4,y:y-4,w:8,h:4})}[[-30,132],[30,132],[-30,96],[30,96]].forEach(([dx,dy])=>{props.push({img:LAMP,x:cx+dx,y:iy0+dy});lights.push({x:cx+dx,y:iy0+dy-40,r:50})});return}
@@ -578,7 +591,7 @@ function buildRostov(){const S=2,LW=3740,LH=1700,W=LW*S,H=LH*S;const m=newMap('r
   [[1,1,5,54,0.3],[1,-1,5,54,0.75],[4,1,5,52,0.3],[4,-1,5,52,0.75],[8,1,5,50,0.3],[8,-1,5,50,0.75]].forEach(([vi,dir,n,spd,f],li2)=>{const v=VR[vi];const x=Math.round(v[1]*S+(v[2]-v[1])*S*f);
     for(let k=0;k<n;k++)m.cars.push({h:0,x,y:(k*1570*S/n+li2*190)%(1570*S),dir,sp:spd,v:spd,c:(k*3+li2)%7,ymax:vi===4?H:1570*S})});
   {const q=0.25,c=document.createElement('canvas');c.width=LW*S*q/2|0;c.height=LH*S*q/2|0;const g=c.getContext('2d');const Z=v=>Math.round(v*S*q/2);const F=(x,y,wd,h,col)=>{g.fillStyle=col;g.fillRect(Z(x),Z(y),Math.max(1,Z(x+wd)-Z(x)),Math.max(1,Z(y+h)-Z(y)))};
-    F(0,0,LW,LH,'#f6f1e7');YB.forEach(([y0,y1],j)=>XB.forEach(([x0,x1],i)=>{F(x0,y0,x1-x0,y1-y0,'#ffffff');F(x0+6,y0+6,x1-x0-12,y1-y0-12,(j===3&&(i===2||i===9))?'#bfdcaa':'#e3d6bf')}));
+    F(0,0,LW,LH,'#f6f1e7');YB.forEach(([y0,y1],j)=>XB.forEach(([x0,x1],i)=>{F(x0,y0,x1-x0,y1-y0,'#ffffff');F(x0+6,y0+6,x1-x0-12,y1-y0-12,(j===3&&(i===2||i===9)||j===2&&i>8)?'#bfdcaa':'#e3d6bf')}));
     F(910,544,330,186,'#ffffff');F(916,550,318,174,'#bfdcaa');for(let i=0;i<40;i++){g.fillStyle='#8fbf7a';g.fillRect(Z(930+(i*53)%290),Z(560+(i*37)%150),2,2)}
     F(0,500,LW,44,'#d8ead0');for(let x=20;x<LW;x+=30){g.fillStyle='#8fbf7a';g.fillRect(Z(x),Z(520),2,2)}
     F(0,730,LW,44,'#ffe3a0');VR.forEach(([n,x0,x1])=>{if(n==='БУДЁННОВСКИЙ'||n==='ВОРОШИЛОВСКИЙ')F(x0,0,x1-x0,1570,'#ffe3a0')});
@@ -586,7 +599,7 @@ function buildRostov(){const S=2,LW=3740,LH=1700,W=LW*S,H=LH*S;const m=newMap('r
     const ic=(x,y,col)=>{g.fillStyle='#3a2230';g.fillRect(Z(x)-4,Z(y)-4,9,9);g.fillStyle=col;g.fillRect(Z(x)-3,Z(y)-3,7,7)};
     [['kex','#f28aa0'],['senior','#e8b840'],['astor','#7f94b0'],['junior','#e8b840'],['station','#c9b07c'],['church','#e0b030'],['market','#3f8a5a'],['duma','#e9b7b0'],['house','#d8393a']].forEach(([k,col])=>{const v=m.spots[k];if(v)ic(v.x/S,v.y/S-24,col)});
     m.geo={XB,YB,HR,VR,S,LW,LH};m.sch=c;m.streets=HR.map(([n,y0,y1])=>[n,40*S+260,(y0+y1)/2*S,0]).concat(VR.filter(v=>v[0]).map(([n,x0,x1])=>[n,(x0+x1)/2*S,1460*S,1]),[['ПУШКИНСКАЯ',40*S+260,522*S,0]])}
-  m.labels=[['Кекс','kex'],['Старшая','senior'],['Астор','astor'],['ПГ','pg'],['Младшая','junior'],['Вокзал','station'],['Наш дом','house'],['Собор','church'],['Рынок','market'],['Дума','duma'],['Колесо','wheel'],['Театр','theatre']].map(([n,k])=>[n,m.spots[k].x,m.spots[k].y-80]).concat([['Дон',600*S,1640*S]]);
+  m.labels=[['Кекс','kex'],['Старшая','senior'],['Астор','astor'],['ПГ','pg'],['Младшая','junior'],['Вокзал','station'],['Наш дом','house'],['Собор','church'],['Рынок','market'],['Дума','duma'],['Парк Революции','revol'],['Театр','theatre']].map(([n,k])=>[n,m.spots[k].x,m.spots[k].y-80]).concat([['Дон',600*S,1640*S]]);
 }
 function buildSochi(){const m=newMap('sochi',640,400);seed=5;
   px(w,0,0,640,200,'#7cae6a');for(let i=0;i<2400;i++)px(w,rnd()*640|0,rnd()*196|0,1,2,['#6a9e5a','#8cbe78','#5e8e50'][i%3]);
@@ -981,6 +994,7 @@ const run=s=>()=>{litT=Math.max(litT,s)};
 const SHOP={lit:['Автомат LIT',[['Lit с гранатом',5,'lit',['@С ураааа, лит с гранатом!','Полетели! Теперь бежим быстрее ⚡'],run(45)],['Lit для Кирюша',5,'lit2',['Это мне? Малыш, ты лучшая','@С пей, а то отстаёшь'],run(30)],['Записка от Кирюша',10,'note',null]]],
  kex:['К·Е·К·С',[['Раф',5,'raf',['Раф. Как ты любишь','@С умничка, запомнил'],run(20)],['Кофе',5,'coffee',['@С ммм, я очень кофе хочу','Осторожно, горячий. Дай подую'],run(20)],['Круассан',5,'crois',['Пончик или круассан?','@С круассан','Так и знал']],['Пирожное с ягодами',5,'berry',['@С кусочек тебе, остальное мне','Честный делёж хахахаха']],['Какао с зефирками',5,'cocoa',['@С мяу, с зефирками','Тебе зефирки, мне ты']],['Кекс с клубничкой',7,'cake',['@С кекс в Кексе, капец','У тебя крем на носу. Не вытирай, мне нравится']],['Завтрак на двоих',12,'duo',['@С я приезжала на час раньше. И не жалею'],run(30)]]],
  flor:['Наш цветочный',[['Одна роза',5,'rose',['Самой красивой девочке','@С ути, спасибо']],['Большой букет',15,'bouq',['@С он больше меня','Зато ты красивее. И так будет всегда']]]],
+ vata:['Сладкая вата',[['Розовая вата',5,'vata',['@С ммм, липко','У тебя на носу. Сейчас съем']],['Большая на двоих',8,'vata',['Кто быстрее?','@С я. уже всё']]]],
  mand:['Мандаринки',[['Мандаринка',3,'mand',['@С половинку тебе','Приятного аппетита, зай']],['Пакет мандаринок',8,'mand',['@С мы это не съедим','Спорим, съедим до дома?']]]]};
 function openShop(id){if(id==='kex'&&!CAFE){kexIn();return}const[nm0,A]=SHOP[id];choiceOpen=true;chEl.className='ui';chEl.innerHTML=`<div class="q">${nm0} · у тебя ${st.hearts} ♥</div>`+A.map(([n,c],i)=>`<button data-i="${i}"${st.hearts<c?' style="opacity:.5"':''}>${n} —\u00a0${c}\u00a0♥</button>`).join('')+'<button data-i="-1" style="background:#5a4a66">Потом</button>';if(id==='kex')kexMenu(A);chEl.style.display='flex';
   chEl.querySelectorAll('button').forEach(bt=>bt.onclick=e=>{e.stopPropagation();const a=A[+bt.dataset.i];if(a&&st.hearts<a[1]){sfx('no');chEl.querySelector('.q,.kh span').textContent=`Не хватает ${a[1]-st.hearts} ♥`+(id==='kex'?'':'. Сердечки лежат на улицах');return}chEl.style.display='none';choiceOpen=false;chEl.className='ui';if(!a){if(id==='kex')kexOut();return}
@@ -994,8 +1008,10 @@ function openGifts(){chl.innerHTML=`<div class="cb"><div class="ct">Подарк
   document.getElementById('gfok').onclick=e=>{e.stopPropagation();chl.style.display='none'};chl.querySelectorAll('[data-g]').forEach(bt=>bt.onclick=e=>{e.stopPropagation();const[id,c,n]=GIFTS[+bt.dataset.g];if(st.hearts<c||st.cup.includes(id))return;st.hearts-=c;st.cup.push(id);save();sfx('reward');for(let k=0;k<16;k++)spawnW('heart');openGifts();say(`Купон твой: ${n.toLowerCase()} ♥`,4)})}
 bGift.onclick=e=>{e.stopPropagation();openGifts()};
 /* подарок за каждый день, когда зашла */
+const PARKS=[['Парк Революции',3030,362,3740,500],['Парк Революции',3030,544,3330,730],['Парк Горького',910,544,1240,730]];let parkIn='';
+function parkTick(){if(M.id!=='rostov')return;const x=p.x/2,y=p.y/2,q=PARKS.find(r=>x>r[1]&&x<r[3]&&y>r[2]&&y<r[4]),n=q?q[0]:'';if(n&&n!==parkIn&&!busy&&!dCur)chapter(n,2.2);if(n||!(y>=500&&y<=544&&x>3030))parkIn=n}
 function dayGift(){if(dCur||busy||choiceOpen||cardOpen||!st.intro)return;const d=new Date(),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(st.dayG===k)return;st.dayG=k;st.hearts+=10;save();sfx('reward');for(let i=0;i<12;i++)spawnW('heart');say('Ты зашла сегодня — держи 10 ♥',5)}
-function funTick(dt){if(holdT>0){holdT-=dt;if(holdT<=0)HOLD=null}if(scene!=='world'||CS||MG)return;dayGift();nearAct=null;funInit();litNear();if(M.id!=='rostov'){litT=Math.max(0,litT-dt);return}litT=Math.max(0,litT-dt);bumpCD-=dt;litCD-=dt;
+function funTick(dt){if(holdT>0){holdT-=dt;if(holdT<=0)HOLD=null}if(scene!=='world'||CS||MG)return;dayGift();parkTick();nearAct=null;funInit();litNear();if(M.id!=='rostov'){litT=Math.max(0,litT-dt);return}litT=Math.max(0,litT-dt);bumpCD-=dt;litCD-=dt;
   FUN.cats.forEach(c=>{if(st.cats.includes(c.id))return;if(Math.hypot(c.x-p.x,c.y-p.y)<22){st.cats.push(c.id);st.hearts+=3;save();sfx('ok');for(let k=0;k<6;k++)spawnW('heart');
     const n=st.cats.length;if(n===1||n===10)talk('@С мяяяу ♥');say(n<10?`Мяу! Ещё одна кися (${n}/10). Но главная кися — ты ♥`:'Все 10 кись найдены! Но самая любимая кися — всё равно ты ♥',3.5);if(n===10){st.hearts+=20;save()}}});
   FUN.dogs.forEach(d=>{d.x+=d.dir*22*dt;if(Math.abs(d.x-d.x0)>90)d.dir*=-1;d.bark=Math.max(0,d.bark-dt);
@@ -1099,19 +1115,32 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 st.rides=st.rides||{};st.rec=st.rec||{};
 function rideGift(id){if(st.rides[id]===today())return[];st.rides[id]=today();st.hearts+=5;save();return['@* +5 ♥ за сегодня']}
 /* подсказка к развлечению: только в первый раз */
-st.seen=st.seen||{};const isRide=m=>!!m&&(m.type==='wheel'||m.type==='skate'||m.type==='alp');
+st.seen=st.seen||{};const isRide=m=>!!m&&(['wheel','skate','alp','merry','slide','tir'].includes(m.type));
 const WSAY=[[0,'@К Держись за меня. Поехали!'],[.13,'@С ой, качается'],[.26,'@К Смотри, весь Ростов в огоньках'],[.39,'@С как высоко, капец'],[.62,'@К Где-то там наш дом'],[.77,'@С давай ещё круг']];
 /* фигуристы на катке: где едет номер i, в единицах 3D от центра катка */
 function skPos(i,tt){const q=tt*(.62+i*.13)+i*2.1;return[Math.cos(q)*(3.6-i*.7),-2+Math.sin(q)*(1.6-i*.25),q]}
+/* карусель, горка, тир */
+const MSAY=[[.4,'@С моя самая красивая'],[7,'@К Твоя быстрее. Нечестно'],[14,'@С ураааа']];
+const slY=x=>x<-3?4:x>5?0:2*(1+Math.cos(Math.PI*(x+3)/8));
+/* где вы на горке в секунду q: x, высота, едем ли сидя */
+function slAt(q){if(q<2.6){const k=q/2.6;return[-7.3+k*3.1,k*4,0]}if(q<3.4)return[-4.2+(q-2.6)/.8*1.1,4,q>3?1:0];if(q<5.2){const x=-3.1+Math.pow((q-3.4)/1.8,1.7)*8.1;return[x,slY(x),1]}return[5+2.2*(1-Math.pow(1-Math.min(1,(q-5.2)/1.4),2)),0,1]}
+function funRide(m,dt){m.shown+=dt*22;m.fx.forEach(f=>f.t+=dt*1.2);m.fx=m.fx.filter(f=>f.t<1);
+  if(m.type==='merry'){m.wave-=dt;m.v+=((m.t<20?.85:0)-m.v)*Math.min(1,dt*(m.t<20?.8:1.1));m.a+=m.v*dt;if(m.n<MSAY.length&&m.t>=MSAY[m.n][0])rideSub(m,MSAY[m.n++][1]);if(m.t>24)endMini();return}
+  if(m.type==='slide'){const q0=m.q;m.q+=dt;if(q0<3.4&&m.q>=3.4){sfx('pick');rideSub(m,m.n?'@С АААААА':'@С аааааа!')}if(q0<5.2&&m.q>=5.2){sfx('ok');m.fx.push({t:0});rideSub(m,m.n?'@К Держу. Всегда держу':'@С ещё раз!')}if(m.q>8){if(m.n++)endMini();else{m.q=0;m.sub='';fadeA=.8}}return}
+  if(m.fin){m.done+=dt;if(m.done>1.8)endMini();return}
+  m.tg.forEach(q=>{q.x=((q.o+q.d*m.t*(q.r?1.15:.85)+2.8)%5.6+5.6)%5.6-2.8;q.off-=dt});if(m.t>2.2)m.left-=dt;if(m.ammo<=0||m.left<=0){m.fin=1;sfx(m.score>=m.need?'reward':'no')}}
+function tirShot(e){const m=MG;if(m.ammo<=0||m.fin)return;const key=!e,X=key?innerWidth/2:e.clientX,Y=key?0:e.clientY;let best=null,bd=key?60:Math.max(34,innerWidth*.045);m.tg.forEach(q=>{if(q.off>0||q.sx==null)return;const d=key?Math.abs(q.sx-X):Math.hypot(q.sx-X,q.sy-Y);if(d<bd){bd=d;best=q}});
+  m.ammo--;m.fx.push({t:0,x:best?best.sx:X,y:best?best.sy:key?innerHeight*.4:Y,ok:!!best});if(best){best.off=1.6;m.score++;sfx('ok')}else sfx('step')}
 function rideInit(m){m.tip=!st.seen[m.type];st.seen[m.type]=1;save();if(m.type==='wheel')Object.assign(m,{k:0,n:0,sub:'',shown:0,stop:0,top:0,kiss:0});
   if(m.type==='skate')Object.assign(m,{s:{x:0,z:-.8,vx:0,vz:0,h:0},q:{x:-1,z:-.8,h:0},hs:[],fx:[],got:0,need:20,left:45,stun:0,hits:0,safe:2,msg:'',mt:0});
-  if(m.type==='alp')Object.assign(m,{sel:1,px:0,round:0,all:10,want:-1,wait:2.6,left:0,hop:[0,0,0],feed:0,spit:0,spits:0,msg:'',mt:0});fadeA=1}
+  if(m.type==='alp')Object.assign(m,{sel:1,px:0,round:0,all:10,want:-1,wait:2.6,left:0,hop:[0,0,0],feed:0,spit:0,spits:0,msg:'',mt:0});if(m.type==='merry')Object.assign(m,{a:0,v:0,n:0,sub:'',shown:0,fx:[],wave:0});if(m.type==='slide')Object.assign(m,{q:0,n:0,sub:'',shown:0,fx:[]});
+  if(m.type==='tir')Object.assign(m,{tg:Array.from({length:8},(_,i)=>({r:i>3?1:0,d:i>3?-1:1,o:(i%4)*1.4,x:0,off:0})),ammo:12,left:35,need:8,fx:[]});fadeA=1}
 function rideSub(m,s){m.sub=s;m.shown=0}
-function rideTap(l){const m=MG;if(!isRide(m)||m.fin||m.t<.4)return;
+function rideTap(l,e){const m=MG;if(!isRide(m)||m.fin||m.t<.4)return;if(m.type==='tir'){tirShot(e);return}if(m.type==='merry'){m.wave=.7;if(m.fx.length<12)m.fx.push({t:0,o:Math.random()*2-1});sfx('pick');return}
   if(m.type==='wheel'){if(m.top===1&&m.kiss<=0&&m.stop>0)m.go=1;return}
   if(m.type!=='alp'||m.want<0)return;m.sel=l;if(l===m.want){m.score++;m.hop[l]=.8;m.feed=.5;sfx('ok');m.msg=pick(['Умничка','Хрум-хрум','Вкусно ей','Ути какая']);m.mt=1}else alpSpit(m,'Не та! Обиделась');m.want=-1;m.wait=.75}
 function alpSpit(m,s){m.spit=1.1;m.spits++;m.msg=s;m.mt=1.1;sfx('no')}
-function rideTick(m,dt){m.mt-=dt;fadeA=Math.max(0,fadeA-dt*1.2);
+function rideTick(m,dt){m.mt-=dt;fadeA=Math.max(0,fadeA-dt*1.2);if(['merry','slide','tir'].includes(m.type)){funRide(m,dt);return}
   if(m.type==='wheel'){m.shown+=dt*22;
     if(m.top===0&&m.k>=.5){m.k=.5;m.top=1;m.stop=14;rideSub(m,'@* Застряли. На самом верху')}
     if(m.top===1){m.stop-=dt;if(m.kiss<=0&&(m.go||m.stop<=0)){m.kiss=5;m.stop=99;sfx('reward');rideSub(m,'@С мяу ♥')}if(m.kiss>0){m.kiss-=dt;if(m.kiss<=0){m.top=2;m.sub=''}}return}
@@ -1132,15 +1161,19 @@ function rideTick(m,dt){m.mt-=dt;fadeA=Math.max(0,fadeA-dt*1.2);
   if(m.want<0){m.wait-=dt;if(m.wait>0)return;if(m.round>=m.all){m.fin=1;sfx('reward');return}let l;do l=Math.random()*3|0;while(l===m.prev&&Math.random()<.7);m.prev=m.want=l;m.left=2.3-m.round*.11;m.round++}
   else{m.left-=dt;if(m.left<=0){m.want=-1;m.wait=.9;alpSpit(m,'Не успели!')}}}
 function rideEnd(m){fadeA=1;if(m.quit){say('Вернёмся ещё ♥',2.5);return}
+  if(m.type==='merry')talk('@С голова кружится хахахаха','У меня от тебя тоже',...rideGift('merry'));if(m.type==='slide')talk('@С капец, ещё хочу',...rideGift('slide'));
+  if(m.type==='tir'){const w=m.score>=m.need;if(m.score>(st.rec.tir||0)){st.rec.tir=m.score;save()}if(w){HOLD='bear';holdT=60}talk(w?'@* Вы выиграли плюшевого мишку':`${m.score} из ${m.all||12}. Для мишки надо ${m.need}`,w?'@С он мой, не отдам':'@С ещё раз!',...rideGift('tir'))}
   if(m.type==='wheel')talk('Я бы там и остался. С тобой',...rideGift('wheel'));
   if(m.type==='skate'){const best=st.rec.skate||0;if(m.got>best){st.rec.skate=m.got;save()}talk(m.got>=m.need?'Все сердечки наши! Ты катаешься лучше меня':`${m.got} из ${m.need}. Зато за ручку`,m.hits?'@С ты меня чуть не уронил хахахаха':'@С и ни разу не упали!',...rideGift('skate'))}
   if(m.type==='alp')talk(m.spits?`Накормили ${m.score} из ${m.all}`:'Все сытые! Они тебя любят',m.spits?'@С хахахаха так тебе и надо':'@С они такие пушистые, капец',...rideGift('alp'))}
 /* подписи поверх картинки: общие для 2D и 3D */
 function rideHud(m){const cx=VW>>1,sz=VW<300?6:7,hint=(a,c)=>{px(b,0,(VH*.36|0)-24,VW,46,'rgba(20,14,34,.8)');txt(b,a,cx,(VH*.36|0)-9,'#ffe3ea',sz);txt(b,c,cx,(VH*.36|0)+8,'#ffd36b',sz)};
-  if(m.type==='wheel'){if(m.sub){const[cl,n,tx]=spk(m.sub);b.font=sz+'px "Press Start 2P"';const L=wrapT(n+tx.slice(0,Math.floor(m.shown)),VW-28),h=L.length*(sz+5)+14;px(b,0,VH-h,VW,h,'rgba(8,6,16,.85)');L.forEach((l,i)=>txt(b,l,cx,VH-h+12+i*(sz+5),cl,sz))}
+  if(m.type==='merry'&&m.tip&&m.t<3.2)hint('Тапай, полетят сердечки',touch?'Пальцем по экрану':'Мышкой или пробелом');
+  if(m.type==='tir'){px(b,0,0,VW,22,'rgba(20,14,34,.8)');txt(b,`Попали ${m.score}/${m.need}`,VW*.25,11,'#ffe3ea',VW<300?6:8);txt(b,`пули ${m.ammo}`,VW*.6,11,m.ammo<4?'#ff8a8a':'#ffd36b',VW<300?6:8);m.fx.forEach(f=>{const x=(f.x-offX)/scale,y=(f.y-offY)/scale,r=3+f.t*12;b.globalAlpha=1-f.t;for(let i=0;i<8;i++)px(b,Math.round(x+Math.cos(i*.785)*r)-1,Math.round(y+Math.sin(i*.785)*r)-1,3,3,f.ok?'#ffd36b':'#cfd6ff');b.globalAlpha=1});if(m.fin)txt(b,m.score>=m.need?'Мишка наш!':'Почти!',cx,VH*.3|0,'#ffd36b',12);else if(m.tip&&m.t<2.6)hint('Сбей 8 уточек',touch?'Тапай по ним':'Кликай по ним')}
+  if(m.type==='wheel'||m.type==='merry'||m.type==='slide'){if(m.sub){const[cl,n,tx]=spk(m.sub);b.font=sz+'px "Press Start 2P"';const L=wrapT(n+tx.slice(0,Math.floor(m.shown)),VW-28),h=L.length*(sz+5)+14;px(b,0,VH-h,VW,h,'rgba(8,6,16,.85)');L.forEach((l,i)=>txt(b,l,cx,VH-h+12+i*(sz+5),cl,sz))}
     if(m.top===1&&m.kiss<=0&&m.shown>m.sub.length+22&&t%1.2<.9)txt(b,touch?'Тапни — поцелуй ♥':'Пробел — поцелуй ♥',cx,VH*.2|0,'#ffd36b',VW<300?7:9)}
-  if(m.type==='skate'){px(b,0,0,VW,22,'rgba(20,14,34,.8)');txt(b,`♥ ${m.got}/${m.need}`,cx-34,11,'#ff8aa8',8);txt(b,`${Math.max(0,Math.ceil(m.left))} сек`,cx+38,11,m.left<10?'#ff8a8a':'#ffe3ea',8);if(m.fin)txt(b,m.got>=m.need?'Все наши!':'Время!',cx,VH*.3|0,'#ffd36b',12);else if(m.tip&&m.t<3.2)hint('Собирай сердечки на льду',touch?'Води пальцем':'Стрелки — катиться')}
-  if(m.type==='alp'){px(b,0,0,VW,22,'rgba(20,14,34,.8)');txt(b,`Накормили ${m.score}/${m.all}`,cx,11,'#ffe3ea',8);if(m.mt>0)txt(b,m.msg,cx,36,'#fff',sz);if(m.fin)txt(b,'Все сытые!',cx,VH*.3|0,'#ffd36b',12);else if(m.tip&&m.t<2.6)hint('Корми ту, что просит ням',touch?'Тапай по ней':'Влево, вверх, вправо')}
+  if(m.type==='skate'){px(b,0,0,VW,22,'rgba(20,14,34,.8)');txt(b,`♥ ${m.got}/${m.need}`,VW*.22,11,'#ff8aa8',8);txt(b,`${Math.max(0,Math.ceil(m.left))} сек`,VW*.56,11,m.left<10?'#ff8a8a':'#ffe3ea',8);if(m.fin)txt(b,m.got>=m.need?'Все наши!':'Время!',cx,VH*.3|0,'#ffd36b',12);else if(m.tip&&m.t<3.2)hint('Собирай сердечки на льду',touch?'Води пальцем':'Стрелки — катиться')}
+  if(m.type==='alp'){px(b,0,0,VW,22,'rgba(20,14,34,.8)');txt(b,`Накормили ${m.score}/${m.all}`,VW*.38,11,'#ffe3ea',VW<300?7:8);if(m.mt>0)txt(b,m.msg,cx,36,'#fff',sz);if(m.fin)txt(b,'Все сытые!',cx,VH*.3|0,'#ffd36b',12);else if(m.tip&&m.t<2.6)hint('Корми ту, что просит ням',touch?'Тапай по ней':'Влево, вверх, вправо')}
   if(fadeA>0){b.fillStyle=`rgba(8,6,16,${Math.min(1,fadeA)})`;b.fillRect(0,0,VW,VH)}}
 /* простая картинка, если 3D не запустилось */
 function rideFlat(m){const cx=VW>>1,spr=(S,d,x,y,fl)=>{const f=S[d][0][0];b.save();b.translate(Math.round(x),Math.round(y));if(fl)b.scale(-1,1);b.drawImage(f,-f.width/2|0,-f.height);b.restore()},hrt=(x,y)=>txt(b,'♥',x,y,'#ff5f86',8);
@@ -1148,6 +1181,9 @@ function rideFlat(m){const cx=VW>>1,spr=(S,d,x,y,fl)=>{const f=S[d][0][0];b.save
     px(b,cx-2,cy-110,4,60,'#dfe6f4');px(b,cx-40,cy-52,80,6,'#d8394a');px(b,cx-38,cy-46,3,40,'#f4f6fc');px(b,cx+35,cy-46,3,40,'#f4f6fc');spr(HER,m.kiss>0?'side':'down',cx-(m.kiss>0?8:13),cy+10);spr(HIM,m.kiss>0?'side':'down',cx+(m.kiss>0?8:13),cy+10,m.kiss>0);px(b,cx-40,cy-8,80,24,'#d8394a');if(m.kiss>0)for(let i=0;i<5;i++)hrt(cx-30+i*15,cy-50-((t*30+i*17)%40))}
   if(m.type==='skate'){const K=Math.min(VW/11,VH/6),X=x=>cx+x*K,Y=z=>VH*.5+(z+2)*K;px(b,0,0,VW,VH,'#e4ebf6');px(b,X(-5)-3,Y(-4.2)-3,10*K+6,4.4*K+6,'#d8394a');px(b,X(-5),Y(-4.2),10*K,4.4*K,'#cfe6f5');m.hs.forEach(h=>hrt(X(h.x),Y(h.z)-4));for(let i=0;i<3;i++){const[x,z]=skPos(i,performance.now()/1000);person(Math.round(X(x)),Math.round(Y(z)),['#5a8fe0','#ffb347','#c98af0'][i],'#2b3350','#d8394a')}spr(HIM,'down',X(m.q.x),Y(m.q.z));spr(HER,'down',X(m.s.x),Y(m.s.z));if(m.mt>0)txt(b,m.msg,cx,36,'#3a2230',7)}
   if(m.type==='alp'){const g=VH*.6|0,w=VW/3;px(b,0,0,VW,VH,'#9fc4e4');px(b,0,g-20,VW,VH,'#eef3fa');['#f6ead8','#b07a50','#ffffff'].forEach((c,i)=>{const x=w*(i+.5)|0,y=g-(m.hop[i]>0?8:0);px(b,x-16,y-24,32,18,c);px(b,x-12,y-8,5,12,c);px(b,x+7,y-8,5,12,c);px(b,x+6,y-48,9,28,c);px(b,x+2,y-58,16,13,c);px(b,x+6,y-53,2,3,'#1a1216');px(b,x+13,y-53,2,3,'#1a1216');if(m.want===i)txt(b,'НЯМ!',x,y-70,'#ffd36b',8)});for(let x=0;x<VW;x+=14)px(b,x,g-6,4,22,'#8a5a3c');px(b,0,g,VW,4,'#a8744a');spr(HER,'up',w*(m.sel+.5)+12,g+62);spr(HIM,m.spit>0?'down':'up',w*(m.sel+.5)-12,g+64);if(m.spit>0)txt(b,'ТЬФУ!',w*(m.sel+.5),g+14,'#4f8a3a',7)}
+  if(m.type==='merry'){const cy=VH*.6|0;px(b,0,0,VW,VH,'#1c2550');px(b,0,cy+20,VW,VH,'#e4ebf6');px(b,cx-70,cy+14,140,10,'#d8394a');px(b,cx-3,cy-80,6,96,'#ffd36b');const N=[];for(let i=0;i<8;i++){const a=m.a+i*.785;N.push([Math.sin(a)*60,Math.cos(a),i])}N.sort((u,v)=>u[1]-v[1]).forEach(([x,z,i])=>{const X=Math.round(cx+x),Y=Math.round(cy+8+z*8+Math.sin(t*3+i)*3);px(b,X,cy-80,1,90,'#ffe9b0');if(i<2)spr(i?HIM:HER,'side',X,Y-4,z<0);px(b,X-9,Y-10,18,8,'#fff');px(b,X+(z<0?-12:7),Y-17,5,9,'#fff');px(b,X-7,Y-2,3,8,'#e8dcc8');px(b,X+5,Y-2,3,8,'#e8dcc8')});for(let i=0;i<14;i++)px(b,cx-77+i*11,cy-96+(i%2)*2,11,18,i%2?'#fff':'#d8394a');m.fx.forEach(f=>hrt(cx+f.o*50,cy-20-f.t*60))}
+  if(m.type==='slide'){const K=Math.min(VW/18,20),g=VH*.7|0,[x,y]=slAt(m.q);px(b,0,0,VW,VH,'#1c2550');px(b,0,g,VW,VH,'#e4ebf6');for(let q=-7.3;q<5;q+=.2){const h=q<-4.2?(q+7.3)/3.1*4:slY(q);px(b,Math.round(cx+q*K),Math.round(g-h*K),Math.ceil(K*.2)+1,Math.ceil(h*K),q<-4.2?'#8a5a3c':'#bfe0f4')}spr(HIM,'side',cx+x*K-9,g-y*K);spr(HER,'side',cx+x*K+3,g-y*K);m.fx.forEach(f=>{for(let i=0;i<6;i++)hrt(cx+x*K+Math.cos(i)*f.t*40,g-20-f.t*30-i*4)})}
+  if(m.type==='tir'){const w=Math.min(VW-20,260),y0=VH*.3|0;px(b,0,0,VW,VH,'#1c2550');px(b,0,VH*.75|0,VW,VH,'#e4ebf6');px(b,cx-w/2,y0-20,w,120,'#2f4a7a');for(let i=0;i*16<w;i++)px(b,cx-w/2+i*16,y0-32,Math.min(16,w-i*16),14,i%2?'#fff':'#d8394a');m.tg.forEach(q=>{const x=Math.round(cx+q.x/2.8*(w/2-14)),y=y0+20+q.r*40;q.sx=offX+x*scale;q.sy=offY+y*scale;if(q.off>0){px(b,x-8,y+10,16,3,'#8a6a2a');return}px(b,x-8,y-2,16,10,'#ffd36b');px(b,x+(q.d>0?3:-10),y-9,8,8,'#ffd36b');px(b,x+(q.d>0?11:-13),y-6,4,3,'#ff8a3a')});px(b,cx-w/2-6,y0+98,w+12,12,'#8a5a3c');spr(HER,'up',cx-14,y0+150);spr(HIM,'up',cx+14,y0+150)}
   rideHud(m)}
 /* такси: кнопка появляется сама, когда до цели далеко; идти пешком можно всегда */
 const bTaxi=document.getElementById('bTaxi');let taxiOn=false;
@@ -1179,14 +1215,14 @@ function arrowGlyph(x,y,l,col){b.save();b.translate(x,y);b.rotate([Math.PI,Math.
 /* ---------- карта-обзор и список глав ---------- */
 let mapOpen=false;
 const mapc=document.getElementById('mapc'),mx=mapc.getContext('2d');
-const MAPL=[['kex','Кекс','#f28aa0'],['senior','Старшая гимназия','#e8b840'],['astor','Астор','#7f94b0'],['pg','ПГ','#5aa860'],['duma','Дума','#e98f9a'],['station','Вокзал','#c9a060'],['house','Наш дом','#d8393a'],['market','Рынок','#3f8a5a'],['church','Собор','#e0b030'],['junior','Младшая гимназия','#e8b840'],['wheel','Парк Революции','#5a8fe0'],['theatre','Театр Горького','#8a94a8']];
+const MAPL=[['kex','Кекс','#f28aa0'],['senior','Старшая гимназия','#e8b840'],['astor','Астор','#7f94b0'],['pg','ПГ','#5aa860'],['duma','Дума','#e98f9a'],['station','Вокзал','#c9a060'],['house','Наш дом','#d8393a'],['market','Рынок','#3f8a5a'],['church','Собор','#e0b030'],['junior','Младшая гимназия','#e8b840'],['revol','Парк Революции','#5a8fe0'],['theatre','Театр Горького','#8a94a8']];
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 let MAPPINS=[],MAPT=null,mapS=null,MAPH=null;
 const taxiOK=()=>scene==='world'&&M.id==='rostov'&&!CS&&!dCur&&!MG;
 function freeNear(x,y){for(let d=0;d<120;d+=6)for(const [dx,dy] of [[0,d],[0,-d],[d,0],[-d,0],[d,d],[-d,d]]){const nx=x+dx,ny=y+dy;if(!hit(nx,ny,solids)&&!hit(nx-22,ny,solids))return[nx,ny]}return[x,y]}
 function taxiTo(x,y,name){mapOpen=false;const [nx,ny]=freeNear(x,y);sfx('pick');fadeA=1.8;p.x=nx;p.y=ny;p.dir='down';bot.x=nx-22;bot.y=ny;bot.dir='down';
   st.taxi=(st.taxi||0)+1;save();if(!name)say(pick(['Приехали!','Быстро домчали','Без пробок хахахаха']),2);else say(st.taxi===1?`Такси до «${name}». Приехали! Ходить пешком больше не обязательно ♥`:pick([`Приехали: ${name}`,`Такси до «${name}», без пробок хахахаха`,`${name}! Быстро домчали`]),2.6)}
-function mapTap(e){const x=e.clientX,y=e.clientY;if(MAPH&&Math.abs(x-MAPH.x)<110&&Math.abs(y-MAPH.y)<22){mapS=mapS?0:1;return true}if(MAPT&&Math.hypot(x-MAPT.x,y-MAPT.y)<MAPT.r){taxiTo(MAPT.tx,MAPT.ty,null);return true}
+function mapTap(e){const x=e.clientX,y=e.clientY;if(MAPH&&Math.abs(x-MAPH.x)<150&&Math.abs(y-MAPH.y)<22){mapS=mapS?0:1;return true}if(MAPT&&Math.hypot(x-MAPT.x,y-MAPT.y)<MAPT.r){taxiTo(MAPT.tx,MAPT.ty,null);return true}
   let best=null,bd=1e9;MAPPINS.forEach(q=>{const b0=q.box,inB=b0&&x>=b0.x&&x<=b0.x+b0.w&&y>=b0.y&&y<=b0.y+b0.h,d=Math.hypot(x-q.x,y-q.y);if((d<q.r||inB)&&d<bd){bd=d;best=q}});
   if(best){const v=MAPS.rostov.spots[best.key];taxiTo(v.x,v.y+10,best.name);return true}return false}
 function drawMapHD(){const m=MAPS.rostov,G=m.geo;const on=mapOpen&&G&&(scene==='room'||M.id==='rostov');mapc.style.display=on?'block':'none';if(!on)return false;
@@ -1203,9 +1239,9 @@ function drawMapHD(){const m=MAPS.rostov,G=m.geo;const on=mapOpen&&G&&(scene==='
   // Пушкинская — бульвар
   c.fillStyle='#d6ebc8';c.fillRect(ox,Y(500),mw,44*k);c.fillStyle='#8fc07a';for(let x=14;x<G.LW;x+=26){c.beginPath();c.arc(X(x),Y(522),Math.max(1.5,k*5),0,7);c.fill()}
   // кварталы
-  G.YB.forEach(([y0,y1],j)=>G.XB.forEach(([x0,x1],i)=>{const park=j===3&&(i===2||i===9);c.fillStyle='rgba(0,0,0,.08)';rr(c,X(x0+6)+2,Y(y0+6)+2,(x1-x0-12)*k,(y1-y0-12)*k,4);c.fill();
+  G.YB.forEach(([y0,y1],j)=>G.XB.forEach(([x0,x1],i)=>{if(j===2&&i===10)return;const park=j===3&&i===2||i===9&&(j===2||j===3);if(j===2&&i===9)x1=G.XB[10][1];c.fillStyle='rgba(0,0,0,.08)';rr(c,X(x0+6)+2,Y(y0+6)+2,(x1-x0-12)*k,(y1-y0-12)*k,4);c.fill();
     c.fillStyle=park?'#b9dca2':'#e9dcc4';rr(c,X(x0+6),Y(y0+6),(x1-x0-12)*k,(y1-y0-12)*k,4);c.fill();
-    if(park){c.fillStyle='#7fb46a';for(let q=0;q<26;q++){c.beginPath();c.arc(X(x0+30+(q*67)%(x1-x0-60)),Y(y0+26+(q*41)%(y1-y0-52)),Math.max(2,k*7),0,7);c.fill()}}}));
+    if(park){c.fillStyle='#7fb46a';for(let q=0;q<(x1-x0)/12;q++){c.beginPath();c.arc(X(x0+30+(q*67)%(x1-x0-60)),Y(y0+26+(q*41)%(y1-y0-52)),Math.max(2,k*7),0,7);c.fill()}}}));
   // набережная, Дон, мост
   c.fillStyle='#efe6d4';c.fillRect(ox,Y(1570),mw,22*k);c.fillStyle='#8fbbe0';c.fillRect(ox,Y(1592),mw,mh);c.strokeStyle='#bcd6ee';c.lineWidth=Math.max(1,k*3);
   for(let q=0;q<40;q++){const x=X((q*173)%G.LW),y=Y(1606+(q*29)%80);c.beginPath();c.moveTo(x,y);c.lineTo(x+k*30,y);c.stroke()}
@@ -1235,7 +1271,7 @@ function drawMapHD(){const m=MAPS.rostov,G=m.geo;const on=mapOpen&&G&&(scene==='
   const hv=scene==='room'?m.spots.house:p,x=X(hv.x/G.S),y=Y(hv.y/G.S),pul=1+Math.sin(t*6)*0.18;
   c.fillStyle='rgba(255,107,138,.3)';c.beginPath();c.arc(x,y,pr*2.2*pul,0,7);c.fill();c.fillStyle='#ffffff';c.beginPath();c.arc(x,y,pr+2,0,7);c.fill();c.fillStyle='#ff6b8a';c.beginPath();c.arc(x,y,pr,0,7);c.fill();
   const s0=curStep&&curStep(),lg=`● мы   ★ ${s0&&s0.txt?s0.txt:'цель'}`;let lf=Math.max(7,fs-2);c.font=F(lf);while(lf>5&&c.measureText(lg).width>W-16){lf--;c.font=F(lf)}c.fillStyle='#ffe3ea';c.textAlign='center';
-  if(MAPH){c.font=F(9);c.fillStyle='#ffd36b';rr(c,MAPH.x-105,MAPH.y-17,210,34,8);c.fill();c.fillStyle='#3a2230';c.fillText(mapS?'◀ Запад города':'Восток города ▶',MAPH.x,MAPH.y+1);c.fillStyle='#ffe3ea';c.font=F(lf)}
+  if(MAPH){c.font=F(9);c.fillStyle='#ffd36b';rr(c,MAPH.x-150,MAPH.y-17,300,34,8);c.fill();c.fillStyle='#3a2230';c.fillText(mapS?'◀ Кекс, ПГ, дом':'Парк Революции, театр ▶',MAPH.x,MAPH.y+1);c.fillStyle='#ffe3ea';c.font=F(lf)}
   c.fillText(lg,W/2,H-bot/2-4);c.font=F(Math.max(6,Math.min(lf,fs-2)));c.fillStyle='rgba(255,227,234,.6)';c.fillText(taxiOK()?'нажми на место или ★ — доедем на такси':'нажми, чтобы закрыть',W/2,H-6);
   return true}
 function renderMap(){if(drawMapHD())return;const m=MAPS[scene==='room'?'rostov':M.id];const k=Math.min((VW-16)/m.W,(VH-40)/m.H),mw=m.W*k|0,mh=m.H*k|0,ox=(VW-mw)>>1,oy=((VH-mh)>>1)+8;
@@ -1257,9 +1293,9 @@ document.getElementById('bMap').onclick=e=>{e.stopPropagation();mapOpen=!mapOpen
 const KM={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyE:'e',KeyM:'m',ArrowUp:'arrowup',ArrowDown:'arrowdown',ArrowLeft:'arrowleft',ArrowRight:'arrowright',Space:' ',Enter:'enter'};
 const kn=e=>KM[e.code]||e.key.toLowerCase();
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
-const keys={};addEventListener('keydown',e=>{const k=kn(e);if(KM[e.code])e.preventDefault();if(CS){if(!e.repeat&&['Space','Enter','KeyE'].includes(e.code))cutSkip();return}if(MG&&MG.type==='dance'&&LANE_K[k]!=null&&!e.repeat){danceHit(LANE_K[k]);return}if(isRide(MG)&&!e.repeat){if(k==='escape'){rideQuit();return}if(MG.type==='alp'){const l={arrowleft:0,a:0,arrowup:1,w:1,arrowdown:1,s:1,arrowright:2,d:2}[k];if(l!=null)rideTap(l);return}if(MG.type==='wheel'){if(k===' '||k==='enter'||k==='e')rideTap(0);return}}if(MG&&MG.type==='run'&&!e.repeat){if(k==='arrowleft'||k==='a')runLane(-1);if(k==='arrowright'||k==='d')runLane(1);return}if(k==='m'&&scene!=='title'&&!MG){mapOpen=!mapOpen;return}if(dCur&&(k===' '||k==='enter'||k==='e')){advance();e.preventDefault();return}if(!dCur&&nearAct&&(scene==='room'||nearAct.lit)&&!choiceOpen&&(k==='e'||k===' '||k==='enter')){doAct(nearAct);e.preventDefault();return}keys[k]=1});addEventListener('keyup',e=>{keys[kn(e)]=0});
+const keys={};addEventListener('keydown',e=>{const k=kn(e);if(KM[e.code])e.preventDefault();if(CS){if(!e.repeat&&['Space','Enter','KeyE'].includes(e.code))cutSkip();return}if(MG&&MG.type==='dance'&&LANE_K[k]!=null&&!e.repeat){danceHit(LANE_K[k]);return}if(isRide(MG)&&!e.repeat){if(k==='escape'){rideQuit();return}if(MG.type==='alp'){const l={arrowleft:0,a:0,arrowup:1,w:1,arrowdown:1,s:1,arrowright:2,d:2}[k];if(l!=null)rideTap(l);return}if(MG.type!=='skate'){if(k===' '||k==='enter'||k==='e')rideTap(0);return}}if(MG&&MG.type==='run'&&!e.repeat){if(k==='arrowleft'||k==='a')runLane(-1);if(k==='arrowright'||k==='d')runLane(1);return}if(k==='m'&&scene!=='title'&&!MG){mapOpen=!mapOpen;return}if(dCur&&(k===' '||k==='enter'||k==='e')){advance();e.preventDefault();return}if(!dCur&&nearAct&&(scene==='room'||nearAct.lit)&&!choiceOpen&&(k==='e'||k===' '||k==='enter')){doAct(nearAct);e.preventDefault();return}keys[k]=1});addEventListener('keyup',e=>{keys[kn(e)]=0});
 const joy=document.getElementById('joy'),knob=document.getElementById('knob');let jv={x:0,y:0},jid=null,jo=null;
-addEventListener('pointerdown',e=>{if(scene==='title'||cardOpen||(e.target&&e.target.closest&&e.target.closest('button,#chl,#choice')))return;if(CS){cutSkip();return}if(mapOpen){if(!mapTap(e))mapOpen=false;return}if(MG&&(MG.type==='wheel'||MG.type==='alp')){rideTap(Math.max(0,Math.min(2,e.clientX/innerWidth*3|0)));return}if(MG&&MG.type==='gaze'){MG.hold=1;return}if(MG&&MG.type==='run'){runLane(e.clientX<innerWidth/2?-1:1);return}if(MG&&MG.type==='dance'){const rc=cv.getBoundingClientRect();const bx=(e.clientX-rc.left)/scale;danceHit(Math.max(0,Math.min(3,Math.round((bx-(VW>>1))/26+1.5))));return}if(dCur){advance();return}if(e.pointerType==='mouse')return;jid=e.pointerId;jo={x:e.clientX,y:e.clientY};joy.style.display='block';joy.style.left=jo.x+'px';joy.style.top=jo.y+'px'});
+addEventListener('pointerdown',e=>{if(scene==='title'||cardOpen||(e.target&&e.target.closest&&e.target.closest('button,#chl,#choice')))return;if(CS){cutSkip();return}if(mapOpen){if(!mapTap(e))mapOpen=false;return}if(isRide(MG)&&MG.type!=='skate'){rideTap(Math.max(0,Math.min(2,e.clientX/innerWidth*3|0)),e);return}if(MG&&MG.type==='gaze'){MG.hold=1;return}if(MG&&MG.type==='run'){runLane(e.clientX<innerWidth/2?-1:1);return}if(MG&&MG.type==='dance'){const rc=cv.getBoundingClientRect();const bx=(e.clientX-rc.left)/scale;danceHit(Math.max(0,Math.min(3,Math.round((bx-(VW>>1))/26+1.5))));return}if(dCur){advance();return}if(e.pointerType==='mouse')return;jid=e.pointerId;jo={x:e.clientX,y:e.clientY};joy.style.display='block';joy.style.left=jo.x+'px';joy.style.top=jo.y+'px'});
 addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;let dx=e.clientX-jo.x,dy=e.clientY-jo.y;const d=Math.hypot(dx,dy),m=36;if(d>m){dx*=m/d;dy*=m/d}
   knob.style.transform=`translate(${dx}px,${dy}px)`;jv={x:dx/m,y:dy/m}});
 const jend=e=>{if(e.pointerId!==jid)return;jid=null;jv={x:0,y:0};joy.style.display='none';knob.style.transform=''};
@@ -1652,7 +1688,7 @@ resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
-<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=d6e779a5", "./js/core.js": "./js/core.js?v=bbdf1176", "./js/east.js": "./js/east.js?v=7982c218", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=6c33392a", "./js/ours.js": "./js/ours.js?v=990b3a12", "./js/places.js": "./js/places.js?v=26f1b806", "./js/rides.js": "./js/rides.js?v=4defd58c", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
-<script type="module" src="js/main.js?v=6c33392a"></script>
+<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=8a464440", "./js/core.js": "./js/core.js?v=bbdf1176", "./js/east.js": "./js/east.js?v=0fe387ab", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=bc82c11e", "./js/ours.js": "./js/ours.js?v=26f51867", "./js/places.js": "./js/places.js?v=26f1b806", "./js/rides.js": "./js/rides.js?v=28081f1d", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
+<script type="module" src="js/main.js?v=bc82c11e"></script>
 </body>
 </html>

@@ -5,7 +5,8 @@ s=(G/'index.html').read_text()
 def rep(a,b):
     global s
     assert s.count(a)==1,(a[:60],s.count(a));s=s.replace(a,b)
-rep(":{x:c.x-15,y:c.y-28,w:30,h:30};",":{x:c.x-14,y:c.y-42,w:28,h:56};")
+# размеры машины как у 3D-модели
+rep("c.h?{x:c.x-35,y:c.y-15,w:70,h:17}:{x:c.x-15,y:c.y-28,w:30,h:30};","c.h?{x:c.x-33,y:c.y-26,w:66,h:33}:{x:c.x-15,y:c.y-51,w:30,h:69};")
 for f in('facadeOld','facade'):
     rep(f"function {f}(x,y,wd,F,main){{",f"function {f}(x,y,wd,F,main){{(BM.fac=BM.fac||[]).push([x,y,wd,F,main?1:0]);")
 rep("if(L>0)b.fillRect(0,0,L,VH);if(Rr<VW)b.fillRect(Rr,0,VW-Rr,VH)}","}")

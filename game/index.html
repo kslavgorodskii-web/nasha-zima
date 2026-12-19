@@ -650,7 +650,7 @@ const NEXT=matchMedia('(pointer:coarse)').matches?'▼ нажми, чтобы д
 function talk(...lines){lines.forEach(l=>dq.push(l));if(!dCur)nextLine()}
 function nextLine(){if(!dq.length){dCur=null;dlg.style.display='none';return}sfx('line');dCur=dq.shift();{let c='';const pre=dCur.slice(0,3);if(pre==='@С '){c='her';dCur=dCur.slice(3)}else if(pre==='@К ')dCur=dCur.slice(3);else if(pre==='@* '){c='nar';dCur=dCur.slice(3)}dlg.className='ui '+c;dlg.querySelector('.nm').textContent=c==='her'?'Софа':'Кирюш'}dShown=0;dlg.style.display='block';dTx.textContent='';dNx.textContent='';bubble.style.opacity=0;bubT=0}
 function advance(){if(!dCur)return;if(dShown<dCur.length){dShown=dCur.length;dTx.textContent=dCur;dNx.textContent=NEXT}else nextLine()}
-function tickDlg(dt){if(!dCur||dShown>=dCur.length)return;dShown=Math.min(dCur.length,dShown+dt*38);dTx.textContent=dCur.slice(0,dShown|0);if(dShown>=dCur.length)dNx.textContent=NEXT}
+function tickDlg(dt){if(!dCur||dShown>=dCur.length)return;dShown=Math.min(dCur.length,dShown+dt*26);dTx.textContent=dCur.slice(0,dShown|0);if(dShown>=dCur.length)dNx.textContent=NEXT}
 const IDLE=['Я скучаю по тебе, {n}','Ути моя умничка','Ты самая красивая, правда','Люблю тебя бесконечно сильно','11 лет в одной гимназии, представляешь?','27 марта — наш день','Не грусти, я всё время рядом','Холодно? Держи меня за руку','Хахахаха, ты чудо','Я тебя очень сильно люблю, {n}'];
 let idleT=14,hintCD=0;
 /* ---------- главы ---------- */
@@ -660,7 +660,7 @@ const CH=[
    talk:['@* Младшая гимназия на Тургеневской. Вручение аттестатов за 9 класс. Все нарядные','Я тогда тебя увидел. Ну то есть по-настоящему увидел, первый раз за столько лет','Ты мне так понравилась… А я подумал: да куда мне к ней лезть вообще'],
    choice:{q:'Подойти к ней?',opts:[['Подойти',['Вот! А я тогда так и не подошёл','Зато сейчас хожу за тобой хвостиком везде ♥']],['Пройти мимо',['Вот так я тогда и сделал… И ещё полгода проходил мимо','Больше так не делаю. Даже не проси хахахаха']]]}},
   {txt:'Иди к старшей гимназии у Астора',at:'senior',banner:'10–11 класс',
-   talk:['Старшая гимназия у Астора. Тут мы доучивались 10 и 11 класс, в параллельных классах','11 лет в одной гимназии — и ни разу нормально не поговорили','Знал бы я тогда, что стану твоей булкой хахахаха'],quiz:{q:'Сколько лет мы учились в одной гимназии?',opts:['11 лет','5 лет','3 года'],a:0,ok:['11 лет рядом — и ни слова. Зато теперь не замолкаем']},reward:['star']}]},
+   talk:['Старшая гимназия у Астора. Тут мы доучивались 10 и 11 класс, в параллельных классах','11 лет в одной гимназии — и ни разу нормально не поговорили','Знал бы я тогда, что ты будешь звать меня булкой хахахаха'],quiz:{q:'Сколько лет мы учились в одной гимназии?',opts:['11 лет','5 лет','3 года'],a:0,ok:['11 лет рядом — и ни слова. Зато теперь не замолкаем']},reward:['star']}]},
  {n:'«У меня даже пенала нет»',steps:[
   {txt:'Подойди к старшей гимназии',at:'senior',cut:'chat909',
    talk:['@* Так началась наша переписка. 326 213 сообщений назад']},
@@ -740,7 +740,7 @@ function shakeHit(f,x){const a=CS&&CS.a[CS.i];if(!a||!a.shake)return;SHK.k=Math.
 {let d=null;addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY]});addEventListener('pointerup',()=>{d=null});addEventListener('pointercancel',()=>{d=null});addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d[0],dy=e.clientY-d[1];d=[e.clientX,e.clientY];shakeHit(Math.hypot(dx,dy)/(Math.min(innerWidth,900)*5),dx/40)})}
 function shakeUI(){const cx=VW>>1,y=VH-Math.max(30,VH*.2|0)-20,w=Math.min(150,VW-60),z=Math.sin(t*16)*(t%1.6<.7?3:0);const s=touch?(SHK.on||(isSecureContext&&SHK.ask!==2&&SHK.t<6)?(Math.min(innerWidth,innerHeight)<600?'Потряси телефон':'Потряси планшет'):'Поводи пальцем туда-сюда'):'Схвати шар мышкой и тряси';
   txt(b,s,cx+z,y-8,'#ffe3a0',7);b.fillStyle='rgba(20,14,34,.75)';b.fillRect(cx-w/2-2,y+4,w+4,10);b.fillStyle='#ff5f86';b.fillRect(cx-w/2,y+6,Math.round(w*SHK.k),6);b.fillStyle='#ffd0dc';b.fillRect(cx-w/2,y+6,Math.round(w*SHK.k),2)}
-function cutTick(dt){const c=CS;SHK.e=Math.max(0,SHK.e-dt*.8);SHK.x*=Math.max(0,1-dt*9);if(c.ov)c.ov.t+=dt;if(c.ph)c.ph.t+=dt;c.subShown+=dt*40;
+function cutTick(dt){const c=CS;SHK.e=Math.max(0,SHK.e-dt*.8);SHK.x*=Math.max(0,1-dt*9);if(c.ov)c.ov.t+=dt;if(c.ph)c.ph.t+=dt;c.subShown+=dt*22;
   c.sp.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=50*dt;q.vx*=0.98;q.l-=dt});c.sp=c.sp.filter(q=>q.l>0);
   if(c.fw){c.fwT-=dt;if(c.fwT<=0){c.fwT=0.45;burst(26,VW*(0.15+Math.random()*0.7),VH*(0.18+Math.random()*0.2),[['#ff6b8a','#ffb3c6'],['#ffd36b','#fff3cf'],['#a8d0ff','#ffffff'],['#7be0a0','#ffffff']][Math.random()*4|0])}}
   if(c.end){c.bar=Math.max(0,c.bar-dt*2.5);if(c.bar<=0)CS=null;return}
@@ -750,7 +750,7 @@ function cutTick(dt){const c=CS;SHK.e=Math.max(0,SHK.e-dt*.8);SHK.x*=Math.max(0,
   else if(!a.cam&&!c.ov){const cx=(p.x+bot.x)/2,cy=(p.y+bot.y)/2-20;setCam(cam.x+VW/2+(cx-cam.x-VW/2)*Math.min(1,dt*3),cam.y+VH/2+(cy-cam.y-VH/2)*Math.min(1,dt*3))}
   if(a.walk)a.walk.forEach(([who,x,y])=>{const o=who==='p'?p:bot,dx=x-o.x,dy=y-o.y,d=Math.hypot(dx,dy);
     if(d>1){done=false;const s=Math.min(d,(a.spd||45)*dt);o.x+=dx/d*s;o.y+=dy/d*s;if(Math.abs(dx)>Math.abs(dy)){o.dir='side';o.fl=dx<0}else o.dir=dy<0?'up':'down';o.ft+=dt;o.fr=Math.floor(o.ft*8)%4}else{o.fr=0;o.ft=0}});
-  const dur=a.d!=null?a.d:(a.sub?1.6+a.sub.length*0.045:0);if(c.t<dur)done=false;
+  const dur=Math.max(a.d||0,a.sub?a.sub.length/22+2:0);/* фраза печатается и ещё 2 секунды стоит */if(c.t<dur)done=false;
   if(a.phone&&c.ph&&c.ph.t<c.ph.total)done=false;
   if(a.shake){SHK.t+=dt;if(SHK.k<1)done=false;else sfx('reward')}
   if(done)endAct()}
@@ -838,7 +838,7 @@ function cutDraw(){const c=CS;TQ.length=0;
     if(!c.end&&c.a[c.i]&&c.a[c.i].shake)shakeUI();else if(!c.end&&(t%1.2)<0.8){b.font='5px "Press Start 2P"';b.fillStyle='#777';b.textAlign='right';b.fillText('тап — дальше ▶',VW-6,6)}b.textAlign='center'}}
 const CUTS={
  intro:()=>[{scene:'globe',opt:{shot:'far'},keep:1,d:4.4,sub:'@* Жила-была на свете одна киса. Самая красивая'},
-  {scene:'globe',opt:{shot:'side'},keep:1,d:4.4,sub:'@* И был у неё Кирюш. Он называл себя её булкой хахахаха'},
+  {scene:'globe',opt:{shot:'side'},keep:1,d:4.4,sub:'@* И был у неё Кирюш. Она звала его «моя булка» ♥'},
   {scene:'globe',opt:{shot:'near'},keep:1,d:4.6,sub:'@* Однажды он собрал всё самое наше и спрятал в маленький стеклянный шар'},
   {scene:'globe',opt:{shot:'near2'},keep:1,d:4.4,sub:'@* Там всегда идёт снег, горят окошки, и мы всегда рядом'},
   {scene:'globe',opt:{shot:'shake'},keep:1,d:0,shake:1,sub:'@К Потряси его, малыш. И загляни внутрь ♥'},

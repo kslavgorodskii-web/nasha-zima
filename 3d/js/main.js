@@ -5,6 +5,7 @@ import {rostov,carG} from './city.js';
 import * as places from './places.js';
 import * as scenes from './scenes.js';
 import * as kex from './kex.js';
+import * as rides from './rides.js';
 await Promise.race([document.fonts.load('16px "Press Start 2P"','КЕКС').catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);
 const W=window,v3=new T.Vector3(),WORLDS={},mk={rostov};
 const por=()=>innerWidth<innerHeight,now=()=>performance.now()/1000;
@@ -59,5 +60,5 @@ W.arrow=()=>{if(CAFE||dCur||pose||scene!=='world')return;const tg=target();if(!t
 const _render=render;W.render=()=>{_render();if(!CS&&!MG&&!mapOpen&&bubT>0){const q=proj(him.g.position.x,2.5,him.g.position.z);bubble.style.left=Math.max(130,Math.min(innerWidth-130,q.X))+'px';bubble.style.top=Math.max(70,q.Y)+'px'}};
 flakes.length=0;
 const api={mk,por,now,proj,label,beginFrame,lens,idle,enter,actors,holdTick,drawWorld,getWorld,itemSprite,W};
-[places,scenes,kex].forEach(m=>m.install(api));
+[places,scenes,kex,rides].forEach(m=>m.install(api));
 document.body.classList.add('d3');W.D3={T,gl,camera,WORLDS,her,him,atlasUse,...api};

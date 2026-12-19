@@ -74,7 +74,7 @@ body.mg #banner{display:none!important}
 #chl .cb{width:min(88vw,440px);max-height:80vh;overflow:auto;background:#fff8ec;border:4px solid #b23a48;box-shadow:6px 6px 0 #3a2230;padding:18px;color:#3a2230}
 #chl .ct{font-size:12px;color:#b23a48;margin-bottom:12px;text-align:center}#chl .ci{font-size:9px;line-height:2.2;color:#8a7a7a}#chl .ci.d{color:#3b8a4a}#chl .ci.c{color:#3a2230}#chl .ci i{font-style:normal;color:#b5653d}
 #chl button{font-family:'Press Start 2P',monospace;font-size:10px;background:#d8393a;color:#fff;border:3px solid #fff;padding:10px 16px;margin-top:12px;cursor:pointer;display:block;margin-left:auto;margin-right:auto}
-#act{white-space:nowrap}@media(max-width:700px){#act{bottom:78px!important}#choice{width:92vw}#choice button{min-width:78vw}}
+#mgx{display:none;position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));font-family:'Press Start 2P',monospace;font-size:9px;background:#3a2230;color:#ffd0dc;border:2px solid #ffd0dc;padding:10px 12px;cursor:pointer;z-index:6}body.ride #mgx{display:block}#act{white-space:nowrap}@media(max-width:700px){#act{bottom:78px!important}#choice{width:92vw}#choice button{min-width:78vw}}
 #choice.kex{gap:0;background:#1b1a1f;border:4px solid #b98250;border-radius:4px;padding:14px 16px;box-shadow:0 0 0 4px #2a1a10,0 12px 40px rgba(0,0,0,.5);left:24px;bottom:50%;transform:translateY(50%);width:min(430px,46vw);align-items:stretch;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box}
 #choice.kex .kh{text-align:center;padding-bottom:10px;border-bottom:2px dashed #5a4632;margin-bottom:6px;display:grid;gap:9px}#choice.kex b{color:#e0b050;font-size:22px;font-weight:400}#choice.kex i{font-style:normal;font-size:9px;color:#fff27a;text-shadow:0 0 8px #ffd84a}#choice.kex u{text-decoration:none;color:#ff7a8c;text-shadow:0 0 8px #ff4a6a}#choice.kex .kh span{font-size:9px;color:#fff6e6}
 #choice.kex button{display:flex;align-items:center;gap:10px;min-width:0;background:none;border:0;box-shadow:none;padding:9px 6px;font-size:10px;color:#fff6e6;text-align:left;min-height:44px}#choice.kex button:hover{background:#2e2b33}#choice.kex img{width:28px;height:28px;image-rendering:pixelated;flex:none}#choice.kex em{font-style:normal;line-height:1.5}#choice.kex s{flex:1;border-bottom:2px dotted #5a5460;align-self:center;min-width:8px}#choice.kex strong{font-weight:400;color:#ff8fa0;white-space:nowrap}#choice.kex .bye{justify-content:center;margin-top:8px;background:#efc8ba;color:#3a2420;border-radius:3px}#choice.kex .bye:hover{background:#ffdccf}
@@ -96,7 +96,7 @@ body.cafe #hud,body.cafe #menu,body.cafe #tasks,body.cafe #act,body.mg #hud,body
 <div id="card"><div class="cb"><div class="ct"></div><div class="cx"></div><img class="cp" alt=""><div class="cf">— твой Кирюш</div><button id="cardok">Сохранить ♥</button></div></div>
 <div id="dlg" class="ui"><div class="nm">Кирюш</div><div class="tx"></div><div class="nx"></div></div>
 <div id="joy"><div id="knob"></div></div>
-<button id="act"></button>
+<button id="act"></button><button id="mgx">Хватит</button>
 <div id="menu" class="ui"><button id="bCh">Главы</button><button id="bMap">Карта</button><button id="bTaxi" style="display:none;background:#ffd23a;color:#2a1c10;border-color:#fff">Такси</button><button id="bGift" style="background:#d8395a;color:#fff;border-color:#ffd0dc">♥ 0</button><button id="bMus">♪</button></div>
 <div id="choice" class="ui"></div>
 <div id="paint"><div class="pbox"><div class="pt"></div><canvas id="pcv" width="16" height="16"></canvas><div class="pal"></div><div class="pbt"><button data-a="clear">Стереть</button><button data-a="ok">Готово ♥</button></div></div></div>
@@ -462,8 +462,8 @@ const LAMPT=art(16,90,c=>{px(c,6,16,4,68,'#2b2f3a');px(c,6,16,1,68,'#4c5262');px
 const OUR=[
  {id:'moto',n:'Мотик',x:3400,y:1456,oy:1448,s:26,h:4,t:['@* Мотик стоит у «Белого ангела». Ждёт','Я на нём тысячу километров накатал, кись','@С только не катайся рано утром','Хорошо. Для тебя всё что хочешь']},
  {id:'flor',n:'Наш цветочный',x:1150,y:1462,oy:1450,s:0,h:3.9,r:60,t:['@С а давай, когда вырастем, откроем цветочный магазин','@С большой. красивый','Давай. Вывеску я уже повесил ♥']},
- {id:'rink',n:'Каток',x:2290,y:1238,oy:1226,s:0,h:3.9,r:80,t:['Пошли на каток, малыш. Ну пожалуйста','@С ну бьин','@С ладно. каток!','Урааааа! Буду держать тебя за руку. Или ты меня']},
- {id:'alp',n:'Альпаки',x:1980,y:1240,ox:2020,oy:1204,s:0,h:3.6,r:90,t:['@С АЛЬПАКИИИ','@* Самая пушистая посмотрела на Софу и не отвела глаз','Понимаю её. Я тоже так завис']},
+ {id:'rink',n:'Каток',ride:'skate',go:'Кататься за ручку',x:2290,y:1238,oy:1226,s:0,h:3.9,r:80,t:['Пошли на каток, малыш. Ну пожалуйста','@С ну бьин','@С ладно. каток!','Урааааа! Буду держать тебя за руку. Или ты меня']},
+ {id:'alp',n:'Альпаки',ride:'alp',go:'Покормить альпак',x:1980,y:1240,ox:2020,oy:1204,s:0,h:3.6,r:90,t:['@С АЛЬПАКИИИ','@* Самая пушистая посмотрела на Софу и не отвела глаз','Понимаю её. Я тоже так завис']},
  {id:'poster',n:'Список Софы',x:1676,y:664,oy:652,s:13,h:4.1,t:['@* На тумбе её список: кино, альпаки, h2o, каток, лего','Вернусь, и пойдём прямо по списку. По порядку','@С а можно сразу всё?','Можно. Тебе всё можно']},
  {id:'lego',n:'Лего-собака',x:1988,y:664,oy:650,s:20,h:3,t:['@С лего собака!','Точно хочу такую себе. Соберём вдвоём?','@С ты будешь искать детальки, а я командовать','Идеальный план']},
  {id:'kimi',n:'Кимикошка',x:2330,y:2842,oy:2830,s:18,h:2.3,t:['@* На лавочке спит кимикошка','Укрой её','@* Софа поправила пледик. Кимикошка мурчит','Кимико милашка. Но ты милее']},
@@ -471,7 +471,7 @@ const OUR=[
  {id:'ozon',n:'Озон',x:3320,y:664,oy:650,s:28,h:3.7,t:['@С иду на озон','Опять? Хахахаха','@С это последнее','Ты и вчера так говорила ♥']},
  {id:'labu',n:'Лабубу',x:2710,y:664,oy:650,s:12,h:3.6,t:['@С лабубуууу','Я правда очень рад, что тебе выпала та, которую ты хотела','@С я его так люблю. ну и тебя тоже','Я на втором месте после лабубу. Понял, принял']},
  {id:'mand',n:'Мандаринки',x:1240,y:2446,oy:2434,s:22,h:3.2,t:['@С щас мандаринку кушать пойду','Приятного аппетита, зай','@С половинку тебе','Вот это любовь']},
- {id:'wheel',n:'Колесо обозрения',x:6360,y:1276,s:0,h:3.2,r:70,ox:6360,oy:1262,t:['@С ого, какое высокое','Сядем в одну кабинку, и я буду держать тебя за руку','@С а если застрянем наверху?','Тогда я самый везучий человек в Ростове']},
+ {id:'wheel',n:'Колесо обозрения',ride:'wheel',go:'Прокатиться на колесе',x:6360,y:1276,s:0,h:3.2,r:70,ox:6360,oy:1262,t:['@С ого, какое высокое','Сядем в одну кабинку, и я буду держать тебя за руку','@С а если застрянем наверху?','Тогда я самый везучий человек в Ростове']},
  {id:'theatre',n:'Театр-трактор',x:7096,y:1306,s:0,h:3.2,r:80,ox:7096,oy:1290,t:['@* Театр Горького построили в форме трактора. Серьёзно','@С хахахаха, реально трактор','Сходим сюда красивые. Ты в платье, я в шоке']},
  {id:'easel',n:'Художка',x:2012,y:1002,oy:988,s:12,h:2.9,t:['@С у меня художка в три, но я могу опоздать','Не опаздывай. Я приду под художку и подожду','@* На мольберте нарисованы двое. И сердечко']}];
 function buildRostov(){const S=2,LW=3740,LH=1700,W=LW*S,H=LH*S;const m=newMap('rostov',W,H,4560);seed=11;const G=w;
@@ -962,11 +962,11 @@ function funInit(){if(FUN||!MAPS.rostov)return;const m=MAPS.rostov,P=walkPts(m),
 /* автомат LIT: подходишь — появляется кнопка */
 const LITACT={lit:1,label:'Автомат LIT'};
 st.our=st.our||[];
-function openOur(o){const first=!st.our.includes(o.id);if(!first&&SHOP[o.id]){openShop(o.id);return}if(first){st.our.push(o.id);st.hearts+=3;save();sfx('reward');for(let k=0;k<12;k++)spawnW('heart')}talk(...o.t,...(first&&st.our.length===OUR.length?['Ты нашла все наши места. Держи ещё 30 сердечек ♥']:[]));if(first&&st.our.length===OUR.length){st.hearts+=30;save()}if(SHOP[o.id])afterQ.push(()=>openShop(o.id))}
+function openOur(o){const first=!st.our.includes(o.id);if(!first&&SHOP[o.id]){openShop(o.id);return}if(!first&&o.ride){startMini(o.ride);return}if(first){st.our.push(o.id);st.hearts+=3;save();sfx('reward');for(let k=0;k<12;k++)spawnW('heart')}talk(...o.t,...(first&&st.our.length===OUR.length?['Ты нашла все наши места. Держи ещё 30 сердечек ♥']:[]));if(first&&st.our.length===OUR.length){st.hearts+=30;save()}if(SHOP[o.id])afterQ.push(()=>openShop(o.id));if(o.ride)afterQ.push(()=>startMini(o.ride))}
 const KEXACT={lit:1,shop:'kex',label:'Заглянуть в Кекс'};
 function litNear(){if(dCur)return;let bd=1;const go=(x,y,r,a)=>{const d=Math.hypot(x-p.x,(y-p.y)*1.1)/r;if(d<bd){bd=d;nearAct=a}};
   (M.id==='sochi'?[{x:597,y:256}]:FUN?FUN.lit:[]).forEach(l=>go(l.x,l.y,52,LITACT));
-  if(M.id==='rostov'){const k=M.spots.kex;go(k.x+14,k.y+8,46,KEXACT);OUR.forEach(o=>go(o.x,o.y,o.r||46,o.a||(o.a={lit:1,our:o,label:o.n})))}
+  if(M.id==='rostov'){const k=M.spots.kex;go(k.x+14,k.y+8,46,KEXACT);OUR.forEach(o=>go(o.x,o.y,o.r||46,Object.assign(o.a||(o.a={lit:1,our:o}),{label:o.go&&st.our.includes(o.id)?o.go:o.n})))}
   if(nearAct===LITACT&&!st.litHint){st.litHint=1;save();say('О, автомат! Тут можно потратить сердечки ♥',3.5)}
   if(nearAct===KEXACT&&!st.kexHint){st.kexHint=1;save();say('Зайдём в Кекс? Кофе всего 5 ♥',3.5)}}
 const NOTES=['Ты самая красивая киса на свете. Даже когда сонная','Если грустно — закрой глаза. Я уже обнимаю','Я скучаю. Вот прям сейчас, когда ты это читаешь','Спасибо, что ты у меня есть, родная','Ты сегодня ела? Покушай, пожалуйста ♥','С тобой даже молчать — кайф','Две недельки — и я снова твой хвостик','Я тобой горжусь. Сильно','Ты мой человек. Точка','Вернусь и затискаю. Предупреждаю заранее'];
@@ -1019,12 +1019,12 @@ const wparts=[];function spawnW(type){wparts.push({type,x:p.x+(Math.random()-0.5
 
 /* ---------- мини-игры ---------- */
 let MG=null;
-function startMini(type){jv={x:0,y:0};for(const k in keys)keys[k]=0;MG={type,t:0,score:0,done:0};
+function startMini(type){jv={x:0,y:0};for(const k in keys)keys[k]=0;MG={type,t:0,score:0,done:0};if(isRide(MG))rideInit(MG);
   if(type==='gaze')Object.assign(MG,{fill:0,ph:'away',pt:2.4,stun:0,caught:0,hold:0,msg:'',mt:0,fx:[]});
   if(type==='run')Object.assign(MG,{lane:1,x:0,v:115,dist:0,len:5200,next:130,ob:[],items:['pen','case','watch'],got:[],hearts:0,left:40,stun:0,hits:0,lastFree:1,msg:'',mt:0});
   if(type==='circles'){Object.assign(MG,{x:VW/2,items:[],need:10,got:0,stun:0,spawn:0.6})}
   if(type==='dance'){const pat=[0,1,2,3,0,2,1,3,0,0,3,3,1,2,1,2,0,1,2,3,3,2,1,0];MG.notes=pat.map((l,i)=>({l,t:2+i*0.64,s:0}));MG.end=2+pat.length*0.64+1.2;MG.fx=[];if(!musicOn)setMusic(true),MG.music=1}}
-function endMini(){const m=MG;MG=null;fadeA=0.8;for(const k in keys)keys[k]=0;jv={x:0,y:0};
+function endMini(){const m=MG;MG=null;fadeA=0.8;for(const k in keys)keys[k]=0;jv={x:0,y:0};if(isRide(m)){rideEnd(m);return}
   if(m.type==='gaze')talk(m.caught===0?'Ни разу не спалился. Профессионал хахахаха':m.caught<3?'Ну спалился чуть-чуть. Ты сделала вид, что не заметила?':'Капец я палился, конечно, хахахаха');
   if(m.type==='run'){const ok=m.left>0;st.hearts=(st.hearts||0)+m.hearts+(ok?5:0);save();
     talk(ok?(m.hits?'Фух! Успел до звонка':'Успел и ни разу не врезался! Вообще красавчик'):'Опоздал… Зато всё принёс хахахаха',`@* Сердечек за забег: ${m.hearts+(ok?5:0)} ♥`)}
@@ -1095,19 +1095,73 @@ function runRender(m){const cx=VW>>1,sc=m.dist,hw=RL*1.5+6;px(b,0,0,VW,VH,'#c9d2
   px(b,0,38,VW,3,'#3a2230');px(b,0,38,Math.round(VW*Math.min(1,m.dist/m.len)),3,'#ffd36b');
   if(m.mt>0)txt(b,m.msg,cx,py-44,'#fff',8);if(m.fin)txt(b,m.left>0?'Успел!':'Добежал!',cx,VH>>1,'#ffd36b',12);
   if(m.t<3.4){px(b,0,(VH>>1)-24,VW,44,'rgba(20,14,34,.8)');txt(b,'Собери ручку, пенал и часы',cx,(VH>>1)-9,'#ffe3ea',7);txt(b,touch?'Тапай слева или справа':'Стрелки влево и вправо',cx,(VH>>1)+8,'#ffd36b',7)}}
+/* ---------- развлечения в парках ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+st.rides=st.rides||{};st.rec=st.rec||{};
+function rideGift(id){if(st.rides[id]===today())return[];st.rides[id]=today();st.hearts+=5;save();return['@* +5 ♥ за сегодня. Кататься можно сколько хочешь']}
+const isRide=m=>!!m&&(m.type==='wheel'||m.type==='skate'||m.type==='alp');
+const WSAY=[[0,'@К Держись за меня. Поехали!'],[.13,'@С ой, качается'],[.26,'@К Смотри, весь Ростов в огоньках'],[.39,'@С как высоко, капец'],[.62,'@К Вон там Дон. А где-то там наш дом'],[.77,'@С давай ещё круг']];
+/* фигуристы на катке: где едет номер i, в единицах 3D от центра катка */
+function skPos(i,tt){const q=tt*(.62+i*.13)+i*2.1;return[Math.cos(q)*(3.6-i*.7),-2+Math.sin(q)*(1.6-i*.25),q]}
+function rideInit(m){if(m.type==='wheel')Object.assign(m,{k:0,n:0,sub:'',shown:0,stop:0,top:0,kiss:0});
+  if(m.type==='skate')Object.assign(m,{s:{x:0,z:-.8,vx:0,vz:0,h:0},q:{x:-1,z:-.8,h:0},hs:[],fx:[],got:0,need:20,left:45,stun:0,hits:0,safe:2,msg:'',mt:0});
+  if(m.type==='alp')Object.assign(m,{sel:1,px:0,round:0,all:10,want:-1,wait:2.6,left:0,hop:[0,0,0],feed:0,spit:0,spits:0,msg:'',mt:0});fadeA=1}
+function rideSub(m,s){m.sub=s;m.shown=0}
+function rideTap(l){const m=MG;if(!isRide(m)||m.fin||m.t<.4)return;
+  if(m.type==='wheel'){if(m.top===1&&m.kiss<=0&&m.stop>0)m.go=1;return}
+  if(m.type!=='alp'||m.want<0)return;m.sel=l;if(l===m.want){m.score++;m.hop[l]=.8;m.feed=.5;sfx('ok');m.msg=pick(['Умничка','Хрум-хрум','Вкусно ей','Ути какая']);m.mt=1}else alpSpit(m,'Не та! Обиделась');m.want=-1;m.wait=.75}
+function alpSpit(m,s){m.spit=1.1;m.spits++;m.msg=s;m.mt=1.1;sfx('no')}
+function rideTick(m,dt){m.mt-=dt;fadeA=Math.max(0,fadeA-dt*1.2);
+  if(m.type==='wheel'){m.shown+=dt*22;
+    if(m.top===0&&m.k>=.5){m.k=.5;m.top=1;m.stop=14;rideSub(m,'@* Колесо остановилось. Прямо на самом верху')}
+    if(m.top===1){m.stop-=dt;if(m.kiss<=0&&(m.go||m.stop<=0)){m.kiss=5;m.stop=99;sfx('reward');rideSub(m,'@С мяу ♥')}if(m.kiss>0){m.kiss-=dt;if(m.kiss<=0){m.top=2;m.sub=''}}return}
+    m.k+=dt/46;if(m.n<WSAY.length&&m.k>=WSAY[m.n][0])rideSub(m,WSAY[m.n++][1]);if(m.k>=.93)endMini();return}
+  if(m.type==='skate'){const s=m.s,q=m.q;m.fx.forEach(f=>f.t+=dt*1.6);m.fx=m.fx.filter(f=>f.t<1);if(m.fin){m.done+=dt;if(m.done>1.8)endMini()}
+    let vx=0,vy=0;m.stun-=dt;m.safe-=dt;if(!m.fin&&m.stun<=0){vx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0)+jv.x;vy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0)+jv.y;const l=Math.hypot(vx,vy);if(l>1){vx/=l;vy/=l}}
+    const fr=Math.exp(-dt*(m.stun>0?3:1.5));s.vx=(s.vx+vx*9.5*dt)*fr;s.vz=(s.vz+vy*9.5*dt)*fr;s.x+=s.vx*dt;s.z+=s.vz*dt;
+    if(Math.abs(s.x)>4.5){s.x=4.5*Math.sign(s.x);s.vx*=-.5}if(s.z<-3.8||s.z>-.25){s.z=Math.max(-3.8,Math.min(-.25,s.z));s.vz*=-.5}
+    const v=Math.hypot(s.vx,s.vz);if(v>.35){const d=Math.atan2(s.vx,s.vz)-s.h;s.h+=Math.atan2(Math.sin(d),Math.cos(d))*Math.min(1,dt*8)}
+    /* Кирюш едет рядом и держит за руку */
+    const tx=Math.max(-4.6,Math.min(4.6,s.x-Math.cos(s.h)*.85)),tz=Math.max(-3.9,Math.min(-.2,s.z+Math.sin(s.h)*.85)),e=Math.min(1,dt*6);q.x+=(tx-q.x)*e;q.z+=(tz-q.z)*e;{const dx=q.x-s.x,dz=q.z-s.z,d=Math.hypot(dx,dz)||1;if(d<.75){q.x=s.x+dx/d*.75;q.z=s.z+dz/d*.75}}q.h=s.h;
+    if(m.fin)return;if(m.t>2.6)m.left-=dt;
+    while(m.hs.length<3){const h={x:Math.random()*8.4-4.2,z:-3.5+Math.random()*3};if(Math.hypot(h.x-s.x,h.z-s.z)>1.4)m.hs.push(h)}
+    m.hs=m.hs.filter(h=>{if(Math.hypot(h.x-s.x,h.z-s.z)>.75&&Math.hypot(h.x-q.x,h.z-q.z)>.65)return true;m.got++;sfx('pick');m.fx.push({x:h.x,z:h.z,t:0});return false});
+    if(m.stun<=0&&m.safe<=0)for(let i=0;i<3;i++){const[x,z]=skPos(i,performance.now()/1000);if(Math.hypot(x-s.x,z-s.z)<.75){m.stun=.8;m.safe=2.6;m.hits++;const d=Math.hypot(s.x-x,s.z-z)||1;s.vx=(s.x-x)/d*3;s.vz=(s.z-z)/d*3;m.msg=pick(['Бум! Держу тебя','Ой, простите!','Капец, скользко']);m.mt=1.3;sfx('no');break}}
+    if(m.got>=m.need||m.left<=0){m.fin=1;if(m.got>=m.need)sfx('reward')}return}
+  for(let i=0;i<3;i++)m.hop[i]-=dt;m.feed-=dt;m.spit-=dt;if(m.fin){m.done+=dt;if(m.done>1.8)endMini();return}
+  if(m.want<0){m.wait-=dt;if(m.wait>0)return;if(m.round>=m.all){m.fin=1;sfx('reward');return}let l;do l=Math.random()*3|0;while(l===m.prev&&Math.random()<.7);m.prev=m.want=l;m.left=2.3-m.round*.11;m.round++}
+  else{m.left-=dt;if(m.left<=0){m.want=-1;m.wait=.9;alpSpit(m,'Не успели!')}}}
+function rideEnd(m){fadeA=1;if(m.quit){say('Вернёмся ещё ♥',2.5);return}
+  if(m.type==='wheel')talk('Я бы там и остался. Наверху. С тобой','@С мяу, я тоже',...rideGift('wheel'));
+  if(m.type==='skate'){const best=st.rec.skate||0;if(m.got>best){st.rec.skate=m.got;save()}talk(m.got>=m.need?'Все сердечки наши! Ты катаешься лучше меня':`${m.got} из ${m.need}. Зато за ручку`,m.hits?'@С ты меня чуть не уронил хахахаха':'@С и ни разу не упали!',...rideGift('skate'))}
+  if(m.type==='alp')talk(m.spits?`Накормили ${m.score} из ${m.all}. А плевали почему-то только в меня`:'Все сытые! Они теперь тебя любят. Почти как я',m.spits?'@С хахахаха так тебе и надо':'@С они такие пушистые, капец',...rideGift('alp'))}
+/* подписи поверх картинки: общие для 2D и 3D */
+function rideHud(m){const cx=VW>>1,sz=VW<300?6:7,hint=(a,c)=>{px(b,0,(VH*.36|0)-24,VW,46,'rgba(20,14,34,.8)');txt(b,a,cx,(VH*.36|0)-9,'#ffe3ea',sz);txt(b,c,cx,(VH*.36|0)+8,'#ffd36b',sz)};
+  if(m.type==='wheel'){if(m.sub){const[cl,n,tx]=spk(m.sub);b.font=sz+'px "Press Start 2P"';const L=wrapT(n+tx.slice(0,Math.floor(m.shown)),VW-28),h=L.length*(sz+5)+14;px(b,0,VH-h,VW,h,'rgba(8,6,16,.85)');L.forEach((l,i)=>txt(b,l,cx,VH-h+12+i*(sz+5),cl,sz))}
+    if(m.top===1&&m.kiss<=0&&m.shown>m.sub.length+22&&t%1.2<.9)txt(b,touch?'Тапни — поцелуй ♥':'Пробел — поцелуй ♥',cx,VH*.2|0,'#ffd36b',VW<300?7:9)}
+  if(m.type==='skate'){px(b,0,0,VW,22,'rgba(20,14,34,.8)');txt(b,`♥ ${m.got}/${m.need}`,cx-34,11,'#ff8aa8',8);txt(b,`${Math.max(0,Math.ceil(m.left))} сек`,cx+38,11,m.left<10?'#ff8a8a':'#ffe3ea',8);if(m.fin)txt(b,m.got>=m.need?'Все наши!':'Время!',cx,VH*.3|0,'#ffd36b',12);else if(m.t<3.2)hint('Собирай сердечки на льду',touch?'Води пальцем':'Стрелки — катиться')}
+  if(m.type==='alp'){px(b,0,0,VW,22,'rgba(20,14,34,.8)');txt(b,`Накормили ${m.score}/${m.all}`,cx,11,'#ffe3ea',8);if(m.mt>0)txt(b,m.msg,cx,36,'#fff',sz);if(m.fin)txt(b,'Все сытые!',cx,VH*.3|0,'#ffd36b',12);else if(m.t<2.6)hint('Корми ту, что просит ням',touch?'Тапай по ней':'Влево, вверх, вправо')}
+  if(fadeA>0){b.fillStyle=`rgba(8,6,16,${Math.min(1,fadeA)})`;b.fillRect(0,0,VW,VH)}}
+/* простая картинка, если 3D не запустилось */
+function rideFlat(m){const cx=VW>>1,spr=(S,d,x,y,fl)=>{const f=S[d][0][0];b.save();b.translate(Math.round(x),Math.round(y));if(fl)b.scale(-1,1);b.drawImage(f,-f.width/2|0,-f.height);b.restore()},hrt=(x,y)=>txt(b,'♥',x,y,'#ff5f86',8);
+  if(m.type==='wheel'){const h=(1-Math.cos(m.k*6.283))/2,y0=Math.round(VH*(.5+h*.35)),cy=Math.round(VH*.55+Math.sin(t*1.3)*2);px(b,0,0,VW,VH,'#1c2550');for(let i=0;i<40;i++)px(b,(i*53)%VW,(i*37)%(VH>>1),1,1,'#cfd6ff');for(let i=0;i*26<VW;i++){const q=30+i*37%50;px(b,i*26,y0+60-q,24,VH,'#33406e');for(let k=0;k<4;k++)px(b,i*26+5+k%2*9,y0+68-q+(k>>1)*12,5,6,'#ffd98a')}
+    px(b,cx-2,cy-110,4,60,'#dfe6f4');px(b,cx-40,cy-52,80,6,'#d8394a');px(b,cx-38,cy-46,3,40,'#f4f6fc');px(b,cx+35,cy-46,3,40,'#f4f6fc');spr(HER,m.kiss>0?'side':'down',cx-(m.kiss>0?8:13),cy+10);spr(HIM,m.kiss>0?'side':'down',cx+(m.kiss>0?8:13),cy+10,m.kiss>0);px(b,cx-40,cy-8,80,24,'#d8394a');if(m.kiss>0)for(let i=0;i<5;i++)hrt(cx-30+i*15,cy-50-((t*30+i*17)%40))}
+  if(m.type==='skate'){const K=Math.min(VW/11,VH/6),X=x=>cx+x*K,Y=z=>VH*.5+(z+2)*K;px(b,0,0,VW,VH,'#e4ebf6');px(b,X(-5)-3,Y(-4.2)-3,10*K+6,4.4*K+6,'#d8394a');px(b,X(-5),Y(-4.2),10*K,4.4*K,'#cfe6f5');m.hs.forEach(h=>hrt(X(h.x),Y(h.z)-4));for(let i=0;i<3;i++){const[x,z]=skPos(i,performance.now()/1000);person(Math.round(X(x)),Math.round(Y(z)),['#5a8fe0','#ffb347','#c98af0'][i],'#2b3350','#d8394a')}spr(HIM,'down',X(m.q.x),Y(m.q.z));spr(HER,'down',X(m.s.x),Y(m.s.z));if(m.mt>0)txt(b,m.msg,cx,36,'#3a2230',7)}
+  if(m.type==='alp'){const g=VH*.6|0,w=VW/3;px(b,0,0,VW,VH,'#9fc4e4');px(b,0,g-20,VW,VH,'#eef3fa');['#f6ead8','#b07a50','#ffffff'].forEach((c,i)=>{const x=w*(i+.5)|0,y=g-(m.hop[i]>0?8:0);px(b,x-16,y-24,32,18,c);px(b,x-12,y-8,5,12,c);px(b,x+7,y-8,5,12,c);px(b,x+6,y-48,9,28,c);px(b,x+2,y-58,16,13,c);px(b,x+6,y-53,2,3,'#1a1216');px(b,x+13,y-53,2,3,'#1a1216');if(m.want===i)txt(b,'НЯМ!',x,y-70,'#ffd36b',8)});for(let x=0;x<VW;x+=14)px(b,x,g-6,4,22,'#8a5a3c');px(b,0,g,VW,4,'#a8744a');spr(HER,'up',w*(m.sel+.5)+12,g+62);spr(HIM,m.spit>0?'down':'up',w*(m.sel+.5)-12,g+64);if(m.spit>0)txt(b,'ТЬФУ!',w*(m.sel+.5),g+14,'#4f8a3a',7)}
+  rideHud(m)}
 /* такси: кнопка появляется сама, когда до цели далеко; идти пешком можно всегда */
 const bTaxi=document.getElementById('bTaxi');let taxiOn=false;
 function taxiGoal(){if(!taxiOK()||busy||choiceOpen||cardOpen||mapOpen)return null;const tg=target();return tg&&Math.hypot(p.x-tg.x,p.y-tg.y)>420?tg:null}
 function taxiBtn(){const on=!!taxiGoal();if(on===taxiOn)return;taxiOn=on;bTaxi.style.display=on?'block':'none';if(on&&!st.taxiHint){st.taxiHint=1;save();say('Далеко идти? Если лень — жми «Такси» ♥',5)}}
 bTaxi.onclick=e=>{e.stopPropagation();const tg=taxiGoal();if(tg)taxiTo(tg.x,tg.y+14,null)};
-function miniTick(dt){const m=MG;m.t+=dt;if(m.type==='gaze'){gazeTick(m,dt);return}if(m.type==='run'){runTick(m,dt);return}
+function miniTick(dt){const m=MG;m.t+=dt;if(isRide(m)){rideTick(m,dt);return}if(m.type==='gaze'){gazeTick(m,dt);return}if(m.type==='run'){runTick(m,dt);return}
   if(m.type==='circles'){if(m.got>=m.need){m.done+=dt;if(m.done>0.8)endMini();return}
     const vx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0)+jv.x;if(m.stun>0)m.stun-=dt;else m.x=Math.max(14,Math.min(VW-14,m.x+vx*170*dt));
     m.spawn-=dt;if(m.spawn<=0){m.spawn=0.55+Math.random()*0.4;m.items.push({x:16+Math.random()*(VW-32),y:-10,v:55+Math.random()*45+m.got*3,bad:Math.random()<0.22})}
     const cy=VH-34;m.items.forEach(it=>{it.y+=it.v*dt;if(!it.gone&&Math.abs(it.y-cy)<10&&Math.abs(it.x-m.x)<16){it.gone=1;if(it.bad){m.stun=0.9}else m.got++}});
     m.items=m.items.filter(it=>!it.gone&&it.y<VH+12)}
   if(m.type==='dance'){m.notes.forEach(n=>{if(!n.s&&m.t-n.t>0.22)n.s=-1});m.fx.forEach(f=>f.t-=dt);m.fx=m.fx.filter(f=>f.t>0);if(m.t>m.end)endMini()}}
-function miniRender(){const m=MG;b.textAlign='center';if(m.type==='gaze'){gazeRender(m);return}if(m.type==='run'){runRender(m);return}px(b,0,0,VW,VH,'#161a33');for(let i=0;i<40;i++)px(b,(i*53)%VW,(i*97+Math.floor(t*10)*(i%3))%VH,1,1,'#3a4270');b.textAlign='center';
+function miniRender(){const m=MG;b.textAlign='center';if(isRide(m)){rideFlat(m);return}if(m.type==='gaze'){gazeRender(m);return}if(m.type==='run'){runRender(m);return}px(b,0,0,VW,VH,'#161a33');for(let i=0;i<40;i++)px(b,(i*53)%VW,(i*97+Math.floor(t*10)*(i%3))%VH,1,1,'#3a4270');b.textAlign='center';
   if(m.type==='circles'){txt(b,`Кружочки ${m.got}/${m.need}`,VW>>1,30,'#ffe3ea',8);
     m.items.forEach(it=>{const x=Math.round(it.x),y=Math.round(it.y);b.fillStyle=it.bad?'#6a6e80':'#ffffff';b.beginPath();b.arc(x,y,9,0,7);b.fill();b.fillStyle=it.bad?'#9aa0b4':'#f28aa0';b.beginPath();b.arc(x,y,7,0,7);b.fill();
       if(it.bad){b.fillStyle='#2b2f3a';b.fillRect(x-4,y-1,8,2)}else{b.fillStyle='#fff';b.fillRect(x-1,y-3,2,6);b.fillRect(x+1,y-2,1,4);b.fillRect(x+2,y-1,1,2)}});
@@ -1203,9 +1257,9 @@ document.getElementById('bMap').onclick=e=>{e.stopPropagation();mapOpen=!mapOpen
 const KM={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyE:'e',KeyM:'m',ArrowUp:'arrowup',ArrowDown:'arrowdown',ArrowLeft:'arrowleft',ArrowRight:'arrowright',Space:' ',Enter:'enter'};
 const kn=e=>KM[e.code]||e.key.toLowerCase();
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
-const keys={};addEventListener('keydown',e=>{const k=kn(e);if(KM[e.code])e.preventDefault();if(CS){if(!e.repeat&&['Space','Enter','KeyE'].includes(e.code))cutSkip();return}if(MG&&MG.type==='dance'&&LANE_K[k]!=null&&!e.repeat){danceHit(LANE_K[k]);return}if(MG&&MG.type==='run'&&!e.repeat){if(k==='arrowleft'||k==='a')runLane(-1);if(k==='arrowright'||k==='d')runLane(1);return}if(k==='m'&&scene!=='title'&&!MG){mapOpen=!mapOpen;return}if(dCur&&(k===' '||k==='enter'||k==='e')){advance();e.preventDefault();return}if(!dCur&&nearAct&&(scene==='room'||nearAct.lit)&&!choiceOpen&&(k==='e'||k===' '||k==='enter')){doAct(nearAct);e.preventDefault();return}keys[k]=1});addEventListener('keyup',e=>{keys[kn(e)]=0});
+const keys={};addEventListener('keydown',e=>{const k=kn(e);if(KM[e.code])e.preventDefault();if(CS){if(!e.repeat&&['Space','Enter','KeyE'].includes(e.code))cutSkip();return}if(MG&&MG.type==='dance'&&LANE_K[k]!=null&&!e.repeat){danceHit(LANE_K[k]);return}if(isRide(MG)&&!e.repeat){if(k==='escape'){rideQuit();return}if(MG.type==='alp'){const l={arrowleft:0,a:0,arrowup:1,w:1,arrowdown:1,s:1,arrowright:2,d:2}[k];if(l!=null)rideTap(l);return}if(MG.type==='wheel'){if(k===' '||k==='enter'||k==='e')rideTap(0);return}}if(MG&&MG.type==='run'&&!e.repeat){if(k==='arrowleft'||k==='a')runLane(-1);if(k==='arrowright'||k==='d')runLane(1);return}if(k==='m'&&scene!=='title'&&!MG){mapOpen=!mapOpen;return}if(dCur&&(k===' '||k==='enter'||k==='e')){advance();e.preventDefault();return}if(!dCur&&nearAct&&(scene==='room'||nearAct.lit)&&!choiceOpen&&(k==='e'||k===' '||k==='enter')){doAct(nearAct);e.preventDefault();return}keys[k]=1});addEventListener('keyup',e=>{keys[kn(e)]=0});
 const joy=document.getElementById('joy'),knob=document.getElementById('knob');let jv={x:0,y:0},jid=null,jo=null;
-addEventListener('pointerdown',e=>{if(scene==='title'||cardOpen||(e.target&&e.target.closest&&e.target.closest('button,#chl,#choice')))return;if(CS){cutSkip();return}if(mapOpen){if(!mapTap(e))mapOpen=false;return}if(MG&&MG.type==='gaze'){MG.hold=1;return}if(MG&&MG.type==='run'){runLane(e.clientX<innerWidth/2?-1:1);return}if(MG&&MG.type==='dance'){const rc=cv.getBoundingClientRect();const bx=(e.clientX-rc.left)/scale;danceHit(Math.max(0,Math.min(3,Math.round((bx-(VW>>1))/26+1.5))));return}if(dCur){advance();return}if(e.pointerType==='mouse')return;jid=e.pointerId;jo={x:e.clientX,y:e.clientY};joy.style.display='block';joy.style.left=jo.x+'px';joy.style.top=jo.y+'px'});
+addEventListener('pointerdown',e=>{if(scene==='title'||cardOpen||(e.target&&e.target.closest&&e.target.closest('button,#chl,#choice')))return;if(CS){cutSkip();return}if(mapOpen){if(!mapTap(e))mapOpen=false;return}if(MG&&(MG.type==='wheel'||MG.type==='alp')){rideTap(Math.max(0,Math.min(2,e.clientX/innerWidth*3|0)));return}if(MG&&MG.type==='gaze'){MG.hold=1;return}if(MG&&MG.type==='run'){runLane(e.clientX<innerWidth/2?-1:1);return}if(MG&&MG.type==='dance'){const rc=cv.getBoundingClientRect();const bx=(e.clientX-rc.left)/scale;danceHit(Math.max(0,Math.min(3,Math.round((bx-(VW>>1))/26+1.5))));return}if(dCur){advance();return}if(e.pointerType==='mouse')return;jid=e.pointerId;jo={x:e.clientX,y:e.clientY};joy.style.display='block';joy.style.left=jo.x+'px';joy.style.top=jo.y+'px'});
 addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;let dx=e.clientX-jo.x,dy=e.clientY-jo.y;const d=Math.hypot(dx,dy),m=36;if(d>m){dx*=m/d;dy*=m/d}
   knob.style.transform=`translate(${dx}px,${dy}px)`;jv={x:dx/m,y:dy/m}});
 const jend=e=>{if(e.pointerId!==jid)return;jid=null;jv={x:0,y:0};joy.style.display='none';knob.style.transform=''};
@@ -1214,6 +1268,8 @@ const touch=matchMedia('(pointer:coarse)').matches;
 document.getElementById('hint').textContent=touch?'Води пальцем по экрану, чтобы ходить':'Стрелки или WASD — ходить';
 
 /* ---------- логика ---------- */
+function rideQuit(){if(isRide(MG)&&!MG.fin){MG.quit=1;endMini()}}
+document.getElementById('mgx').onclick=e=>{e.stopPropagation();e.currentTarget.blur();rideQuit()};
 const actBtn=document.getElementById('act');let actTxt='';actBtn.addEventListener('click',e=>{e.stopPropagation();if(nearAct&&!dCur)doAct(nearAct)});
 const carBox=c=>c.h?{x:c.x-35,y:c.y-15,w:70,h:17}:{x:c.x-14,y:c.y-42,w:28,h:56};
 const inBox=(x,y,r)=>x+5>r.x&&x-5<r.x+r.w&&y>r.y&&y-5<r.y+r.h;
@@ -1549,7 +1605,7 @@ function target(){const s=curStep(),sp=busy?null:stepPos(s);
   const und=todayLeft().filter(a=>!a.need||st.done[a.need]||DAYS[curDay()].includes(a.need));
   if(und.length){let b0=null,bd=1e9;und.forEach(a=>{const ok=!a.need||st.done[a.need];const tg=ok?a:actById(a.need);const d=Math.hypot(tg.x-p.x,tg.y-p.y);if(d<bd){bd=d;b0=tg}});return{x:b0.mx,y:b0.my,txt:`Дела дня: ${b0.label.toLowerCase()}`}}
   if(s&&sp)return{x:DOORX,y:262,txt:'Выйди на улицу: '+s.txt.toLowerCase()};return null}
-function goal(){tasksUI();taxiBtn();giftBtn();document.body.classList.toggle('mg',!!(MG||mapOpen||CS));if(!mapOpen&&mapc.style.display!=='none')mapc.style.display='none';document.body.classList.toggle('dl',!!(dCur||choiceOpen||cardOpen));if(scene==='title'||dCur||cardOpen||MG||mapOpen||CS){goalEl.style.display='none';return}const tg=target();if(!tg){goalEl.style.display='none';return}const txt=tg.txt;goalEl.style.display='block';if(txt!==goalTxt){goalTxt=txt;goalEl.textContent=txt}}
+function goal(){tasksUI();taxiBtn();giftBtn();document.body.classList.toggle('mg',!!(MG||mapOpen||CS));document.body.classList.toggle('ride',isRide(MG));if(!mapOpen&&mapc.style.display!=='none')mapc.style.display='none';document.body.classList.toggle('dl',!!(dCur||choiceOpen||cardOpen));if(scene==='title'||dCur||cardOpen||MG||mapOpen||CS){goalEl.style.display='none';return}const tg=target();if(!tg){goalEl.style.display='none';return}const txt=tg.txt;goalEl.style.display='block';if(txt!==goalTxt){goalTxt=txt;goalEl.textContent=txt}}
 function arrow(){if(dCur||pose||scene==='title')return;const tg=target();if(!tg)return;const x=tg.x-cam.x,y=tg.y-cam.y;const pad=20;
   const on=x>pad&&x<VW-pad&&y>pad+20&&y<VH-pad;const bounce=Math.sin(t*6)*3;
   if(on){if(Math.hypot(tg.x-p.x,tg.y-p.y)<30)return;const ax=Math.round(x),ay=Math.round(y-22+bounce);b.fillStyle='#ffd36b';for(let i=0;i<5;i++)b.fillRect(ax-4+i,ay+i,9-i*2,1);b.fillRect(ax-1,ay-5,3,5);return}
@@ -1597,7 +1653,7 @@ resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
-<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=7f3abf5f", "./js/core.js": "./js/core.js?v=bbdf1176", "./js/east.js": "./js/east.js?v=a6049f3c", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=d794ba5d", "./js/ours.js": "./js/ours.js?v=1e310a4d", "./js/places.js": "./js/places.js?v=26f1b806", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
-<script type="module" src="js/main.js?v=d794ba5d"></script>
+<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=d6e779a5", "./js/core.js": "./js/core.js?v=bbdf1176", "./js/east.js": "./js/east.js?v=7982c218", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=6c33392a", "./js/ours.js": "./js/ours.js?v=990b3a12", "./js/places.js": "./js/places.js?v=26f1b806", "./js/rides.js": "./js/rides.js?v=4defd58c", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
+<script type="module" src="js/main.js?v=6c33392a"></script>
 </body>
 </html>

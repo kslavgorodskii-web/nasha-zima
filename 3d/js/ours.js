@@ -65,4 +65,11 @@ export function street(S,lamps){const rows={};lamps.forEach(([x,z])=>(rows[Math.
   const dove=new GB();dove.ball(.13,0,.16,0,'#8a94a8',{s:[.8,.8,1.4],seg:7,seg2:5});dove.ball(.08,0,.32,.14,'#6a7488',{seg:6,seg2:5});dove.cb(.03,.03,.07,0,.31,.24,'#e8b04a');dove.cb(.1,.03,.16,0,.18,-.22,'#5a6478');
   const pile=new GB();pile.ball(.75,0,0,0,SNOWC,{s:[1.5,.5,.6],seg:9,seg2:6});pile.ball(.45,.7,0,.1,SNOWC,{s:[1.2,.6,.8],seg:8,seg2:6});
   const b=[],p=[],d=[],s=[];lamps.forEach(([x,z],i)=>{b.push([x+.55,z]);if(i%5===2)p.push([x-1.4,z-.1]);if(i%4===1)for(let k=0;k<5;k++)d.push([x+2+Math.cos(k*2.4)*.7,z+.1+Math.sin(k*2.4)*.28,k*1.9+i]);if(i%3===0)s.push([x+3.6,z+.35,0,.8+(i%4)*.1])});
-  inst(S,bin,b);inst(S,post,p);inst(S,dove,d,{cast:0});inst(S,pile,s,{cast:0})}
+  inst(S,bin,b);inst(S,post,p);const dm=inst(S,dove,d,{cast:0});inst(S,pile,s,{cast:0});
+  /* голуби: подходишь ближе двух шагов — взлетают в сторону от тебя, через полминуты садятся обратно */
+  const fly=d.map(()=>({t:-1})),o=new T.Object3D();
+  const put=(i,x,y,z,r,sc)=>{o.position.set(x,y,z);o.rotation.set(0,r,0);o.scale.setScalar(sc);o.updateMatrix();dm.setMatrixAt(i,o.matrix)};
+  return(tt,px,pz)=>{if(!dm)return;let ch=false;for(let i=0;i<d.length;i++){const[x,z,r]=d[i],f=fly[i];
+    if(f.t<0){if(Math.abs(px-x)<2.2&&Math.abs(pz-z)<2.2&&Math.hypot(px-x,pz-z)<2.2){const a=Math.atan2(x-px,z-pz)+(Math.random()-.5)*.8;f.t=tt;f.dx=Math.sin(a);f.dz=Math.cos(a);f.a=a}else continue}
+    const k=tt-f.t;ch=true;if(k<3){const h=k*k*1.6+k*1.2,g=k*4.5;put(i,x+f.dx*g,h,z+f.dz*g,f.a,1+Math.sin(tt*30)*.12)}else if(k<30)put(i,x,0,z,r,0);else if(k<31){const q=1-(k-30);put(i,x-f.dx*q*3,q*q*2,z-f.dz*q*3,f.a+Math.PI,1)}else{put(i,x,0,z,r,1);f.t=-1}}
+    if(ch)dm.instanceMatrix.needsUpdate=true}}

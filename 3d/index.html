@@ -145,7 +145,7 @@ body.tch #act i{background:var(--rose);border:3px solid rgba(255,255,255,.85);bo
 @media(min-aspect-ratio:1/1) and (min-height:600px){#tasks{max-width:min(44vw,520px);font-size:16px;padding:14px 18px}#tasks b{font-size:16px}#tasks .tl{font-size:15px}#tasks .tm{font-size:26px;gap:10px}#tasks .td{font-size:17px}#tasks .ts{font-size:15px}#tasks .ht{font-size:14px}}
 @media(min-aspect-ratio:1/1){#banner{top:45%!important}}
 /* заставка и отсчёт: сплошной фон, игру за ней не видно */
-#title,#title.locked{background:#2b1d3f!important}
+#title,#title.locked{background:linear-gradient(180deg,#1a2d5c,#24427e)!important}#gate li{background:rgba(255,255,255,.1)!important}
 @media(max-aspect-ratio:1/1){#tasks{max-width:62vw}#tasks .tm{font-size:17px}}
 </style>
 </head>
@@ -659,7 +659,8 @@ function buildRostov(){const S=2,LW=4200,LH=1916,W=LW*S,H=LH*S;const m=newMap('r
   li.length=0;Object.keys(sp).forEach(k=>m.spots[k]={x:sp[k].x*S,y:sp[k].y*S});BM.spots=m.spots;
   // фонари вдоль дорог (без коллизий)
   const lamp=(x,y)=>{if(PX(x/S,y/S))return;m.props.push({img:LAMPT,x,y});m.lights.push({x,y:y-80,r:90})};
-  HR.forEach(([n,y0,y1])=>{for(let x=120;x<W;x+=260){if(VR.some(v=>x>v[1]*S-60&&x<v[2]*S+60))continue;lamp(x,y0*S-5);if(y1<1756)lamp(x+130,y1*S+9)}});
+  const onV=x=>VR.some(v=>x>v[1]*S-60&&x<v[2]*S+60);/* фонарь никогда не встаёт на поперечную дорогу */
+  HR.forEach(([n,y0,y1])=>{for(let x=120;x<W;x+=260){if(!onV(x))lamp(x,y0*S-5);if(y1<1756&&!onV(x+130))lamp(x+130,y1*S+9)}});
   VR.forEach(v=>{for(let y=200;y<1756*S;y+=280){if(HR.some(h=>y>h[1]*S-70&&y<h[2]*S+70)||!vHas(v,y/S)||(y>500*S&&y<544*S))continue;lamp(v[1]*S-7,y);lamp(v[2]*S+7,y+140)}});
   // бульвар: деревья и скамейки
   for(let x=40,q=0;x<LW;x+=56,q++){if(VR.some(v=>x>v[1]-34&&x<v[2]+34))continue;
@@ -1884,11 +1885,11 @@ resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
-<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=63ae23e0", "./js/core.js": "./js/core.js?v=bbdf1176", "./js/east.js": "./js/east.js?v=839ded50", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=bc82c11e", "./js/ours.js": "./js/ours.js?v=348b6942", "./js/places.js": "./js/places.js?v=7c9873ba", "./js/rides.js": "./js/rides.js?v=28081f1d", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
+<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=273b30a9", "./js/core.js": "./js/core.js?v=bbdf1176", "./js/east.js": "./js/east.js?v=839ded50", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=bc82c11e", "./js/ours.js": "./js/ours.js?v=80f4b692", "./js/places.js": "./js/places.js?v=7c9873ba", "./js/rides.js": "./js/rides.js?v=28081f1d", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
 <script type="module" src="js/main.js?v=bc82c11e"></script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='2adaf957aa';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='ec71ab0b64';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(fresh,60000)}
 </script>
 </body>

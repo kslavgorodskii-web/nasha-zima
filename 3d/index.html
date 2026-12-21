@@ -705,7 +705,7 @@ function buildSochi(){const m=newMap('sochi',640,400);seed=5;
   m.spots={arrive:{x:40,y:232},bench:{x:330,y:270},hotel:{x:320,y:176},kiosk:{x:597,y:256}};
   m.labels=[['Отель',320,100],['Море',320,350],['Киоск',597,240]];
 }
-function buildWorld(){buildSochi();buildRostov();OUR.forEach(o=>{if(o.s)MAPS.rostov.solids.push({x:(o.ox??o.x)-o.s,y:(o.oy??o.y)-12,w:o.s*2,h:10})});useMap(st.map==='sochi'?'sochi':'rostov')}
+function buildWorld(){buildSochi();buildRostov();OUR.forEach(o=>{MAPS.rostov.spots['o_'+o.id]={x:o.x,y:o.y};if(o.s)MAPS.rostov.solids.push({x:(o.ox??o.x)-o.s,y:(o.oy??o.y)-12,w:o.s*2,h:10})});useMap(st.map==='sochi'?'sochi':'rostov')}
 
 
 /* ---------- украшения ---------- */
@@ -784,7 +784,69 @@ const CH=[
   {txt:'Купи Lit Energy с гранатом в Асторе',at:'astor',talk:['С гранатом, твой любимый. Обещал — купил ♥'],quiz:{q:'Какой Lit Energy твой любимый?',opts:['С гранатом','Классический','Манго'],a:0},give:'lit'},
   {txt:'Встреть её в ПГ',at:'pg',cut:'pgMeet',
    talk:['Держи Lit Energy, как обещал','@К люблю тебя','@* С тех пор — больше 11 400 раз'],quiz:{q:'Кто первым написал «люблю»?',opts:['Кирюш','Софа','Одновременно'],a:0,ok:['Из поезда, в 23:02 ♥']},hearts:1,reward:['photo','gifts']}]},
- {n:'Кекс',day:0},{n:'Мотик и художка',day:1},{n:'Лето 2025',day:3},{n:'11 класс',day:5},{n:'Зима 2025',day:7},{n:'Год ЕГЭ',day:10},{n:'«АБСОЛЮТНО САМА»',day:13}];
+ {n:'Кекс',day:0,steps:[
+  {txt:'Успей в Кекс до уроков',at:'kex',banner:'Апрель 2025<br>7:50 утра',
+   talk:['@С я в кексе','@* Ты приходила за час до уроков и сидела в Кексе','А я приходил пораньше, чтобы побыть с тобой'],
+   choice:{q:'Что тебе взять?',opts:[['Какао',['Какао с зефирками. Как ты любишь']],['Капучино',['Капучино. И пирожное, я же вижу, как ты смотришь']],['Lit Energy',['С гранатом, конечно ♥']]]}},
+  {txt:'Беги в школу, звонок!',at:'senior',talk:['@С бежим, звонок!','Успели. Опять последние хахахаха']},
+  {txt:'Погуляй по Пушкинской',at:'pushBench',banner:'4 апреля 2025',
+   talk:['@К а я тебя впервые увидел на вручении','@С на каком?','В девятом классе. Ты была самая красивая в зале'],
+   quiz:{q:'Где я тебя впервые по-настоящему увидел?',opts:['На вручении аттестатов','В Кексе','На уроке'],a:0,ok:['И с тех пор смотрю только на тебя']}},
+  {txt:'Сходи в кино',at:'o_kino',banner:'12 апреля 2025<br>наше первое кино',
+   talk:['@* «Батя 2. Дед». Кинотеатр «Большой», 14:35','Кино я почти не помню. Я смотрел на тебя'],mini:'gaze',
+   post:['Попалась хахахаха'],gift:20}]},
+ {n:'Мотик и художка',day:1,steps:[
+  {txt:'Подойди к мотику',at:'o_moto',banner:'Весна 2025',
+   talk:['Мой мотик ♥','Я на нём тысячу километров накатал','Надо тебя покатать'],
+   choice:{q:'Поедешь со мной?',opts:[['Поеду!',['Держись крепче. Шлем — тебе']],['Только не рано утром',['Хахахаха, договорились. Только днём']]]}},
+  {txt:'Встреть её после школы',at:'senior',talk:['@С у меня художка в три','@С но я могу опоздать','Не опаздывай. Я провожу, мне по пути']},
+  {txt:'Проводи до художки',at:'o_easel',talk:['Рисуй красиво. Я подожду ♥','@* Он правда ждал. Каждый раз'],
+   quiz:{q:'Во сколько у тебя была художка?',opts:['В три','В пять','В десять утра'],a:0,ok:['Я помню всё, что связано с тобой']}},
+  {txt:'Встретимся в парке Революции',at:'revol',banner:'30 мая 2025',
+   talk:['@К мне сон снился','@К я забираю тебя с художки, и мы улетаем в Таиланд','Видишь, полсна уже сбылось. Я в Таиланде','А в следующий раз полетим вместе. Обещаю'],hearts:1,gift:20}]},
+ {n:'Лето 2025',day:3,steps:[
+  {txt:'Купи нам поесть на рынке',at:'market',banner:'Лето 2025',
+   talk:['@К 2 шаурмы','Одну тебе, одну мне. Ну, как обычно, половину твоей тоже мне'],
+   choice:{q:'Что на ужин?',opts:[['Роллы',['@С приятного аппетита ♥']],['Шаурма',['@С ураааа, шаурма']]]}},
+  {txt:'Посиди с ней в ПГ',at:'pg',banner:'1 июля 2025',
+   talk:['@С тратить деньги на Москву сейчас глупо','@С лучше наушники, которые на год хватит'],
+   choice:{q:'Наушники или три дня в Москве?',opts:[['Москва',['Через год ты туда поступишь. Сама']],['Наушники',['Разумно. А в Москву ты потом всё равно уедешь. Сама']]]}},
+  {txt:'Прокатитесь на колесе',at:'o_wheel',talk:['Летний вечер, весь Ростов под нами'],mini:'wheel',gift:20}]},
+ {n:'11 класс',day:5,steps:[
+  {txt:'Снова в Кекс с утра',at:'kex',banner:'Сентябрь 2025<br>11 класс',
+   talk:['@* Последний год в школе','Снова Кекс по утрам. Ничего не меняется, и это лучшее']},
+  {txt:'Помоги с итоговым сочинением',at:'senior',banner:'Ноябрь 2025',
+   talk:['@С щас буду писать сочинение','Пиши. Я в тебя верю, умничка'],
+   quiz:{q:'Сколько нужно слов в итоговом сочинении?',opts:['Не меньше 250','Ровно 100','Сколько хочешь'],a:0,ok:['Ты написала больше. Конечно']}},
+  {txt:'Найди ей цветы',at:'o_flor',banner:'20 ноября<br>твой день рождения',talk:['Самые красивые. Почти как ты']},
+  {txt:'И лего-собаку',at:'o_lego',talk:['Ты же сама её хотела ♥','Собираем вдвоём. Ты главная по деталькам']},
+  {txt:'Принеси всё домой',at:'house',banner:'20 ноября · 01:06',
+   talk:['@К с днём рождения тебя','@К ты мой самый любимый лучик света','@К ты для меня всё. Это правда так','@К ты самая лучшая девочка на земле'],hearts:1,gift:25}]},
+ {n:'Зима 2025',day:7,steps:[
+  {txt:'Пойдём на каток',at:'o_rink',banner:'Декабрь 2025',talk:['@С давай на каток','Только держи меня. Или я тебя'],mini:'skate'},
+  {txt:'Зайди в Кекс',at:'kex',banner:'10 декабря<br>мой день рождения',
+   talk:['@С зай, прости, что я тебя обманула из-за тортика','А это был сюрприз. Ты сама его сделала','@К ЭТО САМЫЙ ЛУЧШИЙ ТОРТ','@К всем понравился тортик'],
+   quiz:{q:'Что ты сделала мне на день рождения?',opts:['Тортик','Открытку','Шарики'],a:0,ok:['Самый вкусный в моей жизни ♥']}},
+  {txt:'Проводи меня на вокзал',at:'station',banner:'Январь 2026',
+   talk:['Я опять уезжаю','@К прости, что я уезжаю постоянно','@С возвращайся скорее','Я всегда возвращаюсь. К тебе'],gift:20}]},
+ {n:'Год ЕГЭ',day:10,steps:[
+  {txt:'Иди в школу',at:'senior',banner:'2026<br>год ЕГЭ',talk:['Год экзаменов. Страшно?','@С капец','Ты всё сдашь. Ты у меня умничка']},
+  {txt:'Обществознание: к Думе',at:'duma',talk:['Проверим. Только не подглядывай'],
+   quiz:{q:'Кто в России принимает законы?',opts:['Федеральное Собрание','Президент один','Полиция'],a:0,ok:['Умничка ♥']}},
+  {txt:'Русский: к собору',at:'church',talk:['Теперь русский'],
+   quiz:{q:'Как правильно?',opts:['Звонит','Звóнит','Звонит и звóнит'],a:0,ok:['Ути моя умничка']}},
+  {txt:'Английский: к Астору',at:'astor',talk:['И английский'],
+   quiz:{q:'«I love you» — это…',opts:['Я тебя люблю','Я тебя жду','Я тебя кормлю'],a:0,ok:['Me too. Very very much']}},
+  {txt:'Выпускной!',at:'o_rot',banner:'Июнь 2026<br>выпускной',talk:['Школа закончилась','Потанцуем?'],mini:'dance',post:['Ты самая красивая на этом выпускном'],gift:25}]},
+ {n:'«АБСОЛЮТНО САМА»',day:13,steps:[
+  {txt:'Проводи её на вокзал',at:'station',banner:'22 июля 2026',
+   talk:['@С поезд прям старый такой','@С я еду на очень важную игру ради гранта','Ты справишься. Шли кружочки ♥']},
+  {txt:'Лови её кружочки',mini:'circles',talk:['Лови кружочки из поезда! Серые не трогай'],
+   choice:{q:'Деловая игра. Что ты сделаешь первой?',opts:[['Соберу команду',['Капитан Софа. Мне нравится']],['Посчитаю всё сама',['Конечно сама. Ты всегда сама']],['Выступлю первой',['Смело. Я бы так не смог']]]}},
+  {txt:'Жди новостей дома',at:'house',banner:'4 августа 2026<br>13:24',
+   talk:['@С поступила на бюджет','@К в Москву?!','@С сама','@К АБСОЛЮТНО САМА','@К ТЫ САМАЯ ЛУЧШАЯ'],hearts:1},
+  {txt:'Отпразднуем на сцене',at:'o_scene',talk:['Я так тобой горжусь, ты не представляешь','Москва, мы едем. Вместе ♥'],gift:30}]},
+ {n:'Я дома',day:17}];
 const FETCH_ICON={pen:'pen',case:'case',watch:'watch',lit:'lit'};
 st.ch=st.ch||0;st.cs=st.cs||0;st.cf=st.cf||[];
 const chOpen=i=>!!(CH[i]&&CH[i].steps&&(CH[i].day==null||unlocked()>CH[i].day));
@@ -800,6 +862,7 @@ function runStep(s){busy=true;const A=[];
   if(s.choice)A.push(()=>askChoice(s.choice));if(s.mini)A.push(()=>startMini(s.mini));if(s.post)A.push(()=>talk(...lines(s.post)));if(s.quiz)A.push(()=>askQuiz(s.quiz));
   if(s.give)A.push(()=>{st.cf.push(s.give);say('Lit Energy с гранатом ♥',2.5)});
   if(s.hearts)A.push(()=>{for(let k=0;k<16;k++)spawnW('heart')});
+  if(s.gift)A.push(()=>{st.hearts=(st.hearts||0)+s.gift;save();sfx('reward');say(`+${s.gift} ♥ за главу`,3)});
   if(s.cutAfter)A.push(()=>playCut(s.cutAfter));if(s.banner2)A.push(()=>chapter(s.banner2,5));if(s.reward)A.push(()=>giveReward(s.reward));if(s.travel)A.push(()=>travel(s.travel));
   A.push(()=>{st.cs++;st.cf=[];save();busy=false;if(!CH[st.ch].steps[st.cs])finishChapter()});afterQ.push(...A)}
 function giveReward(ids){sfx('reward');talk(pick(['@С ураааа','@С мяу ♥','@С капец, как красиво','@С ураааа, булка']));ids.forEach(id=>{if(!st.got.includes(id))st.got.push(id)});save();hud();
@@ -1823,7 +1886,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventLis
 <script type="module" src="js/main.js?v=bc82c11e"></script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='218a4bb04b';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='37a2118f4f';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(fresh,60000)}
 </script>
 </body>

@@ -69,7 +69,7 @@ export function rostov(m){cells();const S=stage(),F=new Folds(),{XB,YB}=m.geo;
     YB.forEach((y,j)=>XB.forEach((x,i)=>{if(m.geo.inPark(j,i)||j===2&&i>8)return;snow((x[0]+13)*2,(y[0]+13)*2,(x[1]-13)*2,(y[1]-13)*2)}));
     g.fillStyle='#a3abc2';g.fillRect(2350-70,(932-27)*2,140,54)});
   let shopN=0;const add=(g,z0,h)=>F.add(g.mesh(S),z0,h);
-  const backs=(b,zf,h,col,x0=b.x0,x1=b.x1)=>{let z=zf;while(z>b.z0+.2){const n=Math.max(b.z0,z-5.2),hh=h-R()*1.4,g=new GB();g.box(x0,0,n,x1,hh,z,col,{s:SIDE});roofTop(g,x0,x1,hh,n,z);for(let k=0;k<(x1-x0)/9;k++)chim(g,x0+1+R()*(x1-x0-2),hh+.2,n+1+R()*3);add(g,n,hh);z=n}};
+  const backs=(b,zf,h,col,x0=b.x0,x1=b.x1)=>{let z=zf;if(zf-b.z0>6.5){const D=4.6,g=new GB();let mh=0,x=x0;while(x1-x>3){const w=Math.min(x1-x,x1-x<16?99:7+R()*5);mh=Math.max(mh,house(g,-(x+w),-x,0,D,4+R()*1.6,{shop:R()<.25?(shopN+=7)%24:null}));x+=w}const ms=g.mesh(S);ms.rotation.y=Math.PI;ms.position.z=b.z0+D;ms.updateMatrix();zf-=0;var zEnd=b.z0+D}else var zEnd=b.z0;while(z>zEnd+.2){const n=Math.max(zEnd,z-5.2),hh=h-R()*1.4,g=new GB();g.box(x0,0,n,x1,hh,z,col,{s:SIDE});roofTop(g,x0,x1,hh,n,z);for(let k=0;k<(x1-x0)/9;k++)chim(g,x0+1+R()*(x1-x0-2),hh+.2,n+1+R()*3);add(g,n,hh);z=n}};
   const spc=new Set(['2,9','2,10','3,9','3,10','1,1','1,2','7,1','7,2','3,0','3,5','3,3']);
   YB.forEach((y,j)=>XB.forEach((xx,i)=>{const b=In(i,j),key=j+','+i;if(key==='3,2'||j===9&&m.geo.inPark(j,i))return;
     {const hs=(m.fac||[]).filter(f=>f[0]>=xx[0]&&f[0]<xx[1]&&Math.abs(f[1]+f[3]-(y[1]-14))<1);if(hs.length){const D=Math.min(5,b.z1-b.z0),g=new GB();let mh=0;

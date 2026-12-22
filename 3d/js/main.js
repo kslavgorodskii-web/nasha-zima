@@ -28,7 +28,7 @@ const HG={};const holdMesh=k=>HG[k]??=(()=>{const g=new GB();if(k==='lit'||k==='
 let held=null;function holdTick(){const k=!CS&&!MG&&!pose&&!CAFE?HOLD:null;if(k!==held){if(held)holdMesh(held).removeFromParent();held=k;if(k)(k==='lit2'?him:her).A[1].add(holdMesh(k))}if(k){const o=k==='lit2'?him:her;o.arm=[0,-1.15]}}
 /* ---- общий кадр ---- */
 let last=performance.now(),lw=0,lh=0;
-function beginFrame(){const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;const w=innerWidth,h=innerHeight;if(w!==lw||h!==lh){lw=w;lh=h;gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(w,h,false)}b.clearRect(0,0,VW,VH);return dt}
+function beginFrame(){const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;const w=innerWidth,h=innerHeight;if(w!==lw||h!==lh){lw=w;lh=h;gl.setPixelRatio(Math.min(devicePixelRatio||1,touch?1.5:2));gl.setSize(w,h,false)}b.clearRect(0,0,VW,VH);return dt}
 function lens(fov,wide=1.28){const a=innerWidth/innerHeight;camera.aspect=a;camera.fov=a<1?fov*wide:fov;camera.updateProjectionMatrix()}
 const idle=o=>o.dir==='up'?Math.PI:o.dir==='side'?(o.fl?-Math.PI/2:Math.PI/2):0;
 function enter(S){if(her.g.parent!==S){S.add(her.g,him.g);her.lx=him.lx=null}her.arm=him.arm=null;her.shut=him.shut=0}
@@ -38,9 +38,9 @@ function getWorld(id){if(!WORLDS[id]){const w=mk[id](MAPS[id]);WORLDS[id]=w;extr
 function drawWorld(o={}){const dt=beginFrame(),w=getWorld(M.id),S=w.S,tt=now();
   if(o.pose){enter(S);o.pose(dt)}else actors(S,dt);
   const cut=!!CS,cx=o.at?o.at[0]:cut?(cam.x+VW/2)/U:p.x/U,cz=o.at?o.at[1]:cut?(cam.y+VH/2+20)/U:p.y/U,key=M.id+(o.key||'');
-  const zn=!cut&&!o.at&&!o.dist&&w.zone?w.zone(p.x/U,p.y/U):0;w.zn=(w.zn||0)+(zn-(w.zn||0))*Math.min(1,dt*1.3);const big=w.id==='rostov'&&!cut&&!o.dist,want0=o.dist||((cut?9.6:big?16.4+w.zn*7:13.2)+(por()?1.8:0));const pit=o.pit||(cut?.3:big?.29-w.zn*.13:w.pit||.42);const vw=w.view&&!o.at?w.view():0;w.yw=(w.yw||0)+(vw*2.7-(w.yw||0))*Math.min(1,dt*1.6);const yaw=(o.yaw||0)+w.yw;
+  const zn=!cut&&!o.at&&!o.dist&&w.zone?w.zone(p.x/U,p.y/U):0;w.zn=(w.zn||0)+(zn-(w.zn||0))*Math.min(1,dt*1.3);const big=w.id==='rostov'&&!cut&&!o.dist,want0=o.dist||((cut?9.6:big?16.4+w.zn*7:13.2)+(por()?1.8:0));const pit=o.pit||(cut?.3:big?.29-w.zn*.13:w.pit||.42);const vw=w.view&&!o.at?w.view():0;w.yw=(w.yw||0)+(vw*2.7-(w.yw||0))*Math.min(1,dt*1.6);const free=!cut&&!o.at&&scene==='world';const pt=pit+(free?window.CAMP||0:0);const yaw=(o.yaw||0)+w.yw+(free?window.CAMY||0:0);
   const want=want0+(6.2-want0)*Math.min(1,w.yw/2.7);v3.set(cx,o.ty??(cut?1.5:big?2.9+w.zn*2.4:1.9),cz-.7);const jump=tgt.distanceTo(v3)>8||mode!==key;mode=key;if(jump){tgt.copy(v3);zoom=want}else{tgt.lerp(v3,Math.min(1,dt*9));zoom+=(want-zoom)*Math.min(1,dt*3)}
-  lens(42);camera.position.set(tgt.x+Math.sin(yaw)*Math.cos(pit)*zoom,tgt.y+Math.sin(pit)*zoom,tgt.z+Math.cos(yaw)*Math.cos(pit)*zoom);camera.lookAt(tgt);camera.updateMatrixWorld();
+  lens(42);camera.position.set(tgt.x+Math.sin(yaw)*Math.cos(pt)*zoom,tgt.y+Math.sin(pt)*zoom,tgt.z+Math.cos(yaw)*Math.cos(pt)*zoom);camera.lookAt(tgt);camera.updateMatrixWorld();
   w.F.tick(cx,cz,dt,jump);w.L.tick(cx,cz);aimSun(S,cx,cz-2);if(MG&&w.cars)w.cars.forEach(q=>q.visible=false);if(w.nosnow)w.snow.m.visible=false;else w.snow.tick(dt,cx,cz);
   if(w.cars&&!MG)M.cars.forEach((c,i)=>{const q=w.cars[i];q.position.set(c.x/U,0,c.h?(c.y-7)/U:(c.y-14)/U);q.visible=Math.abs(q.position.x-cx)<36&&Math.abs(q.position.z-cz)<36});
   fauna(w,tt);if(w.tick)w.tick(dt,tt,cx,cz);

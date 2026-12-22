@@ -149,6 +149,8 @@ body.tch #act i{background:var(--rose);border:3px solid rgba(255,255,255,.85);bo
 /* пока заставка на экране: игру не рисуем видимой вовсе, а фон тянем за края экрана айфона */
 body.ttl canvas{visibility:hidden!important}html:has(body.ttl),body.ttl{background:#24427e!important}
 #title{position:fixed!important;top:-80px!important;bottom:-160px!important;left:0!important;right:0!important;padding:80px 0 160px!important}
+/* игра горизонтальная — и заставка тоже: если телефон стоит вертикально, кладём её набок (кроме подсказки «на экран Домой») */
+@media(max-aspect-ratio:1/1){#title:not(.add){top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;width:100vh;height:100vw;padding:0!important;transform:translate(-50%,-50%) rotate(90deg)}}
 @media(max-aspect-ratio:1/1){#tasks{max-width:62vw}#tasks .tm{font-size:17px}}
 </style>
 </head>
@@ -852,7 +854,11 @@ const CH=[
   {txt:'Жди новостей дома',at:'house',banner:'4 августа 2026<br>13:24',
    talk:['@С поступила на бюджет','@К в Москву?!','@С сама','@К АБСОЛЮТНО САМА','@К ТЫ САМАЯ ЛУЧШАЯ'],hearts:1},
   {txt:'Отпразднуем на сцене',at:'o_scene',talk:['Я так тобой горжусь, ты не представляешь','Москва, мы едем. Вместе ♥'],gift:30}]},
- {n:'Я дома',day:17}];
+ {n:'Я дома',day:17,steps:[
+  {txt:'Сегодня он прилетает',at:'house',banner:'10 января',talk:['@* Последний день без него','Сегодня я прилетаю. Дождись меня, кись']},
+  {txt:'Перечитай Список Софы',at:'o_poster',talk:['@* Кино, альпаки, h2o, каток, лего','Теперь по-настоящему. Всё по порядку ♥']},
+  {txt:'Зайди в ПГ',at:'pg',talk:['Тут ты первая сказала «люблю тебя»','Я помню каждую нашу скамейку']},
+  {txt:'Беги домой, он уже близко',at:'house',cut:'home',talk:['Ты прошла всю нашу историю','Дальше пишем вместе. Не в игре ♥'],hearts:1,gift:50}]}];
 const FETCH_ICON={pen:'pen',case:'case',watch:'watch',lit:'lit'};
 st.ch=st.ch||0;st.cs=st.cs||0;st.cf=st.cf||[];
 const chOpen=i=>!!(CH[i]&&CH[i].steps&&(CH[i].day==null||unlocked()>CH[i].day));
@@ -1035,6 +1041,10 @@ const CUTS={
   {ov:null,fx:()=>{p.x=h.x+11;p.y=h.y+12;p.dir='side';p.fl=true;bot.x=h.x-11;bot.y=h.y+12;bot.dir='side';bot.fl=false;p.fr=bot.fr=0;for(let k=0;k<20;k++)spawnW('heart');CS.fw=1},cam:[h.x,h.y-30],sub:'@* Наш день',d:3.4},
   {title:'27 марта 2025<br>Мы вместе ♥',d:3.6,fx:()=>{CS.fw=0}}]},
  trainHome:()=>[{scene:'train',opt:{to:'snow',night:1,label:'Сочи → Ростов'},keep:1,d:3,sub:'@* 28 марта. Он уезжает первым'},{ov:null,title:'Ростов',d:2}],
+ home:()=>{const h=spot('house');return[{scene:'window',keep:1,d:3.2,sub:'@* 10 января'},{sub:'@* Ты ждала его 18 дней',d:3},
+  {phone:{name:'Кирюш',time:'21:40',msgs:[['К','я приземлился'],['К','еду к тебе'],['К','я дома, зай']]}},
+  {ov:null,fx:()=>{p.x=h.x+11;p.y=h.y;p.dir='side';p.fl=true;bot.x=h.x-11;bot.y=h.y;bot.dir='side';bot.fl=false;p.fr=bot.fr=0;for(let k=0;k<24;k++)spawnW('heart');CS.fw=1},cam:[h.x,h.y-30],sub:'@К я дома ♥',d:4},
+  {title:'326 213 сообщений',d:3},{title:'«люблю» — 11 400 раз',d:3},{title:'«умничка» — 4 900 раз',d:3},{title:'И это только начало ♥',d:4,fx:()=>{CS.fw=0}}]},
  love2302:()=>[{scene:'window',keep:1,d:3,sub:'@* 28 марта. 23:02'},{sub:'@* Печатает. Стирает. Печатает',d:3.2},
   {phone:{name:'Софа',time:'23:02',msgs:[['К','люблю']]}},{sub:'@* Первый раз',d:2.8},{ov:null}],
  pgMeet:()=>{const g=spot('pgGate'),s=spot('pg'),mx=(g.x+s.x)/2,my=(g.y+s.y)/2;return[
@@ -1876,7 +1886,7 @@ const GATE=(()=>{const T=document.getElementById('title'),g=document.getElementB
   function install(){return'<div class="gt">Сначала поставь нашу зиму на экран «Домой» ♥</div>'+(ask?'<button id="gadd">Добавить</button><div class="gs">Потом открой игру с новой иконки</div>':'<ol>'+(inApp?li(1,'Открой эту ссылку в Safari')+li(2,'Нажми «Поделиться»',share)+li(3,'Выбери «На экран „Домой“»',plus):ios?li(1,'Нажми «Поделиться». Если её не видно, сначала «···»',share)+li(2,'Выбери «На экран „Домой“»',plus)+li(3,'Нажми «Добавить»'):li(1,'Нажми ⋮ в углу браузера')+li(2,'Выбери «Добавить на главный экран»',plus)+li(3,'Нажми «Добавить» или «Установить»'))+'</ol><div class="gs">Потом закрой браузер и открой игру с новой иконки</div>')}
   function wait(){return'<div class="gt">Тут кое-что для тебя, киса</div><div class="cd">'+['дней','часов','минут','секунд'].map(n=>`<div><span></span><i>${n}</i></div>`).join('')+`</div><div>Откроется ${dayDate(0)} ♥</div><div class="gs">Иконку не удаляй, она сама тебя впустит</div>`}
   const state=()=>localStorage.getItem(ME)?'':phone&&!app()?'add':Date.now()<DAY0.getTime()?'wait':'';
-  function tick(){const s=state(),k=s+(s==='add'&&ask?'!':'');if(k!==shown){shown=k;T.classList.toggle('locked',!!s);g.innerHTML=s==='add'?install():s==='wait'?wait():'';const bt=document.getElementById('gadd');if(bt)bt.onclick=()=>{const q=ask;ask=null;q.prompt();q.userChoice.finally(tick)}}
+  function tick(){const s=state(),k=s+(s==='add'&&ask?'!':'');if(k!==shown){shown=k;T.classList.toggle('locked',!!s);T.classList.toggle('add',s==='add');g.innerHTML=s==='add'?install():s==='wait'?wait():'';const bt=document.getElementById('gadd');if(bt)bt.onclick=()=>{const q=ask;ask=null;q.prompt();q.userChoice.finally(tick)}}
     if(s==='wait'){const q=Math.max(0,Math.ceil((DAY0.getTime()-Date.now())/1000));[q/86400|0,(q/3600|0)%24,(q/60|0)%60,q%60].forEach((v,i)=>{g.querySelectorAll('.cd span')[i].textContent=v})}
     if(!s){clearInterval(timer);timer=0}return s}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(timer)tick()});

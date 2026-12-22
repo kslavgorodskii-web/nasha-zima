@@ -1674,9 +1674,12 @@ const DAYS=[
 const DAY0=new Date(2026,11,24);const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const dayDate=i=>{const d=new Date(DAY0);d.setDate(d.getDate()+i);return d.getDate()+' '+MON[d.getMonth()]};
 const qDay=new URLSearchParams(location.search).get('day');
-function unlocked(){/* у Кирюша (7 нажатий на название) открыто всё сразу */if(localStorage.getItem('nz_me'))return DAYS.length;if(qDay!==null)return Math.max(0,Math.min(DAYS.length,+qDay));const n=Math.floor((Date.now()-DAY0.getTime())/864e5)+1;return Math.max(0,Math.min(DAYS.length,n))}
+/* какой сегодня день: 1 = 24 декабря, 18 = 10 января, больше 18 = поездка закончилась */
+const dayNow=()=>qDay!==null?+qDay:Math.floor((Date.now()-DAY0.getTime())/864e5)+1;
+function unlocked(){/* у Кирюша (7 нажатий на название) открыто всё сразу */if(localStorage.getItem('nz_me'))return DAYS.length;return Math.max(0,Math.min(DAYS.length,dayNow()))}
 const dayDone=i=>DAYS[i].slice(0,3).every(id=>(st.days[i]||{})[id]);
-function curDay(){const u=unlocked();for(let i=0;i<u;i++)if(!dayDone(i))return i;return -1}
+/* открытка всегда за сегодняшнее число; пропущенные ждут и открываются по порядку после 10 января */
+function curDay(){const n=dayNow();if(!localStorage.getItem('nz_me')&&n<=DAYS.length)return n<1||dayDone(n-1)?-1:n-1;for(let i=0;i<DAYS.length;i++)if(!dayDone(i))return i;return -1}
 const daysDoneN=()=>DAYS.filter((d,i)=>dayDone(i)).length;
 const actById=id=>ACTS.find(a=>a.id===id);
 const decorDone=()=>st.placed.length===ITEMS.length;

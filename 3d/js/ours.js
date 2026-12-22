@@ -1,5 +1,5 @@
 // Наши места: мелочи из нашей истории, которые стоят в городе
-import {T,U,GB,glow,sign,cell,SNOWC} from './core.js';
+import {T,U,GB,glow,sign,cell,SNOWC,MAT} from './core.js';
 import {inst,benchG} from './city.js';
 const tor=(g,r,t,x,y,z,c,rot=[0,0,0])=>g.geo(new T.TorusGeometry(r,t,6,16),x,y,z,c,{r:rot,flat:0});
 /* зверь: альпака */
@@ -56,9 +56,11 @@ export function ours(w){const S=w.S,an=[],parts={},big=[];OUR.forEach(o=>{if(!B[
     if(o.id==='alp')an.push(...[['#f6ead8','#e0c8a8',-1.7,-1.2,.3],['#b07a50','#8a5a3c',1.1,-.9,-.5],['#ffffff','#f0d8c0',-.1,-2.2,.1]].map(([c,f,x,z,r],i)=>{const a=alpaca(c,f).mesh(S);a.position.set(m.position.x+x,0,m.position.z+z);return tt=>{if(MG&&MG.type==='alp'){const l=[0,2,1][i],h=Math.max(0,MG.hop[l]);a.position.set(m.position.x+(l-1)*2.1,Math.abs(Math.sin(h*7.8))*.6,m.position.z+.35);a.rotation.y=MG.want===l?Math.sin(tt*16)*.16:Math.sin(tt*1.5+i)*.12;return}a.position.x=m.position.x+x;a.position.z=m.position.z+z;a.rotation.y=r+Math.sin(tt*.6+i*2)*.35;a.position.y=Math.max(0,Math.sin(tt*1.7+i*2)-.86)*1.4}}));
     if(o.id==='rink')an.push(...[['#5a8fe0','#d8394a','#2b3350'],['#ffb347','#3f8a5a','#3a2a3a'],['#c98af0','#ffd36b','#262a3c']].map((c,i)=>{const a=skater(...c).mesh(S),k0=i;return tt=>{const[x,z,q]=skPos(k0,tt);a.position.set(m.position.x+x,.05,m.position.z+z);a.rotation.set(0,-q,Math.sin(tt*3+i)*.07)}}))});
   return Object.assign(tt=>an.forEach(f=>f(tt)),{parts,big})}
+/* гирлянда у самой камеры не рисуется, чтобы не закрывать лица */
+const GM=MAT.clone();GM.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vViewPosition.z<7.)discard;')};
 /* уличные мелочи: гирлянды между фонарями, урны, почта, голуби, сугробы */
 export function street(S,lamps,road=()=>false){const side=(x,z,d)=>road(x+d,z)||road(x+d*1.6,z)?x-d:x+d;const rows={};lamps.forEach(([x,z])=>(rows[Math.round(z*2)]??=[]).push([x,z]));const C=['#ffd98a','#ffb3c6','#fff0c8','#9fd8ff'];
-  Object.values(rows).forEach(r=>{if(r.length<3)return;r.sort((a,b)=>a[0]-b[0]);let g=new GB(),n=0;const out=()=>{if(n)g.mesh(S,{cast:0,recv:0});g=new GB();n=0};
+  Object.values(rows).forEach(r=>{if(r.length<3)return;r.sort((a,b)=>a[0]-b[0]);let g=new GB(),n=0;const out=()=>{if(n)g.mesh(S,{cast:0,recv:0,mat:GM});g=new GB();n=0};
     for(let i=1;i<r.length;i++){const[a,z]=r[i-1],[c,y]=r[i];if(c-a>17||c-a<6)continue;const N=Math.round((c-a)/.85);for(let k=1;k<N;k++){const q=k/N,h=3.75-Math.sin(q*3.1416)*.5,x=a+(c-a)*q,zz=z+(y-z)*q;g.cb(.11,.14,.11,x,h-.08,zz,'#fff',{a:glow(C[k%4])});g.cb((c-a)/N+.02,.012,.012,x,h,zz,'#3a4060')}if(++n===3)out()}out()});
   const bin=new GB();bin.cyl(.2,.25,.6,0,.05,0,'#3f4a5a',10);bin.cyl(.27,.27,.08,0,.62,0,'#2c3442',10);bin.cyl(.22,.22,.06,0,.7,0,SNOWC,10);
   const post=new GB();post.cb(.1,1,.1,0,.5,0,'#23263a');post.cb(.62,.7,.4,0,1.25,0,'#2f5fb8');post.cb(.4,.06,.02,0,1.42,.21,'#f4f4fa');post.cb(.4,.16,.02,0,1.16,.21,'#fff');post.cb(.66,.08,.44,0,1.63,0,SNOWC);

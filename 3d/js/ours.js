@@ -57,14 +57,14 @@ export function ours(w){const S=w.S,an=[],parts={};OUR.forEach(o=>{if(!B[o.id])r
     if(o.id==='rink')an.push(...[['#5a8fe0','#d8394a','#2b3350'],['#ffb347','#3f8a5a','#3a2a3a'],['#c98af0','#ffd36b','#262a3c']].map((c,i)=>{const a=skater(...c).mesh(S),k0=i;return tt=>{const[x,z,q]=skPos(k0,tt);a.position.set(m.position.x+x,.05,m.position.z+z);a.rotation.set(0,-q,Math.sin(tt*3+i)*.07)}}))});
   return Object.assign(tt=>an.forEach(f=>f(tt)),{parts})}
 /* уличные мелочи: гирлянды между фонарями, урны, почта, голуби, сугробы */
-export function street(S,lamps){const rows={};lamps.forEach(([x,z])=>(rows[Math.round(z*2)]??=[]).push([x,z]));const C=['#ffd98a','#ffb3c6','#fff0c8','#9fd8ff'];
+export function street(S,lamps,road=()=>false){const side=(x,z,d)=>road(x+d,z)||road(x+d*1.6,z)?x-d:x+d;const rows={};lamps.forEach(([x,z])=>(rows[Math.round(z*2)]??=[]).push([x,z]));const C=['#ffd98a','#ffb3c6','#fff0c8','#9fd8ff'];
   Object.values(rows).forEach(r=>{if(r.length<3)return;r.sort((a,b)=>a[0]-b[0]);let g=new GB(),n=0;const out=()=>{if(n)g.mesh(S,{cast:0,recv:0});g=new GB();n=0};
     for(let i=1;i<r.length;i++){const[a,z]=r[i-1],[c,y]=r[i];if(c-a>17||c-a<6)continue;const N=Math.round((c-a)/.85);for(let k=1;k<N;k++){const q=k/N,h=3.75-Math.sin(q*3.1416)*.5,x=a+(c-a)*q,zz=z+(y-z)*q;g.cb(.11,.14,.11,x,h-.08,zz,'#fff',{a:glow(C[k%4])});g.cb((c-a)/N+.02,.012,.012,x,h,zz,'#3a4060')}if(++n===3)out()}out()});
   const bin=new GB();bin.cyl(.2,.25,.6,0,.05,0,'#3f4a5a',10);bin.cyl(.27,.27,.08,0,.62,0,'#2c3442',10);bin.cyl(.22,.22,.06,0,.7,0,SNOWC,10);
   const post=new GB();post.cb(.1,1,.1,0,.5,0,'#23263a');post.cb(.62,.7,.4,0,1.25,0,'#2f5fb8');post.cb(.4,.06,.02,0,1.42,.21,'#f4f4fa');post.cb(.4,.16,.02,0,1.16,.21,'#fff');post.cb(.66,.08,.44,0,1.63,0,SNOWC);
   const dove=new GB();dove.ball(.13,0,.16,0,'#8a94a8',{s:[.8,.8,1.4],seg:7,seg2:5});dove.ball(.08,0,.32,.14,'#6a7488',{seg:6,seg2:5});dove.cb(.03,.03,.07,0,.31,.24,'#e8b04a');dove.cb(.1,.03,.16,0,.18,-.22,'#5a6478');
   const pile=new GB();pile.ball(.75,0,0,0,SNOWC,{s:[1.5,.5,.6],seg:9,seg2:6});pile.ball(.45,.7,0,.1,SNOWC,{s:[1.2,.6,.8],seg:8,seg2:6});
-  const b=[],p=[],d=[],s=[];lamps.forEach(([x,z],i)=>{b.push([x+.55,z]);if(i%5===2)p.push([x-1.4,z-.1]);if(i%4===1)for(let k=0;k<5;k++)d.push([x+2+Math.cos(k*2.4)*.7,z+.1+Math.sin(k*2.4)*.28,k*1.9+i]);if(i%3===0)s.push([x+3.6,z+.35,0,.8+(i%4)*.1])});
+  const b=[],p=[],d=[],s=[];lamps.forEach(([x,z],i)=>{b.push([side(x,z,.55),z]);if(i%5===2&&!road(side(x,z,-1.4),z))p.push([side(x,z,-1.4),z-.1]);if(i%4===1){const c=side(x,z,2);if(!road(c,z))for(let k=0;k<5;k++)d.push([c+Math.cos(k*2.4)*.7,z+.1+Math.sin(k*2.4)*.28,k*1.9+i])}if(i%3===0){const c=side(x,z,3.6);if(!road(c,z))s.push([c,z+.35,0,.8+(i%4)*.1])}});
   inst(S,bin,b);inst(S,post,p);const dm=inst(S,dove,d,{cast:0});inst(S,pile,s,{cast:0});
   /* голуби: подходишь ближе двух шагов — взлетают в сторону от тебя, через полминуты садятся обратно */
   const fly=d.map(()=>({t:-1})),o=new T.Object3D();

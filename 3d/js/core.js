@@ -54,7 +54,7 @@ export class Hearts{constructor(n,p){this.m=new T.InstancedMesh(heartG,heartM,n)
 /* ---- свет и сцена ---- */
 export function stage(o={}){const S=new T.Scene();S.background=new T.Color(o.sky||'#18204a');if(o.fog!==null)S.fog=new T.Fog(o.fog||'#222b5c',o.near||26,o.far||66);
   S.add(new T.HemisphereLight(o.h1||'#9fb4ff',o.h2||'#4a4468',o.hi??1.25));const sun=new T.DirectionalLight(o.sun||'#c2d0ff',o.si??1.7);const q=o.area||17;
-  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-q,right:q,top:q,bottom:-q,far:70});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;S.add(sun,sun.target);
+  sun.castShadow=true;sun.shadow.mapSize.set(...(matchMedia('(pointer:coarse)').matches?[1024,1024]:[2048,2048]));Object.assign(sun.shadow.camera,{left:-q,right:q,top:q,bottom:-q,far:70});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;S.add(sun,sun.target);
   S.userData.sun=sun;S.userData.dir=o.dir||[9,16,11];return S}
 export function aimSun(S,x,z){const s=S.userData.sun,d=S.userData.dir;s.position.set(x+d[0],d[1],z+d[2]);s.target.position.set(x,0,z)}
 /* ---- мы ---- */

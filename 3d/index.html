@@ -146,6 +146,8 @@ body.tch #act i{background:var(--rose);border:3px solid rgba(255,255,255,.85);bo
 #tasks{left:calc(126px + env(safe-area-inset-left))!important;top:calc(12px + env(safe-area-inset-top))!important;background:linear-gradient(135deg,rgba(40,28,74,.82),rgba(26,18,46,.82))!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid rgba(255,211,107,.55)!important;border-radius:18px!important;transition:max-width .35s,padding .35s;cursor:pointer}
 #tasks .tp{display:none;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden}#tasks .tp i{font-style:normal;color:#ffd36b;animation:tw 2.4s ease-in-out infinite}#tasks .tp span{overflow:hidden;text-overflow:ellipsis}#tasks .tp em{font-style:normal;font-size:12px;color:#ffd98a;background:rgba(255,211,107,.16);border-radius:10px;padding:2px 7px;flex:none}
 #tasks.mini{padding:8px 13px!important;max-width:min(40vw,360px)!important}#tasks.mini .tp{display:flex}#tasks.mini .tb{display:none}
+#tasks{max-width:min(34vw,300px)!important;padding:8px 12px!important;border-radius:14px!important}#tasks .tl{font-size:10px!important}#tasks .tm{font-size:13px!important;line-height:1.25!important}#tasks .td,#tasks .ts,#tasks .ht{font-size:10px!important}#tasks.mini{padding:6px 11px!important;max-width:min(30vw,260px)!important}#tasks .tp{font-size:12px!important}#tasks .tp em{font-size:10px}
+@media(min-aspect-ratio:1/1) and (min-height:600px){#tasks .tm{font-size:16px!important}#tasks .tp{font-size:14px!important}}
 @keyframes tw{50%{transform:scale(1.25) rotate(18deg)}}
 #mm{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));width:104px;height:104px;border-radius:50%;border:2px solid rgba(255,226,235,.55);box-shadow:0 6px 18px rgba(10,6,24,.4);z-index:3;display:none;pointer-events:auto;cursor:pointer}
 @media(min-aspect-ratio:1/1) and (min-height:600px){#mm{width:140px;height:140px}#tasks{left:calc(166px + env(safe-area-inset-left))!important}#tasks .tp{font-size:18px}}
@@ -1927,7 +1929,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventLis
 <script type="module" src="js/main.js?v=d1697c61"></script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='2b2a221466';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='d0457e5b4c';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(fresh,60000)}
 </script>
 </body>

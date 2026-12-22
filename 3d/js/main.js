@@ -1,5 +1,5 @@
 // Подменяет рисование 2D-игры на 3D. Логика, тексты и сохранения — в index.html
-import {T,U,gl,camera,GB,glow,sign,SNOWC,MAT,her,him,Hearts,Snow,aimSun,atlasDone,atlasUse} from './core.js';
+import {T,U,gl,camera,GB,glow,sign,SNOWC,MAT,GLOSS,Q,her,him,Hearts,Snow,aimSun,atlasDone,atlasUse} from './core.js';
 import {rostov,carG} from './city.js';
 // все сцены грузятся сразу: если хоть один файл не пришёл, остаётся целая 2D-игра
 import * as places from './places.js';
@@ -13,7 +13,7 @@ const por=()=>innerWidth<innerHeight,now=()=>performance.now()/1000;
 function extras(w){const S=w.S;w.trail=new Hearts(40,S);w.snow=new Snow(S,matchMedia('(pointer:coarse)').matches?900:1500);w.fx=new Hearts(80,S);
   const g=new GB();g.geo(new T.ConeGeometry(.34,.6,4),0,0,0,'#fff',{a:glow('#ffd36b'),r:[Math.PI,Math.PI/4,0]});g.cb(.2,.4,.2,0,.5,0,'#fff',{a:glow('#ffd36b')});w.arrow=g.mesh(S,{cast:0});
   w.ring=new T.Mesh(new T.RingGeometry(.75,.95,28),new T.MeshBasicMaterial({color:'#ffd36b',transparent:true,opacity:.7,depthWrite:false}));w.ring.rotation.x=-Math.PI/2;S.add(w.ring);w.items={};
-  if(w.id==='rostov'){const geos=CARCOL.map(c=>carG(c).build());w.cars=MAPS.rostov.cars.map(c=>{const o=new T.Mesh(geos[c.c],MAT);o.castShadow=o.receiveShadow=true;o.rotation.y=c.h?(c.dir>0?0:Math.PI):(c.dir>0?-Math.PI/2:Math.PI/2);S.add(o);return o})}}
+  if(w.id==='rostov'){const geos=CARCOL.map(c=>carG(c).build());w.cars=MAPS.rostov.cars.map(c=>{const o=new T.Mesh(geos[c.c],GLOSS);o.castShadow=o.receiveShadow=true;o.rotation.y=c.h?(c.dir>0?0:Math.PI):(c.dir>0?-Math.PI/2:Math.PI/2);S.add(o);return o})}}
 const catG=(a,d)=>{const g=new GB();g.cb(.3,.3,.6,0,.32,0,a);g.cb(.36,.32,.32,0,.62,.36,a);[-.11,.11].forEach(x=>{g.geo(new T.ConeGeometry(.08,.16,4),x,.84,.36,d);g.cb(.05,.06,.02,x,.65,.53,'#fff',{a:glow('#9fe07a')});g.cb(.09,.2,.09,x,.1,.2,a);g.cb(.09,.2,.09,x,.1,-.2,a)});g.cb(.07,.04,.02,0,.58,.53,'#f28aa0');g.cb(.08,.08,.4,0,.5,-.42,d);g.cb(.08,.3,.08,0,.66,-.6,d);g.cb(.32,.06,.14,0,.46,-.05,d);return g};
 const dogG=()=>{const g=new GB(),a='#b07840',d='#7a4c28';g.cb(.36,.36,.8,0,.45,0,a);g.cb(.36,.34,.34,0,.78,.5,a);g.cb(.18,.14,.2,0,.71,.74,d);g.cb(.08,.06,.04,0,.75,.85,'#1a1a1a');[-.2,.2].forEach(x=>{g.cb(.06,.24,.14,x,.8,.46,d);g.cb(.05,.06,.02,x*.5,.84,.68,'#1a1a1a');g.cb(.1,.3,.1,x*.65,.15,.28,a);g.cb(.1,.3,.1,x*.65,.15,-.28,a)});g.cb(.08,.08,.3,0,.7,-.5,d);g.cb(.4,.08,.2,0,.62,.36,'#d8394a');return g};
 const litG=()=>{const g=new GB();g.box(-.55,0,-.4,.55,2.2,.4,'#b8203a');g.box(-.42,.85,.4,.42,1.95,.44,'#fff',{a:glow('#5a2038')});for(let r=0;r<3;r++)for(let i=0;i<4;i++)g.cyl(.07,.07,.24,-.3+i*.2,.92+r*.35,.46,['#ffd36b','#ff5f86','#d9d9e0'][(i+r)%3],7);g.sign(sign('LIT','#e04a64'),0,.3,.4,.4);g.box(-.6,2.2,-.45,.6,2.32,.45,SNOWC);return g};
@@ -27,8 +27,12 @@ function label(s,x,y,z,col='#fff',sz=6){const q=proj(x,y,z);if(q.ok)txt(b,s,q.x,
 const HG={};const holdMesh=k=>HG[k]??=(()=>{const g=new GB();if(k==='lit'||k==='lit2'){g.cyl(.1,.1,.34,0,-.17,0,'#b8203a',10);g.cyl(.102,.102,.1,0,-.06,0,'#ffd36b',10);g.cyl(.085,.085,.02,0,.17,0,'#d9d9e0',10)}else if(k==='cup'){g.cyl(.11,.14,.3,0,-.15,0,'#fff6ea',10);g.cyl(.135,.14,.1,0,-.05,0,'#d8487a',10);g.cyl(.15,.15,.04,0,.15,0,'#6a4630',10)}else if(k==='cake'){g.cyl(.12,.17,.18,0,-.12,0,'#c98a5a',10);g.ball(.17,0,.12,0,'#ffb3c6',{s:[1,.75,1]});g.ball(.07,0,.28,0,'#e03048')}else if(k==='note'){g.cb(.3,.22,.03,0,.05,0,'#fff8e8');g.cb(.07,.07,.02,0,.05,.02,'#ff5f86')}else if(k==='vata'){g.cyl(.025,.025,.6,0,-.25,0,'#f4ead8',5);g.ball(.28,0,.28,0,'#ffb3cc');g.ball(.19,.16,.16,.05,'#ffc8da');g.ball(.17,-.16,.2,0,'#ff9ab4')}else if(k==='bear'){const c='#b98a5a';g.ball(.2,0,0,0,c,{s:[1,1.15,.9]});g.ball(.17,0,.3,0,c);[-.12,.12].forEach(x=>{g.ball(.06,x,.43,0,c);g.ball(.07,x*1.5,.06,.06,c);g.ball(.08,x,-.18,.1,c);g.cb(.03,.04,.02,x*.5,.33,.16,'#1a1216')});g.ball(.08,0,.26,.13,'#f0d8b8');g.cb(.2,.06,.14,0,.15,.08,'#d8394a')}else if(k==='mand'){g.ball(.15,0,.05,0,'#f58a2a');g.cb(.07,.04,.05,0,.2,0,'#4f9e58')}else{const n=k==='rose'?1:13;for(let i=0;i<n;i++)g.ball(n>1?.12:.1,Math.cos(i*2.4)*.055*Math.sqrt(i)*1.4,.36-i*.008,Math.sin(i*2.4)*.055*Math.sqrt(i)*1.4,n>1?['#ff8fb0','#ffffff','#ff5f86'][i%3]:'#e03048',{seg:7,seg2:5});n>1?g.geo(new T.ConeGeometry(.24,.5,9),0,.06,0,'#fff0dc',{r:[Math.PI,0,0]}):g.cyl(.02,.02,.5,0,-.18,0,'#3f8a4a',5)}const m=g.mesh(null);m.position.set(0,-.5,.2);m.rotation.x=1.15;return m})();
 let held=null;function holdTick(){const k=!CS&&!MG&&!pose&&!CAFE?HOLD:null;if(k!==held){if(held)holdMesh(held).removeFromParent();held=k;if(k)(k==='lit2'?him:her).A[1].add(holdMesh(k))}if(k){const o=k==='lit2'?him:her;o.arm=[0,-1.15]}}
 /* ---- общий кадр ---- */
-let last=performance.now(),lw=0,lh=0;
-function beginFrame(){const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;const w=innerWidth,h=innerHeight;if(w!==lw||h!==lh){lw=w;lh=h;gl.setPixelRatio(Math.min(devicePixelRatio||1,touch?1.5:2));gl.setSize(w,h,false)}b.clearRect(0,0,VW,VH);return dt}
+let last=performance.now(),lw=0,lh=0,lp=0,pr=touch?1.5:2;
+/* если телефон не успевает, картинка сама становится чуть легче: сначала чёткость, потом свечение */
+let ta=0,tn=0,tl=0,tm=0;const TL=()=>[[touch?1.5:2,1],[1.25,1],[1.25,0],[1,0]];function tune(dt){if(document.hidden||tl<0||dt<=0)return;ta+=dt;if(++tn<150)return;const m=ta/tn,L=TL(),set=i=>{pr=L[i][0];Q.on=Q.can&&!!L[i][1]};ta=tn=0;
+  /* стало легче, а быстрее не стало — значит, дело не в картинке (например, режим экономии батареи): возвращаем красоту */if(tm&&m>tm*.93){set(tl-1);tl=-1;return}
+  if(m>.0205&&tl<3){tm=m;set(++tl)}else tm=0}
+function beginFrame(){const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;const w=innerWidth,h=innerHeight;tune(dt);if(w!==lw||h!==lh||pr!==lp){lw=w;lh=h;lp=pr;gl.setPixelRatio(Math.min(devicePixelRatio||1,pr));gl.setSize(w,h,false)}b.clearRect(0,0,VW,VH);return dt}
 function lens(fov,wide=1.28){const a=innerWidth/innerHeight;camera.aspect=a;camera.fov=a<1?fov*wide:fov;camera.updateProjectionMatrix()}
 const idle=o=>o.dir==='up'?Math.PI:o.dir==='side'?(o.fl?-Math.PI/2:Math.PI/2):0;
 function enter(S){if(her.g.parent!==S){S.add(her.g,him.g);her.lx=him.lx=null}her.arm=him.arm=null;her.shut=him.shut=0}
@@ -62,4 +66,4 @@ const _render=render;W.render=()=>{_render();if(!CS&&!MG&&!mapOpen&&bubT>0){cons
 flakes.length=0;
 const api={mk,por,now,proj,label,beginFrame,lens,idle,enter,actors,holdTick,drawWorld,getWorld,itemSprite,W};
 [places,scenes,kex,rides].forEach(m=>m.install(api));
-document.body.classList.add('d3');W.D3={T,gl,camera,WORLDS,her,him,atlasUse,...api};
+document.body.classList.add('d3');W.D3={T,Q,gl,camera,WORLDS,her,him,atlasUse,...api};

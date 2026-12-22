@@ -733,7 +733,7 @@ function buildSochi(){const m=newMap('sochi',640,400);seed=5;
   m.spots={arrive:{x:40,y:232},bench:{x:330,y:270},hotel:{x:320,y:176},kiosk:{x:597,y:256}};
   m.labels=[['Отель',320,100],['Море',320,350],['Киоск',597,240]];
 }
-function buildWorld(){buildSochi();buildRostov();OUR.forEach(o=>{MAPS.rostov.spots['o_'+o.id]={x:o.x,y:o.y};if(o.s)MAPS.rostov.solids.push({x:(o.ox??o.x)-o.s,y:(o.oy??o.y)-12,w:o.s*2,h:10})});useMap(st.map==='sochi'?'sochi':'rostov')}
+function buildWorld(){buildSochi();buildRostov();OUR.forEach(o=>{MAPS.rostov.spots['o_'+o.id]={x:o.x,y:o.y};if(o.s)MAPS.rostov.solids.push({x:(o.ox??o.x)-o.s,y:(o.oy??o.y)-12,w:o.s*2,h:10})});/* лавка твёрдая ровно там, где нарисована: в сиденье и спинку не войти */for(const k in MAPS){const m=MAPS[k];m.props.forEach(q=>{if(q.img!==BENCH)return;const r=m.solids.find(r=>r.w===28&&r.h===8&&Math.abs(r.x+14-q.x)<2&&Math.abs(r.y+8-q.y)<4);if(r)Object.assign(r,{x:q.x-20,y:q.y-10,w:40,h:14})})}useMap(st.map==='sochi'?'sochi':'rostov')}
 
 
 /* ---------- украшения ---------- */

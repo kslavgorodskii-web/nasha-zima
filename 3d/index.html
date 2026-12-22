@@ -136,6 +136,8 @@ body.tch #act i{background:var(--rose);border:3px solid rgba(255,255,255,.85);bo
 /* открытка с фото: фото слева, слова справа */
 #card .cb.ph .cp{display:block;border:0;border-radius:14px;box-shadow:0 6px 18px rgba(60,20,40,.35)}
 @media(min-aspect-ratio:1/1){#card .cb.ph{width:min(90vw,860px);display:grid;grid-template-columns:auto minmax(200px,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:20px;align-items:center;justify-items:center;padding:16px 20px}#card .cb.ph .cp{grid-column:1;grid-row:1/6;max-height:80vh;max-width:min(50vw,500px);margin:0}#card .cb.ph .ct{grid-column:2;grid-row:1;align-self:end}#card .cb.ph .cx{grid-column:2;grid-row:2}#card .cb.ph .cf{grid-column:2;grid-row:3;justify-self:end}#card .cb.ph #cardok{grid-column:2;grid-row:4}}
+#ck{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;transition:opacity .35s,transform .35s;display:flex;align-items:center;gap:9px;padding:8px 15px 8px 11px;border-radius:99px;background:rgba(30,22,50,.86);border:1.5px solid rgba(255,160,185,.55);color:#ffe3ea;font-size:9px;white-space:nowrap;pointer-events:none;z-index:4}#ck.on{opacity:1;transform:translate(-50%,0)}#ck b{color:#ff6b8a;font-size:15px;font-weight:400}#ck.on b{animation:ckb .9s .2s}@keyframes ckb{0%{transform:scale(.3)}35%{transform:scale(1.5)}55%{transform:scale(.9)}75%{transform:scale(1.2)}100%{transform:scale(1)}}
+.hs i{font-style:normal;color:#ff6b8a!important;opacity:.28;margin:0 1px}.hs i.f{opacity:1}#title #rs{color:#ffe3a0;line-height:2}#chl .hs{white-space:nowrap}
 #card .cb,#chl .cb{border:0;border-radius:22px;box-shadow:0 16px 44px rgba(8,4,20,.5)}
 #mapb button{padding:13px 17px}#mapb #mcl{background:var(--rose);border-color:rgba(255,255,255,.55)}#mapb #mz,#mapb #mp{background:linear-gradient(160deg,#ffe07a,#ffbf3a);color:#4a2f10;min-width:48px;font-size:15px;padding:10px 0}
 #paint .pbox{border:0;border-radius:22px}#paint .pal i{border-width:2px;border-radius:50%}#paint .pbt button{border:0;border-radius:16px;background:var(--rose);color:#fff}
@@ -185,9 +187,11 @@ body.ttl canvas{visibility:hidden!important}html:has(body.ttl),body.ttl{backgrou
 <div id="choice" class="ui"></div>
 <div id="paint"><div class="pbox"><div class="pt"></div><canvas id="pcv" width="16" height="16"></canvas><div class="pal"></div><div class="pbt"><button data-a="clear">Стереть</button><button data-a="ok">Готово ♥</button></div></div></div>
 <div id="chl"></div>
+<div id="ck" class="ui"><b>♥</b><span></span></div>
 <div id="title" class="ui">
   <h1>Наша зима</h1>
   <p>маленький мир для моей кисы</p>
+  <p id="rs"></p>
   <button id="start">Начать</button>
   <div id="gate"></div>
 </div>
@@ -766,7 +770,8 @@ function icon2(c,id){const r=(a,bq,cc,d,e)=>px(c,a,bq,cc,d,e);
 const SAVE='nasha_zima_v1';
 // две копии: если основная запись испортится, игра поднимется со второй
 const readSave=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:null}catch(e){return null}};
-const st=Object.assign({got:[],placed:[],done:{},days:{}},readSave(SAVE)||readSave(SAVE+'_copy')||{});
+const st=Object.assign({got:[],placed:[],done:{},days:{}},readSave(SAVE)||readSave(SAVE+'_copy')||readSave(SAVE+'_cp')||{});
+for(const k of['got','placed'])if(!Array.isArray(st[k]))st[k]=[];for(const k of['done','days'])if(!st[k]||typeof st[k]!=='object')st[k]={};
 const save=()=>{try{const v=JSON.stringify(st);localStorage.setItem(SAVE,v);localStorage.setItem(SAVE+'_copy',v)}catch(e){}};
 const p={x:HX+170,y:HY+300,dir:'down',fl:false,fr:0,ft:0};const bot={x:HX+130,y:HY+300,dir:'down',fl:false,fr:0,ft:0};
 let scene='title',cam={x:0,y:0},t=0;
@@ -886,6 +891,16 @@ const CH=[
   {txt:'Беги домой, он уже близко',at:'house',cut:'home',talk:['Ты прошла всю нашу историю','Дальше пишем вместе. Не в игре ♥'],hearts:1,gift:50}]}];
 const FETCH_ICON={pen:'pen',case:'case',watch:'watch',lit:'lit'};
 st.ch=st.ch||0;st.cs=st.cs||0;st.cf=st.cf||[];
+/* игру правят, пока в неё играют: помним не номер задания, а само задание (sk) и главу (cn).
+   Если задания добавили, убрали или переставили — находим своё место; пройденные главы остаются пройденными */
+const stepKey=()=>{const c=CH[st.ch],q=c&&c.steps&&c.steps[st.cs];st.cn=c?c.n:'';st.sk=q?q.txt:''};
+(()=>{if(st.cn){const i=CH.findIndex(c=>c.n===st.cn);if(i>=0)st.ch=i}st.ch=Math.max(0,Math.min(CH.length,st.ch|0));const c=CH[st.ch],S=c&&c.steps;
+  if(S){if(st.sk&&!(S[st.cs]&&S[st.cs].txt===st.sk)){const i=S.findIndex(q=>q.txt===st.sk);if(i>=0)st.cs=i}st.cs=Math.max(0,Math.min(S.length-1,st.cs|0))}else st.cs=0;stepKey()})();
+/* чекпоинт: отдельная копия прогресса и маленькая плашка с сердечком, когда на экране спокойно */
+let ckMsg='',ckT=0;const ckEl=document.getElementById('ck');
+function ckpt(m){stepKey();save();try{localStorage.setItem(SAVE+'_cp',JSON.stringify(st))}catch(e){}ckMsg=m||'Сохранено'}
+function ckTick(){if(!ckMsg||dCur||dq.length||afterQ.length||cardOpen)return;ckEl.querySelector('span').textContent=ckMsg;ckMsg='';ckEl.classList.remove('on');void ckEl.offsetWidth;ckEl.classList.add('on');clearTimeout(ckT);ckT=setTimeout(()=>ckEl.classList.remove('on'),2600)}
+const ckHearts=()=>{const c=CH[st.ch];return c&&c.steps?c.steps.map((q,i)=>`<i class="${i<st.cs?'f':''}">♥</i>`).join(''):''};
 const chOpen=i=>!!(CH[i]&&CH[i].steps&&(CH[i].day==null||unlocked()>CH[i].day));
 const curStep=()=>chOpen(st.ch)?CH[st.ch].steps[st.cs]:null;
 const spot=(k,mp)=>{const m=MAPS[mp||'rostov'];return m&&m.spots[k]};
@@ -901,15 +916,15 @@ function runStep(s){busy=true;const A=[];
   if(s.hearts)A.push(()=>{for(let k=0;k<16;k++)spawnW('heart')});
   if(s.gift)A.push(()=>{st.hearts=(st.hearts||0)+s.gift;save();sfx('reward');say(`+${s.gift} ♥ за главу`,3)});
   if(s.cutAfter)A.push(()=>playCut(s.cutAfter));if(s.banner2)A.push(()=>chapter(s.banner2,5));if(s.reward)A.push(()=>giveReward(s.reward));if(s.travel)A.push(()=>travel(s.travel));
-  A.push(()=>{st.cs++;st.cf=[];save();busy=false;if(!CH[st.ch].steps[st.cs])finishChapter()});afterQ.push(...A)}
+  A.push(()=>{const n=CH[st.ch].steps.length;st.cs++;st.cf=[];busy=false;if(!CH[st.ch].steps[st.cs])finishChapter();else ckpt(`Сохранено · ${st.cs} из ${n}`)});afterQ.push(...A)}
 function giveReward(ids){sfx('reward');talk(pick(['@С ураааа','@С мяу ♥','@С капец, как красиво','@С ураааа, булка']));ids.forEach(id=>{if(!st.got.includes(id))st.got.push(id)});save();hud();
   const names=ids.map(id=>ITEMS.find(i=>i.id===id).name.toLowerCase()).join(' и ');talk(`@* Для нашего дома: ${names} ✦`)}
-function finishChapter(){const i=st.ch;chapter(`Глава ${i+1} пройдена ♥<br>${CH[i].n}`,4);st.ch++;st.cs=0;st.cf=[];save();
+function finishChapter(){const i=st.ch;chapter(`Глава ${i+1} пройдена ♥<br>${CH[i].n}`,4);st.ch++;st.cs=0;st.cf=[];ckpt(`Глава ${i+1} сохранена`);
   const n=CH[st.ch];if(n&&!chOpen(st.ch)){if(st.got.length>st.placed.length)afterQ.push(()=>talk('Пойдём украшать дом? ♥'));
     afterQ.push(()=>talk(`Дальше — «${n.n}», ${dayDate(n.day)} ♥`))}}
 function travel(id){fadeA=1;useMap(id);const s=id==='sochi'?M.spots.arrive:M.spots.station;p.x=s.x+(id==='sochi'?10:0);p.y=s.y+(id==='sochi'?0:6);bot.x=p.x-20;bot.y=p.y-2;save();
   chapter(id==='sochi'?'Сочи':'Ростов',2.5)}
-function chapterTick(){if(dCur||choiceOpen||MG||cardOpen||CS)return;if(afterQ.length){afterQ.shift()();return}
+function chapterTick(){if(dCur||choiceOpen||MG||cardOpen||CS)return;ckTick();if(afterQ.length){afterQ.shift()();return}
   if(busy||CAFE||scene!=='world')return;const s=curStep();if(!s)return;if((s.map||'rostov')!==M.id&&!s.fetch)return;
   if(s.fetch){if(M.id!=='rostov')return;const it=stepPos(s);if(!it){runStep(s);return}if(Math.hypot(p.x-it.x,p.y-it.y)<14){st.cf.push(it.id);save();sfx('pick');const left=s.fetch.length-st.cf.length;say(`Нашла ${it.name}!`+(left?` Ещё ${left}`:''),2.5)}return}
   const sp=stepPos(s);if(!sp||Math.hypot(p.x-sp.x,p.y-sp.y)<(s.r||20)){runStep(s);return}}
@@ -1148,7 +1163,7 @@ pEl.querySelectorAll('.pbt button').forEach(bt=>bt.onclick=e=>{e.stopPropagation
   pEl.style.display='none';choiceOpen=false;st.arts=st.arts||[];st.arts.push(pdata.map(v=>v.toString(16)).join(''));if(st.arts.length>8)st.arts.shift();artCv=null;
   const first=!st.done.paint;st.done.paint=1;st.hearts=(st.hearts||0)+3;sfx('ok');for(let k=0;k<10;k++)spawn('heart',p.x,p.y-30);
   talk('@С тадааам','@С ну как, булка?',pick(PRAISE),first?'Повешу на мольберт в спальне. Рисуй ещё, тут влезет целая выставка':'Добавил в нашу галерею на мольберте ♥');
-  const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes('paint')&&!(st.days[d]||{}).paint){st.days[d]=st.days[d]||{};st.days[d].paint=1;save();if(dayDone(d))pendingCard=d}
+  const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes('paint')&&!(st.days[d]||{}).paint){st.days[d]=st.days[d]||{};st.days[d].paint=1;save();if(dayDone(d)){pendingCard=st.card=d;save()}}
   save()});
 let artCv=null;
 function drawEasel(X){const ex=X+302,ey=150;px(b,ex+4,ey+10,2,50,'#6e4a34');px(b,ex+30,ey+10,2,50,'#6e4a34');px(b,ex+17,ey+6,2,48,'#5a3a28');px(b,ex,ey+42,36,3,'#8a5a3c');
@@ -1477,7 +1492,7 @@ function renderMap(){if(drawMapHD())return;const m=MAPS[scene==='room'?'rostov':
   txt(b,m.id==='sochi'?'Сочи':'Ростов-на-Дону',VW>>1,14,'#ffe3ea',8)}
 const chl=document.getElementById('chl');
 function openChapters(){let h='<div class="cb"><div class="ct">Главы</div>';CH.forEach((c,i)=>{const done=i<st.ch,cur=i===st.ch,open=chOpen(i);
-  h+=`<div class="ci ${done?'d':cur&&open?'c':''}">${done?'✓':cur&&open?'▶':open?'○':'🔒'} ${i+1}. ${c.n}${!open&&c.day!=null?` <i>— ${dayDate(c.day)}</i>`:''}</div>`});
+  h+=`<div class="ci ${done?'d':cur&&open?'c':''}">${done?'✓':cur&&open?'▶':open?'○':'🔒'} ${i+1}. ${c.n}${cur&&open?` <span class="hs">${ckHearts()}</span>`:''}${!open&&c.day!=null?` <i>— ${dayDate(c.day)}</i>`:''}</div>`});
   h+=`<div class="ci">${decorDone()?'✓':'○'} Наш дом</div><div class="ci">${daysDoneN()}/${DAYS.length} Дни до встречи</div><button id="chok">Закрыть</button></div>`;chl.innerHTML=h;chl.style.display='flex';
   document.getElementById('chok').onclick=e=>{e.stopPropagation();chl.style.display='none'}}
 document.getElementById('bCh').onclick=e=>{e.stopPropagation();openChapters()};
@@ -1677,14 +1692,15 @@ const qDay=new URLSearchParams(location.search).get('day');
 /* какой сегодня день: 1 = 24 декабря, 18 = 10 января, больше 18 = поездка закончилась */
 const dayNow=()=>qDay!==null?+qDay:Math.floor((Date.now()-DAY0.getTime())/864e5)+1;
 function unlocked(){/* у Кирюша (7 нажатий на название) открыто всё сразу */if(localStorage.getItem('nz_me'))return DAYS.length;return Math.max(0,Math.min(DAYS.length,dayNow()))}
-const dayDone=i=>DAYS[i].slice(0,3).every(id=>(st.days[i]||{})[id]);
+const dayDone=i=>{const d=st.days[i];if(!d)return false;if(!d.ok&&DAYS[i].slice(0,3).every(id=>d[id]))d.ok=1;return!!d.ok};
 /* открытка всегда за сегодняшнее число; пропущенные ждут и открываются по порядку после 10 января */
 function curDay(){const n=dayNow();if(!localStorage.getItem('nz_me')&&n<=DAYS.length)return n<1||dayDone(n-1)?-1:n-1;for(let i=0;i<DAYS.length;i++)if(!dayDone(i))return i;return -1}
 const daysDoneN=()=>DAYS.filter((d,i)=>dayDone(i)).length;
 const actById=id=>ACTS.find(a=>a.id===id);
 const decorDone=()=>st.placed.length===ITEMS.length;
 function todayLeft(){const d=curDay();if(d<0||!decorDone())return[];return DAYS[d].slice(0,3).filter(id=>!(st.days[d]||{})[id]).map(actById)}
-let pendingCard=null,cardOpen=false;
+/* открытку покажем, даже если игру закрыли за секунду до неё */
+let pendingCard=st.card!=null&&DAYS[st.card]?st.card:null,cardOpen=false;st.got=st.got.filter(id=>ITEMS.some(i=>i.id===id));st.placed=st.placed.filter(id=>st.got.includes(id));
 const tasksEl=document.getElementById('tasks');tasksEl.style.pointerEvents='auto';tasksEl.addEventListener('pointerdown',e=>{e.stopPropagation();tasksOpen=tasksEl.classList.contains('mini')?performance.now()+6500:0});const cardEl=document.getElementById('card');let tasksHtml='',tasksMain='',tasksOpen=0,tasksW='';
 function tasksUI(){if(scene==='title'||MG||mapOpen||CS){tasksEl.style.display='none';return}const d=curDay(),s=curStep(),hv=st.got.length>st.placed.length;let h='';
   /* главное задание — крупно, со звездой и расстоянием; остальное мелко под ним */
@@ -1705,7 +1721,7 @@ async function cardTry(){if(!cardW.value.trim()||cardB.disabled)return;cardB.dis
 cardB.onclick=e=>{e.stopPropagation();cardTry()};['keydown','keyup','keypress'].forEach(k=>cardW.addEventListener(k,e=>{e.stopPropagation();if(k==='keydown'&&e.key==='Enter')cardTry()}));
 function openCard(i){cardOpen=true;cardPhoto(i+1);cardEl.querySelector('.ct').textContent=`Открытка ${i+1}`;cardEl.querySelector('.cx').textContent=DAYS[i][3];cardEl.style.display='flex';
   for(let k=0;k<12;k++)spawn('heart',p.x,p.y-30)}
-document.getElementById('cardok').onclick=e=>{e.stopPropagation();cardOpen=false;cardEl.style.display='none';
+document.getElementById('cardok').onclick=e=>{e.stopPropagation();cardOpen=false;cardEl.style.display='none';delete st.card;ckpt('Открытка сохранена');
   const d=curDay();if(d>=0)say(`Новые дела: день ${d+1}`,3)}
 const doneN=()=>ACTS.filter(a=>st.done[a.id]).length;
 function spawn(type,x,y,n){for(let i=0;i<(n||1);i++)parts.push({type,x:x+(Math.random()-0.5)*10,y,vx:(Math.random()-0.5)*0.3,vy:-(0.2+Math.random()*0.35),life:1.6+Math.random()})}
@@ -1726,9 +1742,9 @@ function doAct(a){if(a.our){openOur(a.our);return}if(a.lit){openShop(a.shop||'li
   if(a.pose){pose={id:a.pose,t:a.fx,back:{x:p.x,y:p.y,bx:bot.x,by:bot.y}};if(a.pose==='chair'){p.x=132;bot.x=248;p.y=bot.y=212;p.dir=bot.dir='side';p.fl=false;bot.fl=true;p.fr=bot.fr=0}
     if(a.pose==='sofa'){p.x=LX+318;p.y=240;bot.x=LX+343;bot.y=240;p.dir=bot.dir='down';p.fr=bot.fr=0}}
   talk(...a.lines());
-  const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes(a.id)&&!(st.days[d]||{})[a.id]){st.days[d]=st.days[d]||{};st.days[d][a.id]=1;save();if(dayDone(d))pendingCard=d}}
+  const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes(a.id)&&!(st.days[d]||{})[a.id]){st.days[d]=st.days[d]||{};st.days[d][a.id]=1;save();if(dayDone(d)){pendingCard=st.card=d;save()}}}
 function roomTick(dt,v){kimTick(dt);
-  st.got.forEach(id=>{if(st.placed.includes(id))return;const s=SLOTS[id];if(Math.hypot(p.x-s.x,p.y-s.y)<18){st.placed.push(id);save();hud();
+  st.got.forEach(id=>{if(st.placed.includes(id))return;const s=SLOTS[id];if(Math.hypot(p.x-s.x,p.y-s.y)<18){st.placed.push(id);ckpt(`Наш дом · ${st.placed.length} из ${ITEMS.length}`);hud();
     if(st.placed.length===ITEMS.length){talk('@С капец, как красиво… ураааа');chapter('Глава 3<br>Дни до встречи ♥',5);talk('Каждый день тут три маленьких дела. За все три — открытка ♥')}
     else say(['Красиво!','Так уютнее, правда?','Тебе идёт уют, '+nm(),'Ещё чуть-чуть, и будет сказка'][st.placed.length%4])}});
   for(const k in fx)if(fx[k]>0&&!dCur)fx[k]-=dt;
@@ -1931,13 +1947,15 @@ function posLoad(){plan2();const q=st.pos;if(!q||!st.intro||q.length!==4||!isFin
   p.x=q[2];p.y=q[3];bot.x=p.x;bot.y=p.y;steps.length=0;cam.x=p.x-VW/2;cam.y=p.y-VH/2}
 setInterval(posSave,5000);addEventListener('pagehide',posSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)posSave()});
 /* ---------- вход: сначала иконка на экране «Домой», потом ждём 24 декабря ---------- */
+function resume(){const b=document.getElementById('start'),r=document.getElementById('rs'),on=!!st.intro;b.textContent=on?'Продолжить':'Начать';r.style.display=on?'':'none';if(!on)return;const c=CH[st.ch];
+  r.innerHTML=!c?'Вся история пройдена ♥':chOpen(st.ch)?`Глава ${st.ch+1} · ${c.n}<br><span class="hs">${ckHearts()}</span>`:`Глава ${st.ch+1} · ${c.n}<br>откроется ${dayDate(c.day)}`}
 const GATE=(()=>{const T=document.getElementById('title'),g=document.getElementById('gate'),ME='nz_me',ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),inApp=ios&&(!/Safari\//.test(ua)||/Telegram|Instagram|VKAndroid|FBAN|FBAV/i.test(ua)),phone=ios||/Android/.test(ua);
-  const app=()=>navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(m=>matchMedia(`(display-mode:${m})`).matches);let ask=null,shown='',timer=0;
+  const app=()=>navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(m=>matchMedia(`(display-mode:${m})`).matches);let ask=null,shown=null,timer=0;
   const li=(n,s,i='')=>`<li><b>${n}</b><span>${s}</span>${i}</li>`,share='<svg viewBox="0 0 26 26" fill="none" stroke="#8fc0ff" stroke-width="2"><path d="M8 10H5v13h16V10h-3M13 16V3M8.500 7.500 13 3l4.500 4.500"/></svg>',plus='<svg viewBox="0 0 26 26" fill="none" stroke="#8fc0ff" stroke-width="2"><rect x="3" y="3" width="20" height="20" rx="4"/><path d="M13 8v10M8 13h10"/></svg>';
   function install(){return'<div class="gt">Сначала поставь нашу зиму на экран «Домой» ♥</div>'+(ask?'<button id="gadd">Добавить</button><div class="gs">Потом открой игру с новой иконки</div>':'<ol>'+(inApp?li(1,'Открой эту ссылку в Safari')+li(2,'Нажми «Поделиться»',share)+li(3,'Выбери «На экран „Домой“»',plus):ios?li(1,'Нажми «Поделиться». Если её не видно, сначала «···»',share)+li(2,'Выбери «На экран „Домой“»',plus)+li(3,'Нажми «Добавить»'):li(1,'Нажми ⋮ в углу браузера')+li(2,'Выбери «Добавить на главный экран»',plus)+li(3,'Нажми «Добавить» или «Установить»'))+'</ol><div class="gs">Потом закрой браузер и открой игру с новой иконки</div>')}
   function wait(){return'<div class="gt">Тут кое-что для тебя, киса</div><div class="cd">'+['дней','часов','минут','секунд'].map(n=>`<div><span></span><i>${n}</i></div>`).join('')+`</div><div>Откроется ${dayDate(0)} ♥</div><div class="gs">Иконку не удаляй, она сама тебя впустит</div>`}
   const state=()=>localStorage.getItem(ME)?'':phone&&!app()?'add':Date.now()<DAY0.getTime()?'wait':'';
-  function tick(){const s=state(),k=s+(s==='add'&&ask?'!':'');if(k!==shown){shown=k;T.classList.toggle('locked',!!s);T.classList.toggle('add',s==='add');g.innerHTML=s==='add'?install():s==='wait'?wait():'';const bt=document.getElementById('gadd');if(bt)bt.onclick=()=>{const q=ask;ask=null;q.prompt();q.userChoice.finally(tick)}}
+  function tick(){const s=state(),k=s+(s==='add'&&ask?'!':'');if(k!==shown){shown=k;resume();T.classList.toggle('locked',!!s);T.classList.toggle('add',s==='add');g.innerHTML=s==='add'?install():s==='wait'?wait():'';const bt=document.getElementById('gadd');if(bt)bt.onclick=()=>{const q=ask;ask=null;q.prompt();q.userChoice.finally(tick)}}
     if(s==='wait'){const q=Math.max(0,Math.ceil((DAY0.getTime()-Date.now())/1000));[q/86400|0,(q/3600|0)%24,(q/60|0)%60,q%60].forEach((v,i)=>{g.querySelectorAll('.cd span')[i].textContent=v})}
     if(!s){clearInterval(timer);timer=0}return s}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(timer)tick()});
@@ -1954,7 +1972,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventLis
 <script type="module" src="js/main.js?v=ae710245"></script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='ae5155e8bb';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='0773e03be0';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(fresh,60000)}
 </script>
 </body>

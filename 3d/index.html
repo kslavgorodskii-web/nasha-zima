@@ -568,17 +568,18 @@ const OUR=[
  {id:'pond',n:'Пруд с уточками',x:7040,y:1408,ox:7040,oy:1300,s:0,h:2.4,r:84,t:['@С уточкииии','Назовём вон ту Булка']},
  {id:'scene',n:'Сцена',x:7964,y:1326,ox:7964,oy:1290,s:0,h:4.9,r:80,t:['@* На сцене никого. Можно спеть вдвоём','@С только не ты хахахаха']}];
 function buildRostov(){const S=2,LW=4200,LH=1916,W=LW*S,H=LH*S;const m=newMap('rostov',W,H,4200);seed=11;const G=w;
-  const XB=[[0,310],[336,866],[910,1440],[1466,1720],[1746,2000],[2040,2300],[2326,2580],[2610,2890],[2916,3190],[3230,3790],[3816,4200]];
-  const YB=[[0,110],[140,332],[362,500],[760,946],[990,1096],[1122,1226],[1252,1436],[1468,1636],[1666,1756],[544,730]];
-  const HR=[['КРАСНОАРМЕЙСКАЯ',110,140],['М. ГОРЬКОГО',332,362],['Б. САДОВАЯ',946,990],['ШАУМЯНА',1096,1122],['СОЦИАЛИСТИЧЕСКАЯ',1226,1252],['СТАНИСЛАВСКОГО',1436,1468],['ТУРГЕНЕВСКАЯ',1636,1666],['БЕРЕГОВАЯ',1756,1786],['',730,760]];
-  const VR=[['',310,336],['БУДЁННОВСКИЙ',866,910],['СОБОРНЫЙ',1440,1466],['ГАЗЕТНЫЙ',1720,1746],['ВОРОШИЛОВСКИЙ',2000,2040],['',2300,2326],['ЧЕХОВА',2580,2610],['',2890,2916],['КИРОВСКИЙ',3190,3230],['',3790,3816]];
+  const XB=[[0,310],[352,866],[910,1440],[1482,1720],[1762,2000],[2040,2300],[2342,2580],[2626,2890],[2932,3190],[3230,3790],[3816,4200]];
+  const YB=[[0,110],[156,332],[378,500],[776,946],[990,1096],[1138,1226],[1268,1436],[1484,1636],[1682,1756],[544,730]];
+  /* где начинаются дома: севернее них тротуар пошире. Парк Революции остаётся на своём месте */const top=(j,i)=>j===3&&i>8?774:j===2&&i>8?384:YB[j][0]+(j===9?14:22);
+  const HR=[['КРАСНОАРМЕЙСКАЯ',110,156],['М. ГОРЬКОГО',332,378],['Б. САДОВАЯ',946,990],['ШАУМЯНА',1096,1138],['СОЦИАЛИСТИЧЕСКАЯ',1226,1268],['СТАНИСЛАВСКОГО',1436,1484],['ТУРГЕНЕВСКАЯ',1636,1682],['БЕРЕГОВАЯ',1756,1786],['',730,776]];
+  const VR=[['',310,352],['БУДЁННОВСКИЙ',866,910],['СОБОРНЫЙ',1440,1482],['ГАЗЕТНЫЙ',1720,1762],['ВОРОШИЛОВСКИЙ',2000,2040],['',2300,2342],['ЧЕХОВА',2580,2626],['',2890,2932],['КИРОВСКИЙ',3190,3230],['',3790,3816]];
   const vHas=(v,y)=>true,inPark=(j,i)=>j===3&&(i===2||i>8)||j===9&&(i===2||i>8),PX=(x,y)=>y>544&&y<946&&(x>910&&x<1440||x>3230);
   const R=(x,y,wd,h,col)=>px(G,x*S,y*S,wd*S,h*S,col);
   // асфальт
   px(G,0,0,W,H,'#6f7689');for(let i=0;i<42000;i++)px(G,rnd()*W|0,rnd()*H|0,1+(rnd()*3|0),1,['#7a8195','#666d80','#737a8e','#8a91a3'][i%4]);
   for(let i=0;i<2600;i++)px(G,rnd()*W|0,rnd()*H|0,2+(rnd()*4|0),1,'#b9c1cf');
   // разметка
-  HR.forEach(([n,y0,y1])=>{const Y0=y0*S,Y1=y1*S,cy=(Y0+Y1)>>1,dbl=y1-y0>40;
+  HR.forEach(([n,y0,y1])=>{const Y0=y0*S,Y1=y1*S,cy=(Y0+Y1)>>1,dbl=n==='Б. САДОВАЯ';
     G.font='8px "Press Start 2P"';const tw=G.measureText(n).width;const tx=[];for(let x=420;x<W;x+=1100)tx.push(x);
     for(let x=0;x<W;x+=28){if(VR.some(v=>x+18>v[1]*S-40&&x<v[2]*S+40))continue;if(tx.some(t=>Math.abs(x+8-t)<tw/2+16))continue;
       if(dbl){px(G,x,cy-3,22,2,'#e8ecf3');px(G,x,cy+1,22,2,'#e8ecf3')}else px(G,x,cy-1,16,2,'#dfe4ec')}
@@ -602,7 +603,7 @@ function buildRostov(){const S=2,LW=4200,LH=1916,W=LW*S,H=LH*S;const m=newMap('r
     for(let y=Y0;y<Y1;y+=3){const h=(Math.sin(y*0.29)+Math.sin(y*0.06)*1.4+2.6)|0;if(h>0){px(G,X1+2,y,h,3,'#e3e9f2');px(G,X0-h,y,h,3,'#e3e9f2')}}};
   YB.forEach(([y0,y1],j)=>XB.forEach(([x0,x1],i)=>{if(inPark(j,i))return;walk(x0,y0,x1,y1)}));
   walk(910,544,1440,946);walk(3230,544,4200,946);walk(3760,362,3850,500);
-  {const Y0=1436*S,Y1=1468*S;[Y0+18,Y0+42].forEach(y=>{px(G,0,y,W,2,'#3e4352');px(G,0,y+8,W,2,'#3e4352');px(G,0,y,W,1,'#b9bfcc');px(G,0,y+8,W,1,'#b9bfcc')})}
+  {const Y0=1436*S;[Y0+32,Y0+58].forEach(y=>{px(G,0,y,W,2,'#3e4352');px(G,0,y+8,W,2,'#3e4352');px(G,0,y,W,1,'#b9bfcc');px(G,0,y+8,W,1,'#b9bfcc')})}
   // Пушкинский бульвар (пешеходный)
   walk(0,500,LW,544);px(G,0,510*S,W,24*S,'#d6dce6');for(let x=0;x<W;x+=16)px(G,x,510*S,1,24*S,'#c2c9d6');for(let x=600;x<W;x+=1400)txt(G,'ПУШКИНСКАЯ',x,522*S,'#9aa3b4',8);
   // набережная и Дон
@@ -615,7 +616,7 @@ function buildRostov(){const S=2,LW=4200,LH=1916,W=LW*S,H=LH*S;const m=newMap('r
   const T=document.createElement('canvas');T.width=LW;T.height=LH;const tc=T.getContext('2d');tc.imageSmoothingEnabled=false;w=tc;const SG=[];tc.fillText=function(s,x,y){SG.push({s,x,y,z:parseFloat(tc.font)>=6?16:8,al:tc.textAlign,c:tc.fillStyle})};
   const sol=[],pr=[],li=[];solids=sol;props=pr;lights=li;const sp={};BM.spots=sp;
   const busy=(j,i)=>j===3||i===1||i===2;
-  YB.forEach(([y0,y1],j)=>XB.forEach(([x0,x1],i)=>{const ix0=x0+14,iy0=y0+14,ix1=x1-14,iy1=y1-14;
+  YB.forEach(([y0,y1],j)=>XB.forEach(([x0,x1],i)=>{const ix0=x0+14,iy0=top(j,i),ix1=x1-14,iy1=y1-14;
     if(inPark(j,i)&&j===9||j===3&&i===2)return;
     if(j===2&&i===10)return;
     /* северная часть парка Революции: от Горького до Пушкинской */
@@ -690,7 +691,7 @@ function buildRostov(){const S=2,LW=4200,LH=1916,W=LW*S,H=LH*S;const m=newMap('r
   // река
   m.solids.push({x:0,y:1806*S,w:2000*S-4,h:110*S},{x:2040*S+4,y:1806*S,w:W,h:110*S});
   // машины
-  m.cars=[];const lane=(y0,y1,top)=>{const Y0=y0*S,Y1=y1*S;return top?Y0+Math.round((Y1-Y0)*0.42):Y1-6};
+  m.cars=[];const lane=(y0,y1,top)=>{const Y0=y0*S,Y1=y1*S;return Y0+Math.round((Y1-Y0)*(top?0.42:0.88))};
   [[0,-1,5,50,1],[1,1,5,46,0],[2,-1,7,58,1],[2,1,7,62,0],[3,-1,3,40,1],[4,1,3,40,0],[5,-1,4,44,1],[6,1,4,42,0]].forEach(([hi,dir,n,spd,top],li2)=>{const h=HR[hi];const y=lane(h[1],h[2],top);
     n=Math.round(n*W/4560);for(let k=0;k<n;k++)m.cars.push({h:1,x:(k*W/n+li2*137)%W,y,dir,sp:spd,v:spd,c:(k+li2*2)%7})});
   [[1,1,5,54,0.3],[1,-1,5,54,0.75],[4,1,5,52,0.3],[4,-1,5,52,0.75],[8,1,5,50,0.3],[8,-1,5,50,0.75]].forEach(([vi,dir,n,spd,f],li2)=>{const v=VR[vi];const x=Math.round(v[1]*S+(v[2]-v[1])*S*f);
@@ -703,7 +704,7 @@ function buildRostov(){const S=2,LW=4200,LH=1916,W=LW*S,H=LH*S;const m=newMap('r
     F(0,1808,LW,108,'#8fbbe0');for(let i=0;i<60;i++){g.fillStyle='#b8d4ee';g.fillRect(Z((i*137)%LW),Z(1816+(i*29)%90),6,1)}F(2000,1808,40,108,'#c8c0b0');F(0,1786,LW,22,'#e8e0d0');
     const ic=(x,y,col)=>{g.fillStyle='#3a2230';g.fillRect(Z(x)-4,Z(y)-4,9,9);g.fillStyle=col;g.fillRect(Z(x)-3,Z(y)-3,7,7)};
     [['kex','#f28aa0'],['senior','#e8b840'],['astor','#7f94b0'],['junior','#e8b840'],['station','#c9b07c'],['church','#e0b030'],['market','#3f8a5a'],['duma','#e9b7b0'],['house','#d8393a']].forEach(([k,col])=>{const v=m.spots[k];if(v)ic(v.x/S,v.y/S-24,col)});
-    m.geo={inPark,XB,YB,HR,VR,S,LW,LH};m.sch=c;m.streets=HR.filter(v=>v[0]).map(([n,y0,y1])=>[n,40*S+260,(y0+y1)/2*S,0]).concat(VR.filter(v=>v[0]).map(([n,x0,x1])=>[n,(x0+x1)/2*S,1676*S,1]),[['ПУШКИНСКАЯ',40*S+260,522*S,0]])}
+    m.geo={inPark,top,XB,YB,HR,VR,S,LW,LH};m.sch=c;m.streets=HR.filter(v=>v[0]).map(([n,y0,y1])=>[n,40*S+260,(y0+y1)/2*S,0]).concat(VR.filter(v=>v[0]).map(([n,x0,x1])=>[n,(x0+x1)/2*S,1676*S,1]),[['ПУШКИНСКАЯ',40*S+260,522*S,0]])}
   m.labels=[['Кекс','kex'],['Старшая','senior'],['Астор','astor'],['ПГ','pg'],['Младшая','junior'],['Вокзал','station'],['Наш дом','house'],['Собор','church'],['Рынок','market'],['Дума','duma'],['Парк Революции','revol'],['Театр','theatre']].map(([n,k])=>[n,m.spots[k].x,m.spots[k].y-80]).concat([['Дон',600*S,1856*S]]);
 }
 function buildSochi(){const m=newMap('sochi',640,400);seed=5;
@@ -1676,7 +1677,7 @@ function tasksUI(){if(scene==='title'||MG||mapOpen||CS){tasksEl.style.display='n
   if(s&&hv)h+=`<div class="ts">Дома: расставь украшения ${st.placed.length}/6</div>`;
   if(main!==tasksMain){tasksMain=main;tasksEl.classList.remove('new');void tasksEl.offsetWidth;if(main){tasksEl.classList.add('new');tasksOpen=performance.now()+6500}}
   {const g=busy?null:target(),m=g&&scene==='world'?Math.round(Math.hypot(g.x-p.x,g.y-p.y)/90)*5:0;h=`<div class="tp"><i>★</i><span>${main||'Гуляй ♥'}</span>${m>=10?`<em>${m} м</em>`:''}</div><div class="tb">${h}</div>`}
-  tasksEl.classList.toggle('mini',performance.now()>tasksOpen);if(innerWidth>innerHeight){const w=Math.round(document.getElementById('menu').getBoundingClientRect().left-tasksEl.offsetLeft-12)+'px';if(w!==tasksW){tasksW=w;tasksEl.style.setProperty('--tw',w)}}
+  tasksEl.classList.toggle('mini',performance.now()>tasksOpen);if(innerWidth>innerHeight){const w=Math.max(210,Math.round(document.getElementById('menu').getBoundingClientRect().left-tasksEl.offsetLeft-12))+'px';if(w!==tasksW){tasksW=w;tasksEl.style.setProperty('--tw',w)}}
   if(decorDone()&&d>=0)h+=`<b>День ${d+1} · ${dayDate(d)}</b>`+DAYS[d].slice(0,3).map(id=>{const ok=(st.days[d]||{})[id];return `<div class="${ok?'ok':''}">${ok?'✓':'○'} ${actById(id).label}</div>`}).join('');
   if(!h){const n=CH[st.ch];h=n?`<b>Глава ${st.ch+1} · ${n.n}</b><div>откроется ${dayDate(n.day)}</div>`:'<b>Все главы пройдены ♥</b>'}
   h+=`<div class="ht">♥ ${st.hearts||0} · кисы ${(st.cats||[]).length}/10 · наше ${(st.our||[]).length}/${OUR.length}${litT>0?' · бежим '+Math.ceil(litT):''}</div>`;if(h!==tasksHtml){tasksHtml=h;tasksEl.innerHTML=h}tasksEl.style.display='block'}
@@ -1904,8 +1905,8 @@ function posSave(){if(scene==='title'||!st.intro)return;if(!CS&&!MG&&!busy&&!pos
 /* город раздвинулся: старую точку переносим на новый план */
 function plan2(){if(!st.plan2){const q=st.pos;if(Array.isArray(q)&&q[0]==='world'&&q[1]==='rostov'){q[2]+=(q[2]>=2150?400:0)+(q[2]>=6400?520:0);q[3]+=q[3]>=1088?432:0;if(M.id==='rostov'&&hit(q[2],q[3],solids)){const f=freeNear(q[2],q[3]);q[2]=f[0];q[3]=f[1]}}st.plan2=1}}
 function posLoad(){plan2();const q=st.pos;if(!q||!st.intro||q.length!==4||!isFinite(q[2])||!isFinite(q[3]))return;const[sc,map,x,y]=q;
-  if(sc==='room'){if(x<10||x>IW-30||hit(x,y,roomSolids()))return;scene='room';rIdx=roomAt(x)}else{if(map!==M.id||x<0||y<0||x>M.W||y>M.H||hit(x,y,solids))return}
-  p.x=x;p.y=y;bot.x=x;bot.y=y;steps.length=0;cam.x=x-VW/2;cam.y=y-VH/2}
+  if(sc==='room'){if(x<10||x>IW-30||hit(x,y,roomSolids()))return;scene='room';rIdx=roomAt(x)}else{if(map!==M.id||x<0||y<0||x>M.W||y>M.H)return;/* улицы стали шире: если старое место теперь в стене — встаём рядом */if(hit(x,y,solids)){const f=freeNear(x,y);if(hit(f[0],f[1],solids))return;q[2]=f[0];q[3]=f[1]}}
+  p.x=q[2];p.y=q[3];bot.x=p.x;bot.y=p.y;steps.length=0;cam.x=p.x-VW/2;cam.y=p.y-VH/2}
 setInterval(posSave,5000);addEventListener('pagehide',posSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)posSave()});
 /* ---------- вход: сначала иконка на экране «Домой», потом ждём 24 декабря ---------- */
 const GATE=(()=>{const T=document.getElementById('title'),g=document.getElementById('gate'),ME='nz_me',ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),inApp=ios&&(!/Safari\//.test(ua)||/Telegram|Instagram|VKAndroid|FBAN|FBAV/i.test(ua)),phone=ios||/Android/.test(ua);
@@ -1927,11 +1928,11 @@ resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
-<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=630dd7e7", "./js/core.js": "./js/core.js?v=44476e71", "./js/east.js": "./js/east.js?v=839ded50", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=825a86b8", "./js/ours.js": "./js/ours.js?v=26594866", "./js/places.js": "./js/places.js?v=7c9873ba", "./js/rides.js": "./js/rides.js?v=28081f1d", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
+<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=7ebdd3e6", "./js/core.js": "./js/core.js?v=44476e71", "./js/east.js": "./js/east.js?v=839ded50", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=825a86b8", "./js/ours.js": "./js/ours.js?v=04f752a6", "./js/places.js": "./js/places.js?v=7c9873ba", "./js/rides.js": "./js/rides.js?v=28081f1d", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
 <script type="module" src="js/main.js?v=825a86b8"></script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='b79e7d4247';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='63a9c6f516';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(fresh,60000)}
 </script>
 </body>

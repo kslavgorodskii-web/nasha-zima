@@ -65,7 +65,7 @@ export function carG(col){const g=new GB();g.cb(3.3,.6,1.45,0,.62,0,col);g.cb(3.
   [-.5,.5].forEach(a=>{g.cb(.06,.2,.28,1.66,.7,a,'#fff',{a:glow('#fff3c0')});g.cb(.06,.18,.28,-1.66,.7,a,'#fff',{a:glow('#ff3030')})});return g}
 /* ==== Ростов ==== */
 export function rostov(m){cells();const S=stage(),F=new Folds(),{XB,YB}=m.geo;
-  const In=(i,j)=>({x0:(XB[i][0]+14)*K,x1:(XB[i][1]-14)*K,z0:(YB[j][0]+14)*K,z1:(YB[j][1]-14)*K});
+  const In=(i,j)=>({x0:(XB[i][0]+14)*K,x1:(XB[i][1]-14)*K,z0:m.geo.top(j,i)*K,z1:(YB[j][1]-14)*K});
   ground(S,m,g=>{const snow=(x0,y0,x1,y1)=>{g.fillStyle='#e6ecf8';g.fillRect(x0,y0,x1-x0,y1-y0);for(let i=0;i<(x1-x0)*(y1-y0)/160;i++){g.fillStyle=i%2?'#d8e0f0':'#f4f7fd';g.fillRect(x0+R()*(x1-x0-6)|0,y0+R()*(y1-y0)|0,6,2)}};
     YB.forEach((y,j)=>XB.forEach((x,i)=>{if(m.geo.inPark(j,i)||j===2&&i>8)return;snow((x[0]+13)*2,(y[0]+13)*2,(x[1]-13)*2,(y[1]-13)*2)}));
     g.fillStyle='#a3abc2';g.fillRect(2350-70,(932-27)*2,140,54)});
@@ -73,7 +73,7 @@ export function rostov(m){cells();const S=stage(),F=new Folds(),{XB,YB}=m.geo;
   const backs=(b,zf,h,col,x0=b.x0,x1=b.x1)=>{let z=zf,zEnd=b.z0;if(zf-b.z0>.4){const D=Math.min(4.6,zf-b.z0),g=new GB();let mh=0,x=x0;while(x1-x>3){const w=Math.min(x1-x,x1-x<16?99:7+R()*5);mh=Math.max(mh,house(g,-(x+w),-x,0,D,4+R()*1.6,{shop:R()<.25?(shopN+=7)%24:null}));x+=w}const ms=g.mesh(S);ms.rotation.y=Math.PI;ms.position.z=zEnd=b.z0+D;F.add(ms,b.z0,mh);F.a[F.a.length-1].bb={min:{x:x0,y:0,z:b.z0},max:{x:x1,y:mh,z:zEnd}}}while(z>zEnd+.2){const n=Math.max(zEnd,z-5.2),hh=h-R()*1.4,g=new GB();g.box(x0,0,n,x1,hh,z,col,{s:SIDE});roofTop(g,x0,x1,hh,n,z);for(let k=0;k<(x1-x0)/9;k++)chim(g,x0+1+R()*(x1-x0-2),hh+.2,n+1+R()*3);add(g,n,hh);z=n}};
   const spc=new Set(['2,9','2,10','3,9','3,10','1,1','1,2','7,1','7,2','3,0','3,5','3,3']);
   YB.forEach((y,j)=>XB.forEach((xx,i)=>{const b=In(i,j),key=j+','+i;if(key==='3,2'||j===9&&m.geo.inPark(j,i))return;
-    {const hs=(m.fac||[]).filter(f=>f[0]>=xx[0]&&f[0]<xx[1]&&Math.abs(f[1]+f[3]-(y[1]-14))<1);if(hs.length){const D=Math.min(5,b.z1-b.z0),g=new GB();let mh=0;
+    {const hs=(m.fac||[]).filter(f=>f[0]>=xx[0]&&f[0]<xx[1]&&Math.abs(f[1]+f[3]-(y[1]-14))<1);if(hs.length){const D=Math.min(5,(b.z1-b.z0)*.55),g=new GB();let mh=0;
         hs.forEach(([x,yy,wd,FF,main],n)=>{const X0=x*K,X1=(x+wd)*K,h=4+FF*.07+(n%3)*.45,z=b.z1-(n%2)*.18,shop=(OWN.find(q=>q[1]===j&&q[0]>x&&q[0]<x+wd)||[])[2]??(main||(n+i+j)%3===0?(shopN+=5)%24:null);mh=Math.max(mh,house(g,X0,X1,b.z1-D,z,h,{shop}))});
         add(g,b.z1-D,mh);const part=spc.has(key);backs(b,b.z1-D,5.4+R()*1.6,COLS[(i+j*3)%9],part?hs[0][0]*K:b.x0,part?Math.max(...hs.map(q=>q[0]+q[2]))*K:b.x1)}}
     if(key==='1,1'){ // по карте: Астор и Кекс западнее Будённовского, старшая гимназия восточнее
@@ -95,7 +95,7 @@ export function rostov(m){cells();const S=stage(),F=new Folds(),{XB,YB}=m.geo;
       g.box(cx-9,0,z-9,cx+9,6,z,wh,{f});roofTop(g,cx-9,cx+9,6,z-9,z);g.box(cx-9,5.5,z,cx+9,5.8,z+.2,'#e0d4c0');g.cyl(2.7,2.7,3.6,cx,6.1,z-4.5,wh,14);for(let k=0;k<8;k++){const a=k/8*6.283;g.cb(.5,1.7,.5,cx+Math.cos(a)*2.55,7.9,z-4.5+Math.sin(a)*2.55,'#fff',{a:glow('#ffd98a')})}
       dome(g,cx,9.6,z-4.5,3.4,5.4,'#f0b828');cross(g,cx,14.6,z-4.5,1.5);[[-6,-1.9],[6,-1.9],[-6,-7.2],[6,-7.2]].forEach(([dx,dz])=>{g.cyl(1.25,1.25,1.9,cx+dx,6.1,z+dz,wh,10);dome(g,cx+dx,7.9,z+dz,1.65,2.9,'#f0b828');cross(g,cx+dx,10.6,z+dz,.9)});
       door(g,cx,z,2.3,3.2,'#8a5a30');add(g,z-9,9);
-      const mx1=b.x1/K-188,iy0=YB[7][0]+14,st2=new GB(),far=new GB(),sc=['#d8393a','#3f8a5a','#3f6a9a','#c97a2a'];for(let x=XB[2][0]+18,q=0;x<mx1-40;x+=50,q++)[iy0+10,iy0+76].forEach((y2,r)=>{const g2=r?st2:far,X=(x+19)*K,Z=(y2+20)*K;g2.cb(3.8,.9,1.5,X,.45,Z,'#8a5a3c');g2.cb(3.6,.1,1.3,X,.95,Z,'#f2e6cc');for(let k=0;k<14;k++)g2.ball(.15,X-1.5+(k%7)*.5,1.08,Z-.25+(k/7|0)*.5,['#e05a3a','#ffd36b','#7be0a0','#f28aa0'][(k+q)%4],{seg:6,seg2:5});[-1.8,1.8].forEach(d=>g2.cb(.1,2.5,.1,X+d,1.25,Z+.6,'#5a3a28'));awn(g2,X-2,X+2,2.75,Z-.7,sc[q%4],1.7,8);g2.box(X-2,2.75,Z-1.1,X+2,2.87,Z-.6,SNOWC)});
+      const mx1=b.x1/K-188,iy0=m.geo.top(7,2),st2=new GB(),far=new GB(),sc=['#d8393a','#3f8a5a','#3f6a9a','#c97a2a'];for(let x=XB[2][0]+18,q=0;x<mx1-40;x+=50,q++)[iy0+10,iy0+76].forEach((y2,r)=>{const g2=r?st2:far,X=(x+19)*K,Z=(y2+20)*K;g2.cb(3.8,.9,1.5,X,.45,Z,'#8a5a3c');g2.cb(3.6,.1,1.3,X,.95,Z,'#f2e6cc');for(let k=0;k<14;k++)g2.ball(.15,X-1.5+(k%7)*.5,1.08,Z-.25+(k/7|0)*.5,['#e05a3a','#ffd36b','#7be0a0','#f28aa0'][(k+q)%4],{seg:6,seg2:5});[-1.8,1.8].forEach(d=>g2.cb(.1,2.5,.1,X+d,1.25,Z+.6,'#5a3a28'));awn(g2,X-2,X+2,2.75,Z-.7,sc[q%4],1.7,8);g2.box(X-2,2.75,Z-1.1,X+2,2.87,Z-.6,SNOWC)});
       add(far,iy0*K+1,3);add(st2,(iy0+76)*K+1,3)}
     if(key==='3,5'){ // наш дом
       const cx=(HX+170)/U,z=(HY+278)/U,w=6.2,g=new GB(),lg='#b9764a';const f=cell(300,110,(q,e)=>{q.fillStyle=e?'#000':'#c98a58';q.fillRect(0,0,300,110);if(!e)for(let y2=0;y2<110;y2+=11){q.fillStyle='#a86c40';q.fillRect(0,y2,300,2);q.fillStyle='#dba070';q.fillRect(0,y2+3,300,2)}[34,206].forEach(x=>{if(!e){q.fillStyle='#fff6ea';q.fillRect(x-5,25,70,54)}q.fillStyle=e?'#e0a850':'#ffdf94';q.fillRect(x,30,60,44);q.fillStyle=e?'#000':'#fff6ea';q.fillRect(x+28,30,4,44);q.fillRect(x,48,60,4);if(!e){q.fillStyle='#d8394a';q.fillRect(x-5,79,70,6)}})});

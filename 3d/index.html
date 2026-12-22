@@ -132,6 +132,10 @@ body.tch #act i{background:var(--rose);border:3px solid rgba(255,255,255,.85);bo
 #bubble{border:0;border-radius:14px;padding:10px 14px;box-shadow:var(--sh)}#bubble:after{border-top-color:#fffaf0}
 #choice:not(.kex) .q{background:rgba(30,22,50,.86);border:1.5px solid var(--ln);border-radius:16px}#choice:not(.kex) button,#title button,#card button,#chl button{background:var(--rose);border:1.5px solid rgba(255,255,255,.6);border-radius:16px;box-shadow:0 5px 14px rgba(120,20,60,.35);transition:transform .12s}#choice:not(.kex) button[data-i="-1"]{background:rgba(58,46,84,.9)!important}
 #title button{border-radius:26px;padding:17px 32px}#chl .gf button:disabled{background:#d9c8c4;box-shadow:none;border-color:transparent}
+#card .cl{display:none;flex-direction:column;gap:8px;align-items:center;margin:0 0 14px}#card .cl small{font-size:8px;line-height:1.7;color:#b23a48}#card .cl span{display:flex;gap:8px;max-width:100%}#card .cl input{font:16px -apple-system,sans-serif;min-width:0;width:190px;border:2px solid #e9b8c4;border-radius:12px;padding:8px 10px;background:#fff;color:#3a2230;user-select:text;-webkit-user-select:text;touch-action:auto}#card .cl button{font-size:9px;padding:8px 12px}
+/* открытка с фото: фото слева, слова справа */
+#card .cb.ph .cp{display:block;border:0;border-radius:14px;box-shadow:0 6px 18px rgba(60,20,40,.35)}
+@media(min-aspect-ratio:1/1){#card .cb.ph{width:min(90vw,860px);display:grid;grid-template-columns:auto minmax(200px,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:20px;align-items:center;justify-items:center;padding:16px 20px}#card .cb.ph .cp{grid-column:1;grid-row:1/6;max-height:80vh;max-width:min(50vw,500px);margin:0}#card .cb.ph .ct{grid-column:2;grid-row:1;align-self:end}#card .cb.ph .cx{grid-column:2;grid-row:2}#card .cb.ph .cf{grid-column:2;grid-row:3;justify-self:end}#card .cb.ph #cardok{grid-column:2;grid-row:4}}
 #card .cb,#chl .cb{border:0;border-radius:22px;box-shadow:0 16px 44px rgba(8,4,20,.5)}
 #mapb button{padding:13px 17px}#mapb #mcl{background:var(--rose);border-color:rgba(255,255,255,.55)}#mapb #mz,#mapb #mp{background:linear-gradient(160deg,#ffe07a,#ffbf3a);color:#4a2f10;min-width:48px;font-size:15px;padding:10px 0}
 #paint .pbox{border:0;border-radius:22px}#paint .pal i{border-width:2px;border-radius:50%}#paint .pbt button{border:0;border-radius:16px;background:var(--rose);color:#fff}
@@ -173,7 +177,7 @@ body.ttl canvas{visibility:hidden!important}html:has(body.ttl),body.ttl{backgrou
 <div id="hint" class="ui"></div>
 <div id="goal" class="ui"></div>
 <div id="tasks" class="ui"></div><canvas id="mm" width="208" height="208"></canvas>
-<div id="card"><div class="cb"><div class="ct"></div><div class="cx"></div><img class="cp" alt=""><div class="cf">— твой Кирюш</div><button id="cardok">Сохранить ♥</button></div></div>
+<div id="card"><div class="cb"><div class="ct"></div><div class="cx"></div><img class="cp" alt=""><div class="cf">— твой Кирюш</div><div class="cl"><small></small><span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="секретное слово"><button type="button">Открыть</button></span></div><button id="cardok">Сохранить ♥</button></div></div>
 <div id="dlg" class="ui"><div class="nm">Кирюш</div><div class="tx"></div><div class="nx"></div></div>
 <div id="joy"><svg viewBox="0 0 124 124" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M55 16l7-7 7 7M55 108l7 7 7-7M16 55l-7 7 7 7M108 55l7 7-7 7"/></svg><div id="knob"><svg viewBox="0 0 24 24" fill="#e2486f"><path d="M12 20.5C5.5 15.6 3 12.4 3 8.9 3 6.2 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.600 4 16.300 4 18.900 4 21 6.200 21 8.900c0 3.500-2.500 6.700-9 11.600z"/></svg></div></div><div id="pads"></div><div id="rot"><i></i><div id="rotT"></div><button id="rotB">Играть так</button></div>
 <button id="act"></button><button id="mgx">Хватит</button><div id="mapb"><button id="mz" aria-label="Дальше">−</button><button id="mp" aria-label="Ближе">+</button><button id="mcl">Закрыть</button></div>
@@ -740,7 +744,16 @@ function icon(c,id,x,y){x|=0;y|=0;const r=(a,bq,cc,d,e)=>px(c,x+a,y+bq,cc,d,e);
   if(id==='stocking'){r(5,1,6,3,'#f4f8ff');r(5,4,6,7,'#d8393a');r(3,10,8,4,'#d8393a');r(3,13,4,1,'#a82a2e');r(6,6,2,2,'#f4f8ff')}
   if(id==='photo'){r(2,2,12,12,'#8a5a3c');r(4,4,8,8,'#f7e6d6');r(5,6,2,2,'#e05a6a');r(8,6,2,2,'#e05a6a');r(5,7,5,2,'#e05a6a');r(6,9,3,1,'#e05a6a');r(7,10,1,1,'#e05a6a')}
   if(id==='gifts'){r(1,6,9,8,'#d8393a');r(5,6,1,8,'#ffd36b');r(1,9,9,1,'#ffd36b');r(9,9,6,5,'#7fb2ff');r(11,9,1,5,'#f4f8ff');r(4,4,3,2,'#ffd36b')}}
-const FRAME=new Image();FRAME.src='photos/frame.jpg';
+const FRAME=new Image();
+/* фотки зашифрованы (3d/photos.mjs) и открываются по секретному слову; ключ запоминается на этом устройстве */
+const PH=(()=>{let key=null,list=null;const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),get=async n=>{const r=await fetch('p/'+n+'.bin');if(!r.ok)throw new Error('нет '+n);return new Uint8Array(await r.arrayBuffer())};
+  const open=async(k,b)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28)));
+  const url=async n=>URL.createObjectURL(new Blob([await open(key,await get(n))],{type:'image/jpeg'}));
+  const frame=async()=>{if(list.includes('frame'))FRAME.src=await url('frame')};
+  const ready=(async()=>{try{const r=await fetch('p/list.json',{cache:'no-cache'});list=r.ok?await r.json():[];const s=localStorage.getItem('nz_key');if(s&&list.length){const k=await crypto.subtle.importKey('raw',un(s),'AES-GCM',true,['decrypt']);try{await open(k,await get('ok'));key=k;await frame()}catch(e){if(e.name==='OperationError')localStorage.removeItem('nz_key')}}}catch(e){list=list||[]}})();
+  const enter=async w=>{const b=await get('ok'),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(w.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'')),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},base,{name:'AES-GCM',length:256},true,['decrypt']);
+    try{await open(k,b)}catch(e){return false}key=k;localStorage.setItem('nz_key',btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw',k)))));frame().catch(()=>{});return true};
+  return{ready,url,enter,has:n=>!!list&&list.includes(String(n)),get on(){return!!key}}})();
 const ICON={};ITEMS.forEach(it=>ICON[it.id]=mkCanvas(16,16,c=>icon(c,it.id,0,0)));
 function icon2(c,id){const r=(a,bq,cc,d,e)=>px(c,a,bq,cc,d,e);
   if(id==='pen'){for(let i=0;i<11;i++)r(3+i,12-i,2,2,i<2?'#2b2f3a':'#3f6a9a');r(13,1,2,2,'#d8393a')}
@@ -1648,7 +1661,7 @@ const DAYS=[
  ['stove','table','cat','11 лет в одной гимназии, в параллельных классах. 11 лет я ходил мимо самой красивой девочки. Больше мимо не прохожу'],
  ['plant','lights','fridge','Знаю, ты не любишь Новый год. Пусть он будет просто нашим вечером: гирлянда, музыка и я рядом, хоть и через экран'],
  ['fire','music','sofa','С Новым годом, моя родная. Прости, что я опять уехал. В этом году я любил тебя бесконечно сильно, в следующем буду ещё сильнее'],
- ['bed','cat','stove','Первое января. Отоспись, обними котика, сделай какао. Ты у меня самая лучшая, слышишь?'],
+ ['bed','cat','stove','Первое января. Отоспись, обними Кимико, сделай какао. Ты у меня самая лучшая, слышишь?'],
  ['wash','bath','music','Мы написали друг другу 326 213 сообщений. «Люблю» там почти 11 400 раз. И мне всё равно мало'],
  ['sink','table','plant','Половина пути позади. Держись, кись, я уже скоро. Ути моя умничка, ты так хорошо держишься'],
  ['fridge','lights','sofa','Помнишь, как ты ехала на поезде на игру ради гранта? Ты была такая смелая. Я горжусь тобой каждый день'],
@@ -1681,7 +1694,13 @@ function tasksUI(){if(scene==='title'||MG||mapOpen||CS){tasksEl.style.display='n
   if(decorDone()&&d>=0)h+=`<b>День ${d+1} · ${dayDate(d)}</b>`+DAYS[d].slice(0,3).map(id=>{const ok=(st.days[d]||{})[id];return `<div class="${ok?'ok':''}">${ok?'✓':'○'} ${actById(id).label}</div>`}).join('');
   if(!h){const n=CH[st.ch];h=n?`<b>Глава ${st.ch+1} · ${n.n}</b><div>откроется ${dayDate(n.day)}</div>`:'<b>Все главы пройдены ♥</b>'}
   h+=`<div class="ht">♥ ${st.hearts||0} · кисы ${(st.cats||[]).length}/10 · наше ${(st.our||[]).length}/${OUR.length}${litT>0?' · бежим '+Math.ceil(litT):''}</div>`;if(h!==tasksHtml){tasksHtml=h;tasksEl.innerHTML=h}tasksEl.style.display='block'}
-function openCard(i){cardOpen=true;{const im=cardEl.querySelector('.cp');im.style.display='none';im.onload=()=>im.style.display='block';im.onerror=()=>im.style.display='none';im.src='photos/'+(i+1)+'.jpg'}cardEl.querySelector('.ct').textContent=`Открытка · день ${i+1}`;cardEl.querySelector('.cx').textContent=DAYS[i][3];cardEl.style.display='flex';
+/* фото на открытке: если слово ещё не вводили — под текстом маленький замочек */
+let cardN=0;const cardIm=cardEl.querySelector('.cp'),cardL=cardEl.querySelector('.cl'),cardW=cardL.querySelector('input'),cardB=cardL.querySelector('button'),cardM=cardL.querySelector('small');
+function cardPhoto(n){cardN=n;const cb=cardEl.querySelector('.cb');cb.classList.remove('ph');cardL.style.display='none';if(cardIm.src.startsWith('blob:'))URL.revokeObjectURL(cardIm.src);cardIm.removeAttribute('src');
+  PH.ready.then(async()=>{if(cardN!==n||!PH.has(n))return;if(!PH.on){cardM.textContent='Тут спрятано фото. Секретное слово спроси у Кирюша ♥';cardL.style.display='flex';return}try{const u=await PH.url(n);if(cardN!==n)return;cardIm.onload=()=>{cb.classList.toggle('port',cardIm.naturalHeight>cardIm.naturalWidth);cb.classList.add('ph')};cardIm.src=u}catch(e){}})}
+async function cardTry(){if(!cardW.value.trim()||cardB.disabled)return;cardB.disabled=true;cardM.textContent='Секунду…';let ok=false,net=false;try{ok=await PH.enter(cardW.value)}catch(e){net=true}cardB.disabled=false;if(ok){cardW.value='';cardW.blur();cardPhoto(cardN)}else cardM.textContent=net?'Нет интернета. Попробуй чуть позже':'Не то слово. Попробуй ещё раз ♥'}
+cardB.onclick=e=>{e.stopPropagation();cardTry()};['keydown','keyup','keypress'].forEach(k=>cardW.addEventListener(k,e=>{e.stopPropagation();if(k==='keydown'&&e.key==='Enter')cardTry()}));
+function openCard(i){cardOpen=true;cardPhoto(i+1);cardEl.querySelector('.ct').textContent=`Открытка · день ${i+1}`;cardEl.querySelector('.cx').textContent=DAYS[i][3];cardEl.style.display='flex';
   for(let k=0;k<12;k++)spawn('heart',p.x,p.y-30)}
 document.getElementById('cardok').onclick=e=>{e.stopPropagation();cardOpen=false;cardEl.style.display='none';
   const d=curDay();if(d>=0)say(`Новые дела: день ${d+1}`,3)}
@@ -1928,11 +1947,11 @@ resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
-<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=8467ecc7", "./js/core.js": "./js/core.js?v=44476e71", "./js/east.js": "./js/east.js?v=839ded50", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=ae710245", "./js/ours.js": "./js/ours.js?v=04f752a6", "./js/places.js": "./js/places.js?v=7c9873ba", "./js/rides.js": "./js/rides.js?v=28081f1d", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
+<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=8467ecc7", "./js/core.js": "./js/core.js?v=44476e71", "./js/east.js": "./js/east.js?v=839ded50", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=ae710245", "./js/ours.js": "./js/ours.js?v=04f752a6", "./js/places.js": "./js/places.js?v=c61f069a", "./js/rides.js": "./js/rides.js?v=28081f1d", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
 <script type="module" src="js/main.js?v=ae710245"></script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='7a00d79ac8';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='3fa52f6fc8';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(fresh,60000)}
 </script>
 </body>

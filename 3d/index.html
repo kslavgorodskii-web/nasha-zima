@@ -1941,8 +1941,8 @@ const GATE=(()=>{const T=document.getElementById('title'),g=document.getElementB
     if(s==='wait'){const q=Math.max(0,Math.ceil((DAY0.getTime()-Date.now())/1000));[q/86400|0,(q/3600|0)%24,(q/60|0)%60,q%60].forEach((v,i)=>{g.querySelectorAll('.cd span')[i].textContent=v})}
     if(!s){clearInterval(timer);timer=0}return s}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(timer)tick()});
-  // вход для проверки: семь быстрых касаний по названию
-  let n=0,lt=0;{const h=T.querySelector('h1');h.style.pointerEvents='auto';h.style.cursor='pointer';h.style.touchAction='manipulation';h.style.padding='14px 20px'}T.querySelector('h1').addEventListener('pointerup',()=>{const z=Date.now();n=z-lt<1200?n+1:1;lt=z;if(n>=7){n=0;localStorage.setItem(ME,1);tick()}});
+  // секретный вход: семь быстрых касаний по названию открывают игру раньше срока, ещё семь — закрывают обратно
+  let n=0,lt=0;{const h=T.querySelector('h1');h.style.pointerEvents='auto';h.style.cursor='pointer';h.style.touchAction='manipulation';h.style.padding='14px 20px'}T.querySelector('h1').addEventListener('pointerup',()=>{const z=Date.now();n=z-lt<1200?n+1:1;lt=z;if(n>=7){n=0;if(localStorage.getItem(ME))localStorage.removeItem(ME);else localStorage.setItem(ME,1);if(!timer)timer=setInterval(tick,1000);tick()}});
   timer=setInterval(tick,1000);tick();return{state,tick}})();
 let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop)}
@@ -1954,7 +1954,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventLis
 <script type="module" src="js/main.js?v=ae710245"></script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='5a32ae3fe6';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='ae5155e8bb';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(fresh,60000)}
 </script>
 </body>

@@ -1941,8 +1941,8 @@ const GATE=(()=>{const T=document.getElementById('title'),g=document.getElementB
     if(s==='wait'){const q=Math.max(0,Math.ceil((DAY0.getTime()-Date.now())/1000));[q/86400|0,(q/3600|0)%24,(q/60|0)%60,q%60].forEach((v,i)=>{g.querySelectorAll('.cd span')[i].textContent=v})}
     if(!s){clearInterval(timer);timer=0}return s}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(timer)tick()});
-  // вход для проверки: семь быстрых касаний по названию
-  let n=0,lt=0;{const h=T.querySelector('h1');h.style.pointerEvents='auto';h.style.cursor='pointer';h.style.touchAction='manipulation';h.style.padding='14px 20px'}T.querySelector('h1').addEventListener('pointerup',()=>{const z=Date.now();n=z-lt<1200?n+1:1;lt=z;if(n>=7){n=0;localStorage.setItem(ME,1);tick()}});
+  // секретный вход: семь быстрых касаний по названию открывают игру раньше срока, ещё семь — закрывают обратно
+  let n=0,lt=0;{const h=T.querySelector('h1');h.style.pointerEvents='auto';h.style.cursor='pointer';h.style.touchAction='manipulation';h.style.padding='14px 20px'}T.querySelector('h1').addEventListener('pointerup',()=>{const z=Date.now();n=z-lt<1200?n+1:1;lt=z;if(n>=7){n=0;if(localStorage.getItem(ME))localStorage.removeItem(ME);else localStorage.setItem(ME,1);if(!timer)timer=setInterval(tick,1000);tick()}});
   timer=setInterval(tick,1000);tick();return{state,tick}})();
 let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop)}

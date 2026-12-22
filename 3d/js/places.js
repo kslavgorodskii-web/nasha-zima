@@ -1,5 +1,5 @@
 // Сочи и наш дом
-import {T,U,gl,camera,GB,PLAIN,glow,sign,cell,SNOWC,MAT,her,him,stage,aimSun,atlasDone,canvasTex,softTex,glowTex,person} from './core.js';
+import {T,U,gl,camera,GB,PLAIN,glow,sign,cell,SNOWC,MAT,her,him,stage,aimSun,atlasDone,canvasTex,softTex,glowTex,person,water} from './core.js';
 import {facCell,cells,roofTop,awn,door,inst,lampG,benchG,halos,Lamps,Folds,ground} from './city.js';
 export function trainCar(loco){const g=new GB(),L=loco?6.2:7.4;g.box(-L/2,.7,-1.15,L/2,3.3,1.15,loco?'#c8323a':'#d6dbe4');g.box(-L/2,1.5,-1.18,L/2,1.8,1.18,loco?'#ffffff':'#c8323a');g.box(-L/2+.1,3.3,-1.05,L/2-.1,3.55,1.05,'#7a808c');
   if(loco){g.box(L/2,.7,-1.1,L/2+.5,2.2,1.1,'#c8323a');g.box(L/2-.02,2.3,-1,L/2+.06,3.1,1,'#9fd0ff');[-.7,.7].forEach(z=>g.box(L/2+.48,1.1,z-.16,L/2+.56,1.4,z+.16,'#fff',{a:glow('#fff3c0')}));for(let i=0;i<3;i++)[-1,1].forEach(s=>g.box(-2.4+i*1.4,2.2,s>0?1.14:-1.19,-1.5+i*1.4,2.9,s>0?1.19:-1.14,'#2c3764'))}
@@ -8,10 +8,10 @@ export function trainCar(loco){const g=new GB(),L=loco?6.2:7.4;g.box(-L/2,.7,-1.
 export function palmG(){const g=new GB();for(let i=0;i<8;i++)g.cyl(.2-i*.008,.17-i*.008,.48,Math.sin(i*.35)*.16,i*.45,0,i%2?'#8a6a48':'#74563a',7);for(let i=0;i<8;i++){const a=i/8*6.283,c=i%2?'#3f8a4a':'#4f9e58';for(let q=0;q<4;q++){const r=.35+q*.52,y=3.85+.25-Math.pow(q-.6,2)*.17;g.geo(new T.BoxGeometry(.6,.07,.42-q*.07),.1+Math.cos(a)*r,y,Math.sin(a)*r,c,{r:[0,-a,-.15-q*.22]})}}[0,2,4].forEach(a=>g.ball(.15,.1+Math.cos(a)*.24,3.7,Math.sin(a)*.24,'#7a4a2a',{seg:6,seg2:5}));return g}
 function sochi(m){cells();const S=stage({sky:'#4a4a86',fog:'#8a6c96',near:30,far:90,h1:'#ffc9b8',h2:'#4a5a78',hi:1.35,sun:'#ffd0a0',si:1.5,dir:[-12,13,12]}),F=new Folds();
   const big=new T.Mesh(new T.PlaneGeometry(220,120),new T.MeshStandardMaterial({color:'#6f9a5c',roughness:1}));big.rotation.x=-Math.PI/2;big.position.set(17,-.03,-44);big.receiveShadow=true;S.add(big);
-  ground(S,m,g=>{for(let i=0;i<3;i++);g.fillStyle='#7cae6a';g.fillRect(160,8,320,170);g.fillRect(576,206,44,50);for(let i=0;i<700;i++){g.fillStyle=i%2?'#6a9e5a':'#8cbe78';g.fillRect(160+(i*97)%318,8+(i*53)%168,2,2)}});
+  ground(S,m,g=>{for(let i=0;i<3;i++);g.fillStyle='#7cae6a';g.fillRect(160,8,320,170);g.fillRect(576,206,44,50);for(let i=0;i<700;i++){g.fillStyle=i%2?'#6a9e5a':'#8cbe78';g.fillRect(160+(i*97)%318,8+(i*53)%168,2,2)}},16.75);
   const ext=new GB();[[-60,0],[m.W/U,m.W/U+60]].forEach(([a,c])=>{ext.box(a,-.05,196/U,c,0,262/U,'#dccaa4');ext.box(a,-.05,262/U,c,0,300/U,'#bdb3a3')});ext.mesh(S,{cast:0});
   // море
-  const sg=new T.PlaneGeometry(220,70,90,30);sg.rotateX(-Math.PI/2);const sea=new T.Mesh(sg,new T.MeshStandardMaterial({color:'#3a7ab8',roughness:.22,metalness:.25,flatShading:true}));sea.position.set(17,-.05,16.8+35);sea.receiveShadow=true;S.add(sea);const base=sg.attributes.position.array.slice();
+  const sg=new T.PlaneGeometry(220,70,90,30);sg.rotateX(-Math.PI/2);const sea=new T.Mesh(sg,water('#2f6ea8'));sea.position.set(17,-.05,16.8+35);sea.receiveShadow=true;S.add(sea);const base=sg.attributes.position.array.slice();
   const foam=new T.Mesh(new T.PlaneGeometry(220,.5),new T.MeshBasicMaterial({color:'#f4fbff',transparent:true,opacity:.75}));foam.rotation.x=-Math.PI/2;foam.position.set(17,.05,16.8);S.add(foam);
   const sun=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:'#ffb070',fog:false,depthWrite:false,blending:T.AdditiveBlending}));sun.scale.setScalar(34);sun.position.set(26,5,86);S.add(sun);const disk=new T.Mesh(new T.CircleGeometry(4,24),new T.MeshBasicMaterial({color:'#ffd9a0',fog:false}));disk.position.set(26,4,85);disk.rotation.y=Math.PI;S.add(disk);
   // горы

@@ -733,7 +733,7 @@ function buildSochi(){const m=newMap('sochi',640,400);seed=5;
   m.spots={arrive:{x:40,y:232},bench:{x:330,y:270},hotel:{x:320,y:176},kiosk:{x:597,y:256}};
   m.labels=[['Отель',320,100],['Море',320,350],['Киоск',597,240]];
 }
-function buildWorld(){buildSochi();buildRostov();OUR.forEach(o=>{MAPS.rostov.spots['o_'+o.id]={x:o.x,y:o.y};if(o.s)MAPS.rostov.solids.push({x:(o.ox??o.x)-o.s,y:(o.oy??o.y)-12,w:o.s*2,h:10})});useMap(st.map==='sochi'?'sochi':'rostov')}
+function buildWorld(){buildSochi();buildRostov();OUR.forEach(o=>{MAPS.rostov.spots['o_'+o.id]={x:o.x,y:o.y};if(o.s)MAPS.rostov.solids.push({x:(o.ox??o.x)-o.s,y:(o.oy??o.y)-12,w:o.s*2,h:10})});/* лавка твёрдая ровно там, где нарисована: в сиденье и спинку не войти */for(const k in MAPS){const m=MAPS[k];m.props.forEach(q=>{if(q.img!==BENCH)return;const r=m.solids.find(r=>r.w===28&&r.h===8&&Math.abs(r.x+14-q.x)<2&&Math.abs(r.y+8-q.y)<4);if(r)Object.assign(r,{x:q.x-20,y:q.y-10,w:40,h:14})})}useMap(st.map==='sochi'?'sochi':'rostov')}
 
 
 /* ---------- украшения ---------- */
@@ -1968,11 +1968,11 @@ resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
-<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=8467ecc7", "./js/core.js": "./js/core.js?v=44476e71", "./js/east.js": "./js/east.js?v=839ded50", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/main.js": "./js/main.js?v=ae710245", "./js/ours.js": "./js/ours.js?v=04f752a6", "./js/places.js": "./js/places.js?v=c61f069a", "./js/rides.js": "./js/rides.js?v=28081f1d", "./js/scenes.js": "./js/scenes.js?v=785c677f", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
-<script type="module" src="js/main.js?v=ae710245"></script>
+<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=57e1a654", "./js/core.js": "./js/core.js?v=70e05ba6", "./js/east.js": "./js/east.js?v=7f9216bd", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=e639f976", "./js/look.js": "./js/look.js?v=4e3fd982", "./js/main.js": "./js/main.js?v=385705e3", "./js/ours.js": "./js/ours.js?v=04f752a6", "./js/places.js": "./js/places.js?v=8aacdc03", "./js/rides.js": "./js/rides.js?v=709aac1d", "./js/scenes.js": "./js/scenes.js?v=86f80b6c", "./js/story.js": "./js/story.js?v=a3c076ab"}}</script>
+<script type="module" src="js/main.js?v=385705e3"></script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='0773e03be0';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='3df787f600';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(fresh,60000)}
 </script>
 </body>

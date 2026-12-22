@@ -1,5 +1,5 @@
 // Мультики и мини-игры в 3D. Правила игр — в index.html, здесь только картинка
-import {T,U,gl,camera,GB,PLAIN,glow,sign,SNOWC,MAT,her,him,stage,aimSun,atlasDone,canvasTex,Hearts,Snow,person,solid} from './core.js';
+import {T,water,U,gl,camera,GB,PLAIN,glow,sign,SNOWC,MAT,her,him,stage,aimSun,atlasDone,canvasTex,Hearts,Snow,person,solid} from './core.js';
 import {facCell,COLS,roofTop,awn,carG,pineG,lampG,halos,cells} from './city.js';
 import {trainCar,palmG} from './places.js';
 import {story} from './story.js';
@@ -8,7 +8,7 @@ export function install(a){const{W,enter,beginFrame,lens,now,por,drawWorld,getWo
   const houseG=(i,w=7)=>{cells();const g=new GB();house(g,-w/2,w/2,-4,0,5.4+i*37%3*.7,{shop:i*5,st:i%6});return g};
   /* ---- поезд ---- */
   let TR=null;function train(o,tm){const dt=beginFrame(),tt=now();if(!TR){const S=stage({near:30,far:95}),g=new T.Mesh(new T.PlaneGeometry(260,160),new T.MeshStandardMaterial({color:'#fff',roughness:1}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;S.add(g);
-      const sea=new T.Mesh(new T.PlaneGeometry(260,90),new T.MeshStandardMaterial({color:'#3f86c4',roughness:.25,metalness:.2}));sea.rotation.x=-Math.PI/2;S.add(sea);const rail=new GB();[-.75,.75].forEach(z=>rail.box(-60,.02,z-.06,60,.16,z+.06,'#9aa0ac'));rail.box(-60,-.02,-1.6,60,.03,1.6,'#6a6470');rail.mesh(S);
+      const sea=new T.Mesh(new T.PlaneGeometry(260,90),water('#3f86c4'));sea.rotation.x=-Math.PI/2;S.add(sea);const rail=new GB();[-.75,.75].forEach(z=>rail.box(-60,.02,z-.06,60,.16,z+.06,'#9aa0ac'));rail.box(-60,-.02,-1.6,60,.03,1.6,'#6a6470');rail.mesh(S);
       const sl=[];const sg=new GB();for(let i=0;i<70;i++)sg.box(-70+i*2,.03,-1.2,-69.4+i*2,.08,1.2,'#5a4030');const sm=sg.mesh(S);const cars=[trainCar(1),trainCar(0),trainCar(0),trainCar(0)].map((q,i)=>{const m=q.mesh(S);m.position.x=i?3.6-i*7.7+3.1:6.6;return m});
       const pg=pineG().build(),pl=palmG().build(),it=[];for(let i=0;i<46;i++){const z=i%5===0?5+i%7:-5-(i*37%26),q=new T.Group(),x=-64+i*2.8;const p1=new T.Mesh(pg,MAT),p2=new T.Mesh(pl,MAT);p1.castShadow=p2.castShadow=true;q.add(p1,p2);q.position.set(x,0,z);q.scale.setScalar(z>0?.42+(i%3)*.08:1.1+(i%4)*.22);S.add(q);it.push({q,p1,p2,z})}
       const hg=new GB();for(let i=0;i<16;i++){const h=8+(i*31%9);hg.geo(new T.ConeGeometry(h*1.4,h,7),-100+i*14,h/2-2,-52-(i%3)*6,'#ffffff',{r:[0,i,0]})}const hm=hg.mesh(S,{cast:0,mat:new T.MeshStandardMaterial({color:'#8fa4c8',roughness:1})});const sn=new Snow(S,900);const lamp=new T.PointLight('#fff0c0',30,20,1.5);lamp.position.set(12,2,0);S.add(lamp);TR={S,g,sea,sm,cars,it,hm,sn,lamp};atlasDone()}

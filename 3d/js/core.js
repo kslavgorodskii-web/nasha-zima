@@ -4,10 +4,16 @@ import {phone,post,env,sky,water} from './look.js';
 export {T,sky,water};
 export const U=18;                       // игровых пикселей в одной единице 3D
 export const SNOWC='#eef3ff';
-export const gl=new T.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,powerPreference:'high-performance'});
-gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.08;export const Q=post(gl);
+export const gl=new T.WebGLRenderer({canvas:document.getElementById('gl'),antialias:false,powerPreference:'high-performance'});
+gl.debug.checkShaderErrors=false;
+/* на телефоне край тени сглаживаем четырьмя пробами вместо двадцати пяти */
+if(phone){const k='shadowmap_pars_fragment',s=T.ShaderChunk[k],a=s.indexOf('#if defined( SHADOWMAP_TYPE_PCF )'),z=s.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )');if(a<0||z<0)throw new Error('тени');T.ShaderChunk[k]=s.slice(0,a)+`#if defined( SHADOWMAP_TYPE_PCF )
+vec2 q_=shadowCoord.xy*shadowMapSize-.5,f_=fract(q_);vec2 u_=(floor(q_)+.5)/shadowMapSize,e_=1./shadowMapSize;
+shadow=mix(mix(texture2DCompare(shadowMap,u_,shadowCoord.z),texture2DCompare(shadowMap,u_+vec2(e_.x,0.),shadowCoord.z),f_.x),mix(texture2DCompare(shadowMap,u_+vec2(0.,e_.y),shadowCoord.z),texture2DCompare(shadowMap,u_+e_,shadowCoord.z),f_.x),f_.y);
+`+s.slice(z)}
+gl.shadowMap.enabled=true;gl.shadowMap.type=phone?T.PCFShadowMap:T.PCFSoftShadowMap;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.08;export const Q=post(gl);
 export const camera=new T.PerspectiveCamera(42,1,.1,140);
-let sd=5;export const R=()=>(sd=sd*16807%2147483647)/2147483647;export const reseed=n=>{sd=n};
+let sd=5;export const R=()=>(sd=sd*16807%2147483647)/2147483647;export const reseed=n=>{sd=n};export const keepSeed=f=>{const q=sd;f();sd=q};
 /* ---- атлас: один материал на весь мир ---- */
 const AS=2048,AH=4096,ac=document.createElement('canvas'),ec=document.createElement('canvas');ac.width=ec.width=AS;ac.height=ec.height=AH;
 const ag=ac.getContext('2d'),eg=ec.getContext('2d');ag.fillStyle='#fff';ag.fillRect(0,0,AS,AH);eg.fillStyle='#000';eg.fillRect(0,0,AS,AH);
@@ -35,7 +41,7 @@ export class GB{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[]}
   quad(a,b,c,d,n,uv,col){const k=this.p.length/3,q=lin(col);this.p.push(...a,...b,...c,...d);for(let i=0;i<4;i++){this.n.push(...n);this.c.push(...q)}this.u.push(uv.u0,uv.v0,uv.u1,uv.v0,uv.u1,uv.v1,uv.u0,uv.v1);this.i.push(k,k+1,k+2,k,k+2,k+3);return this}
   // ящик от угла до угла; o.f — текстура спереди, o.s — по бокам, o.a — везде
   box(x0,y0,z0,x1,y1,z1,col='#fff',o={}){const P=o.a||PLAIN,f=o.f||P,s=o.s||P,fc=o.f?(o.fc||'#fff'):col,sc=o.sc||col;
-    this.quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],f,fc);this.quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],P,col);
+    this.quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],f,fc);this.quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],o.b||s,o.bc||(o.b?'#fff':sc));
     this.quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0],s,sc);this.quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],s,sc);
     this.quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],P,o.t||col);if(y0>.3)this.quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0],P,col);return this}
   // ящик от центра
@@ -68,7 +74,10 @@ export function stage(o={}){const S=new T.Scene();S.background=new T.Color(o.sky
   S.add(new T.HemisphereLight(o.h1||'#8ea6ff',o.h2||'#4a4270',(o.hi??.85)*(out?.8:.92)));const sun=new T.DirectionalLight(o.sun||'#c2d0ff',o.si??1.15);const q=o.area||17;
   sun.castShadow=true;sun.shadow.mapSize.set(...(phone?[1536,1536]:[2048,2048]));Object.assign(sun.shadow.camera,{left:-q,right:q,top:q,bottom:-q,far:70});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;S.add(sun,sun.target);
   S.userData.sun=sun;S.userData.dir=o.dir||[9,16,11];return S}
-export function aimSun(S,x,z){const s=S.userData.sun,d=S.userData.dir;s.position.set(x+d[0],d[1],z+d[2]);s.target.position.set(x,0,z)}
+/* карта теней едет за нами ровно по своим клеточкам, иначе края теней дрожат на ходу */
+const ax_=new T.Vector3(),ay_=new T.Vector3(),az_=new T.Vector3(),at_=new T.Vector3();
+export function aimSun(S,x,z){const s=S.userData.sun,d=S.userData.dir,c=s.shadow.camera,k=(c.right-c.left)/s.shadow.mapSize.x;az_.set(...d).normalize();ax_.set(0,1,0).cross(az_).normalize();ay_.copy(az_).cross(ax_);at_.set(x,0,z);const a=at_.dot(ax_),b=at_.dot(ay_);
+  at_.addScaledVector(ax_,Math.round(a/k)*k-a).addScaledVector(ay_,Math.round(b/k)*k-b);s.target.position.copy(at_);s.position.set(at_.x+d[0],at_.y+d[1],at_.z+d[2])}
 /* ---- мы ---- */
 const HM=o=>{const m=new T.MeshStandardMaterial({roughness:.62,envMapIntensity:.8,...o});m.defines={STANDARD:'',HERO:1};return m};
 const ms={};export const solid=c=>ms[c]??=HM({color:c});

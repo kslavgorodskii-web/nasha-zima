@@ -85,10 +85,10 @@ export function post(gl){const base=gl.render.bind(gl),X=gl.extensions,can=gl.ca
 #include <colorspace_fragment>
 vec3 c=gl_FragColor.rgb;c=mix(c,c*c*(3.-2.*c),.5);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.16);c+=mix(vec3(-.012,-.004,.022),vec3(.018,.004,-.016),smoothstep(.1,.8,l));vec2 q=u-.5;c*=1.-smoothstep(.16,.62,dot(q,q)*1.25)*.55;c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)/255.;gl_FragColor=vec4(c,1.);}`,{s:{value:null},b:{value:null},k:{value:.5}},{toneMapped:true});
   let main=null,ch=[],W=0,H=0;const sz=new T.Vector2(),pass=(m,t)=>{qd.material=m;gl.setRenderTarget(t);base(sc,cam)};
-  gl.info.autoReset=false;const Q={can,s:4,n:5,on:can,bloom:.24};
-  gl.render=(S,c)=>{if(gl.getRenderTarget()!==null){base(S,c);return}waterTick();gl.info.reset();if(!Q.on){base(S,c);return}gl.getDrawingBufferSize(sz);
-    if(sz.x!==W||sz.y!==H||!main||Q.re){Q.re=0;W=sz.x;H=sz.y;main&&main.dispose();ch.forEach(t=>t.dispose());main=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,samples:Q.s});ch=[];let w=W,h=H;for(let i=0;i<Q.n;i++){w=Math.max(2,w>>1);h=Math.max(2,h>>1);ch.push(new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthBuffer:false}))}}
-    gl.setRenderTarget(main);base(S,c);const ac=gl.autoClear;let src=main;ch.forEach((t,i)=>{down.uniforms.s.value=src.texture;down.uniforms.p.value.set(.5/t.width,.5/t.height);down.uniforms.th.value=i?0:1;pass(down,t);src=t});
+  gl.info.autoReset=false;const Q={can,s:phone?2:4,n:4,on:can,bloom:.3};let fr=0;
+  gl.render=(S,c)=>{if(gl.getRenderTarget()!==null){base(S,c);return}waterTick();gl.info.reset();S.userData.cull&&S.userData.cull(c);/* на телефоне тени обновляются через кадр */if(phone){const n=gl.shadowMap;n.autoUpdate=false;n.needsUpdate=S!==gl._S||!(fr++&1);gl._S=S}if(!Q.on){base(S,c);return}gl.getDrawingBufferSize(sz);
+    if(sz.x!==W||sz.y!==H||!main||Q.re){Q.re=0;W=sz.x;H=sz.y;main&&main.dispose();ch.forEach(t=>t.dispose());main=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,samples:Q.s});ch=[];let w=W,h=H;for(let i=0;i<Q.n;i++){w=Math.max(2,w>>(i?1:2));h=Math.max(2,h>>(i?1:2));ch.push(new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthBuffer:false}))}}
+    gl.setRenderTarget(main);base(S,c);const ac=gl.autoClear;let src=main;ch.forEach((t,i)=>{down.uniforms.s.value=src.texture;i?down.uniforms.p.value.set(.5/t.width,.5/t.height):down.uniforms.p.value.set(1/W,1/H);down.uniforms.th.value=i?0:1;pass(down,t);src=t});
     gl.autoClear=false;for(let i=ch.length-1;i>0;i--){up.uniforms.s.value=ch[i].texture;up.uniforms.p.value.set(1/ch[i].width,1/ch[i].height);pass(up,ch[i-1])}gl.autoClear=ac;
     fin.uniforms.s.value=main.texture;fin.uniforms.b.value=ch[0].texture;fin.uniforms.k.value=Q.bloom*(S.userData.bloom??1);pass(fin,null)};
   return Q}

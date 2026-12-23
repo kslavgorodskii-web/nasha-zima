@@ -70,7 +70,7 @@ export function street(S,lamps,road=()=>false){const side=(x,z,d)=>road(x+d,z)||
   inst(S,bin,b);inst(S,post,p);const dm=inst(S,dove,d,{cast:0});inst(S,pile,s,{cast:0});
   /* голуби: подходишь ближе двух шагов — взлетают в сторону от тебя, через полминуты садятся обратно */
   const fly=d.map(()=>({t:-1})),o=new T.Object3D();
-  const put=(i,x,y,z,r,sc)=>{o.position.set(x,y,z);o.rotation.set(0,r,0);o.scale.setScalar(sc);o.updateMatrix();dm.setMatrixAt(i,o.matrix)};
+  const put=(i,x,y,z,r,sc)=>{o.position.set(x,y,z);o.rotation.set(0,r,0);o.scale.setScalar(sc);o.updateMatrix();dm.userData.put(i,o.matrix)};
   return(tt,px,pz)=>{if(!dm)return;let ch=false;for(let i=0;i<d.length;i++){const[x,z,r]=d[i],f=fly[i];
     if(f.t<0){if(Math.abs(px-x)<2.2&&Math.abs(pz-z)<2.2&&Math.hypot(px-x,pz-z)<2.2){const a=Math.atan2(x-px,z-pz)+(Math.random()-.5)*.8;f.t=tt;f.dx=Math.sin(a);f.dz=Math.cos(a);f.a=a}else continue}
     const k=tt-f.t;ch=true;if(k<3){const h=k*k*1.6+k*1.2,g=k*4.5;put(i,x+f.dx*g,h,z+f.dz*g,f.a,1+Math.sin(tt*30)*.12)}else if(k<30)put(i,x,0,z,r,0);else if(k<31){const q=1-(k-30);put(i,x-f.dx*q*3,q*q*2,z-f.dz*q*3,f.a+Math.PI,1)}else{put(i,x,0,z,r,1);f.t=-1}}

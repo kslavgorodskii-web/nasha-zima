@@ -1,6 +1,8 @@
 // Картинка: материалы (снег искрится, асфальт влажный, тени у земли), небо, отражения и свечение огней
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 export const phone=matchMedia('(pointer:coarse)').matches;
+/* где на экране герои: x, y, глубина; w — включено */
+export const seeU={value:new T.Vector4(0,0,1,0)};
 const NOISE=`
 float h21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
@@ -14,8 +16,12 @@ float fb(vec2 p){return vn(p)*.55+vn(p*2.1+7.3)*.3+vn(p*4.3+3.1)*.15;}
 q=instanceMatrix*q;
 #endif
 vWP=(modelMatrix*q).xyz;}`);
-  let f=rp(L.fragmentShader,'#include <common>','#include <common>\nvarying vec3 vWP;\n#ifdef WATER\nuniform float wT;\n#endif\n'+NOISE+`vec3 bump_(vec3 n,float h,float k){vec3 a=dFdx(-vViewPosition),b=dFdy(-vViewPosition),r1=cross(b,n),r2=cross(n,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2)*k;return normalize(abs(d)*n-g);}\n`);
+  let f=rp(L.fragmentShader,'#include <common>','#include <common>\nvarying vec3 vWP;\n#ifdef WATER\nuniform float wT;\n#endif\n#ifdef SEE\nuniform vec4 seeU;\n#endif\n'+NOISE+`vec3 bump_(vec3 n,float h,float k){vec3 a=dFdx(-vViewPosition),b=dFdy(-vViewPosition),r1=cross(b,n),r2=cross(n,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2)*k;return normalize(abs(d)*n-g);}\n`);
   f=rp(f,'#include <map_fragment>',`
+#ifdef SEE
+/* фонарь или дерево у самой камеры и прямо перед героями тает мелкой сеточкой, без рывков */
+{float z=vViewPosition.z,q=length(-vViewPosition.xy/z-seeU.xy/seeU.z),a=min(smoothstep(.9,3.,z),max(smoothstep(.12,.42,q),smoothstep(seeU.z-1.3,seeU.z-.5,z)));a=(a-.28)/.6;if(seeU.w>0.&&a<=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;}
+#endif
 #ifdef GROUND
 {vec2 sz=vec2(textureSize(map,0)),w=vec2(vn(vWP.xz*2.6),vn(vWP.xz*2.6+31.7))-.5;vec2 q=vMapUv*sz+w*.8-.5,fr=fract(q);q=floor(q)+.5+smoothstep(.15,.85,fr);diffuseColor*=texture2D(map,clamp(q/sz,vec2(.0005),vec2(.9995)));}
 #else

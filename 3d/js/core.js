@@ -1,6 +1,6 @@
 // Ядро: рендер, атлас текстур, сборщик геометрии, персонажи
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {phone,post,env,sky,water} from './look.js';
+import {phone,post,env,sky,water,seeU} from './look.js';
 export {T,sky,water};
 export const U=18;                       // игровых пикселей в одной единице 3D
 export const SNOWC='#eef3ff';
@@ -28,6 +28,8 @@ const tA=new T.CanvasTexture(ac),tE=new T.CanvasTexture(ec);[tA,tE].forEach(t=>{
 export const atlasDone=()=>{tA.needsUpdate=tE.needsUpdate=true};
 export const atlasUse=()=>(ay+ah)/AH;
 export const MAT=new T.MeshStandardMaterial({map:tA,emissiveMap:tE,emissive:'#ffffff',emissiveIntensity:.85,vertexColors:true,roughness:.8,envMapIntensity:.5});MAT.defines={...MAT.defines,CITY:1};
+/* то же самое, но тает перед камерой: фонари, деревья, вывески */
+export const SEE=MAT.clone();SEE.defines={STANDARD:'',CITY:1,SEE:1};SEE.onBeforeCompile=q=>{q.uniforms.seeU=seeU};
 /* блестящая краска для машин */
 export const GLOSS=MAT.clone();GLOSS.roughness=.22;GLOSS.metalness=.15;GLOSS.envMapIntensity=1.5;GLOSS.defines={STANDARD:''};
 /* ящик со скруглёнными краями */
@@ -91,25 +93,30 @@ function face(o,shut){return canvasTex(256,256,c=>{const g=o.girl,br=g?'#5a3a24'
     ln(g?6:10,br,x-s*18,y-(g?44:36),x+s*2,y-(g?53:45),x+s*22,y-(g?43:36))});
   ln(5,'rgba(190,110,85,.6)',122,160,128,164,134,160);if(g){ln(9,'#d9566c',109,181,128,202,147,181);ln(3,'rgba(255,255,255,.55)',121,191,128,194,135,191)}else ln(6,'#a85a4c',108,184,130,200,150,181)},false)}
 export function person(o){const g=new T.Group(),b=new T.Group();g.add(b);
-  const leg=s=>{const l=new T.Group();l.position.set(s*.15,.62,0);bx(l,.25,.5,.29,0,-.25,0,o.pants);bx(l,.27,.17,.4,0,-.535,.05,o.shoe,.08);bx(l,.275,.05,.405,0,-.6,.05,o.sole||'#dfe3ee',.02);b.add(l);return l};
+  const leg=s=>{const l=new T.Group();l.position.set(s*.15,.62,0);bx(l,.25,.5,.29,0,-.25,0,o.pants);if(o.wide){bx(l,.295,.26,.35,0,-.39,.005,o.pants,.05);bx(l,.03,.44,.02,s*.07,-.25,.148,o.crease,.008)}else if(o.crease)bx(l,.03,.4,.02,-s*.03,-.22,.145,o.crease,.008);bx(l,.27,.17,.4,0,-.535,.05,o.shoe,.08);bx(l,.275,.05,.405,0,-.6,.05,o.sole||'#dfe3ee',.02);b.add(l);return l};
   const arm=s=>{const a=new T.Group();a.position.set(s*.39,1.2,0);bx(a,.21,.52,.25,0,-.19,0,o.coat,.1);bx(a,.22,.09,.26,0,-.42,0,o.cuff||o.coat,.04);bx(a,.16,.16,.19,0,-.51,0,o.skin,.08);b.add(a);return a};
-  const L=[leg(-1),leg(1)],A=[arm(-1),arm(1)];bx(b,.62,.7,.4,0,.94,0,o.coat,.13);
-  if(o.girl){bx(b,.055,.62,.03,0,.93,.2,'#fff0c8',.012);[.78,.94,1.1].forEach(y=>bx(b,.05,.05,.03,.085,y,.2,'#ffd98a',.02));bx(b,.655,.13,.44,0,.64,0,'#fff3e6',.06);bx(b,.62,.17,.46,0,1.27,0,'#fff3e6',.085);[-1,1].forEach(s=>bx(b,.13,.03,.03,s*.19,.83,.205,'#a82832',.012))}
+  const L=[leg(-1),leg(1)],A=[arm(-1),arm(1)];bx(b,.62,.7,.4,0,.94,0,o.coat,.13);let bag=null;
+  if(o.fit==='her'){/* красная куртка с тонкой молнией, как в первой игре, и чёрная сумочка в руке */
+    bx(b,.6,.07,.415,0,.625,0,o.dark,.03);bx(b,.035,.6,.03,0,.93,.2,o.zip,.01);bx(b,.05,.07,.035,0,1.17,.21,o.zip,.012);bx(b,.5,.13,.42,0,1.285,0,o.light,.06);bx(b,.1,.15,.03,0,1.285,.205,o.skin,.02);[-1,1].forEach(s=>{bx(b,.15,.03,.03,s*.185,.8,.2,o.dark,.012);bx(b,.24,.05,.34,s*.17,1.27,-.02,o.light,.025)});
+    bag=new T.Group();bag.position.set(.05,-.6,.02);A[1].add(bag);bx(bag,.13,.27,.36,0,-.2,0,o.bag,.05);bx(bag,.14,.1,.37,0,-.11,0,'#22222a',.04);[-.09,.09].forEach(z=>bx(bag,.03,.05,.045,.065,-.17,z,o.gold,.012));[-.11,.11].forEach(z=>bx(bag,.03,.16,.03,0,-.01,z,o.bag,.012));bx(bag,.03,.03,.25,0,.07,0,o.bag,.012)}
+  else if(o.fit==='him'){/* чёрная куртка нараспашку, под ней тёмно-синяя футболка с рисунком */
+    bx(b,.6,.07,.415,0,.625,0,o.dark,.03);bx(b,.25,.6,.03,0,.96,.195,o.tee,.012);[-1,1].forEach(s=>{const q=bx(b,.05,.64,.05,s*.145,.95,.205,o.light,.018);q.rotation.z=-s*.05;const c=bx(b,.15,.13,.05,s*.19,1.235,.195,o.light,.025);c.rotation.z=s*.35;bx(b,.13,.03,.03,s*.225,.8,.2,o.light,.012)});bx(b,.095,.19,.02,0,1.0,.213,o.print,.012);bx(b,.045,.05,.02,-.03,1.11,.213,o.print,.01);bx(b,.045,.05,.02,.03,.88,.213,'#8c90a0',.01);bx(b,.54,.12,.4,0,1.28,-.03,o.light,.055);bx(b,.24,.12,.06,0,1.285,.165,o.skin,.02)}
+  else if(o.girl){bx(b,.055,.62,.03,0,.93,.2,'#fff0c8',.012);[.78,.94,1.1].forEach(y=>bx(b,.05,.05,.03,.085,y,.2,'#ffd98a',.02));bx(b,.655,.13,.44,0,.64,0,'#fff3e6',.06);bx(b,.62,.17,.46,0,1.27,0,'#fff3e6',.085);[-1,1].forEach(s=>bx(b,.13,.03,.03,s*.19,.83,.205,'#a82832',.012))}
   else if(!o.npc){bx(b,.2,.5,.03,0,1.02,.195,'#e8ecf6',.012);bx(b,.05,.46,.03,0,.97,.212,'#8d96ae',.012);bx(b,.62,.17,.47,0,1.28,0,'#8c2f43',.085);bx(b,.16,.36,.1,.16,1.08,.21,'#8c2f43',.045);bx(b,.17,.07,.105,.16,.93,.21,'#e9d9c4',.03);[-1,1].forEach(s=>bx(b,.15,.03,.03,s*.2,.82,.2,'#151826',.012))}
   const h=new T.Group();h.position.y=1.34;b.add(h);const f0=HM({map:face(o,0)}),f1=HM({map:face(o,1)}),sk=solid(o.skin);
   const hd=bx(h,.68,.62,.6,0,.33,0,[sk,sk,sk,sk,f0,sk],.15);bx(h,.77,.27,.72,0,.63,-.02,o.hair,.12);bx(h,.76,.52,.24,0,.4,-.27,o.hair,.11);
   if(o.girl){/* длинные волосы прядями */bx(h,.74,1.02,.21,0,.08,-.29,o.hair,.1);[-.24,-.08,.08,.24].forEach((x,i)=>bx(h,.185,.72+(i%3?.1:0),.15,x,-.12-(i%3?.05:0),-.335,i%2?o.hair:o.hair3||o.hair2,.07));[-1,1].forEach(s=>{bx(h,.13,.9,.34,s*.365,.15,-.09,o.hair,.065);bx(h,.125,.62,.16,s*.355,-.02,.13,o.hair2,.06);bx(h,.12,.3,.13,s*.33,-.28,.16,o.hair,.055);const q=bx(h,.33,.13,.1,s*.17,.585,.285,s>0?o.hair:o.hair2,.05);q.rotation.z=-s*.28});[-.2,-.07,.07,.2].forEach((x,i)=>{const q=bx(h,.16,.1,.62,x,.745-(i%3?0:.02),-.02,o.hair,.05);q.rotation.z=-x*.7});
     const e=[-1,1].map(s=>bx(h,.05,.05,.05,s*.36,.17,.12,'#ffe9b0',.025));void e}
   else{[-1,1].forEach(s=>{bx(h,.1,.34,.44,s*.355,.48,-.08,o.hair,.05);bx(h,.07,.15,.13,s*.365,.3,.02,o.skin,.035)});[-.25,-.09,.07,.22].forEach((x,i)=>{const q=bx(h,.21,i%2?.22:.17,.15,x,.6,.27,i%2?o.hair2:o.hair,.06);q.rotation.z=-.22+i*.07;q.rotation.x=-.15});[-.2,0,.2].forEach((x,i)=>{const q=bx(h,.24,.15,.46,x,.765,-.02,i%2?o.hair2:o.hair,.065);q.rotation.z=.12-i*.1});bx(h,.3,.12,.2,-.04,.8,.16,o.hair2,.055)}
-  return{g,b,h,hd,L,A,ph:0,face:0,v:0,bl:2+Math.random()*3,lx:null,lz:null,arm:null,
+  return{g,b,h,hd,L,A,bag,ph:0,face:0,v:0,bl:2+Math.random()*3,lx:null,lz:null,arm:null,
     // поставить и оживить: позиция, куда смотреть стоя, время кадра, высота
     set(x,z,idle,dt,y=0){let vx=0,vz=0;if(this.lx!==null&&dt>0){vx=(x-this.lx)/dt;vz=(z-this.lz)/dt;if(Math.hypot(vx,vz)>30)vx=vz=0}this.lx=x;this.lz=z;const fk=this.fake!=null,s=fk?this.fake:Math.hypot(vx,vz);this.v+=(s-this.v)*Math.min(1,dt*12);
       const a=s>.6&&!fk?Math.atan2(vx,vz):idle;let d=a-this.face;d=Math.atan2(Math.sin(d),Math.cos(d));this.face+=d*Math.min(1,dt*(s>.6?11:7));this.ph+=dt*Math.min(s,9)*2.1;
       const w=Math.sin(this.ph)*Math.min(1,this.v/2)*.65;L[0].rotation.x=this.sit?-1.45:w;L[1].rotation.x=this.sit?-1.45:-w;A[0].rotation.x=this.arm?this.arm[0]:-w*.8;A[1].rotation.x=this.arm?this.arm[1]:w*.8;
       b.position.y=Math.abs(Math.sin(this.ph))*.05*Math.min(1,this.v);b.scale.y=1+Math.sin(performance.now()/450+g.id)*.008;
-      this.bl-=dt;if(this.bl<0)this.bl=2.5+Math.random()*3;hd.material[4]=this.bl<.12||this.shut?f1:f0;g.position.set(x,y,z);g.rotation.set(0,this.face,0)}}}
-export const HERO={girl:1,skin:'#f6cfae',hair:'#b98a52',hair2:'#d9b271',hair3:'#c89c60',coat:'#d8394a',pants:'#f2f4fb',shoe:'#f0e2d2',sole:'#c9a27c',cuff:'#fff3e6',eye:'#6fb4ee',eye2:'#1f4a86'};
-export const HIMO={skin:'#eebf9c',hair:'#4a2e20',hair2:'#66422c',coat:'#262a3c',pants:'#1d2130',shoe:'#e9ecf4',sole:'#aab2c6',eye:'#9a6238',eye2:'#3a2012'};
+      if(bag)bag.visible=!this.arm&&!this.sit&&!this.shut&&!this.nobag;this.bl-=dt;if(this.bl<0)this.bl=2.5+Math.random()*3;hd.material[4]=this.bl<.12||this.shut?f1:f0;g.position.set(x,y,z);g.rotation.set(0,this.face,0)}}}
+export const HERO={girl:1,skin:'#f6cfae',hair:'#b98a52',hair2:'#d9b271',hair3:'#c89c60',fit:'her',coat:'#d8393a',dark:'#a82a2e',light:'#ef6a5e',zip:'#ecd89c',bag:'#141418',gold:'#d9c27a',pants:'#cdd3db',crease:'#a9b1bc',wide:1,shoe:'#f6f6f6',sole:'#e4e6ec',cuff:'#a82a2e',eye:'#6fb4ee',eye2:'#1f4a86'};
+export const HIMO={skin:'#eebf9c',hair:'#4a2e20',hair2:'#66422c',fit:'him',coat:'#202027',dark:'#18181d',light:'#3d3d48',tee:'#1d2436',print:'#c8ccd8',pants:'#26262c',crease:'#3b3b44',shoe:'#0f0f12',sole:'#3a3a40',eye:'#9a6238',eye2:'#3a2012'};
 export const her=person(HERO),him=person(HIMO);her.g.scale.setScalar(.95);
 /* ---- снег: привязан к миру, а не к камере ---- */
 const flakeMat=c=>{const m=new T.PointsMaterial({color:c,map:flakeTex,size:.15,transparent:true,opacity:.95,depthWrite:false});m.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <logdepthbuf_vertex>','gl_PointSize=min(gl_PointSize,scale*.022);\n#include <logdepthbuf_vertex>')};return m};

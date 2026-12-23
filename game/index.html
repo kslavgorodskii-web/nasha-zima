@@ -1608,8 +1608,9 @@ let honkCD=0;function carsTick(dt){if(!M.cars)return;honkCD-=dt;M.cars.forEach(c
 function move(dt){
   let vx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0)+jv.x,vy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0)+jv.y;
   if(scene==='world'&&document.body.classList.contains('d3')){/* «вперёд» — туда, куда смотрит камера */const fw=Math.max(0,-vy);const c=Math.cos(CAMY),s0=Math.sin(CAMY),a=vx*c+vy*s0,b0=-vx*s0+vy*c;vx=a;vy=b0;
-    /* идёшь вперёд — камера плавно заходит за спину */if(camId===null&&fw>.3&&Math.hypot(vx,vy)>.3){let d=Math.atan2(-vx,-vy)-CAMY;d=Math.atan2(Math.sin(d),Math.cos(d));CAMY+=d*Math.min(1,dt*1.4*fw)}}
-  const m=Math.hypot(vx,vy);if(m>1){vx/=m;vy/=m}
+    /* идёшь вперёд — камера плавно заходит за спину */let w=0;if(camId===null&&fw>.3&&Math.hypot(vx,vy)>.3){let d=Math.atan2(-vx,-vy)-CAMY;d=Math.atan2(Math.sin(d),Math.cos(d));w=d*1.4*fw}if(camId!==null)p.cw=0;p.cw=(p.cw||0)+(w-(p.cw||0))*(1-Math.exp(-dt*7));CAMY+=p.cw*dt}
+  let m=Math.hypot(vx,vy);if(m>1){vx/=m;vy/=m}
+  /* мягкий разгон и остановка */if(document.body.classList.contains('d3')){const k=1-Math.exp(-dt*13);p.sx=(p.sx||0)+(vx-(p.sx||0))*k;p.sy=(p.sy||0)+(vy-(p.sy||0))*k;vx=p.sx;vy=p.sy;m=Math.hypot(vx,vy)}
   if(m>0.15)p.run=(p.run||0)+dt;else p.run=0;const sp=(scene==='world'?135*(1+Math.min(0.35,Math.max(0,p.run-1.5)*0.3))*(litT>0?1.45:1):105)*dt,rs=scene==='world'?solids:roomSolids();
   const minX=scene==='world'?6:24,maxX=scene==='world'?WW-6:IW-24,minY=scene==='world'?16:150,maxY=scene==='world'?WH-4:262;
   const ox0=p.x,oy0=p.y;if(m>0.15){const nx=Math.max(minX,Math.min(maxX,p.x+vx*sp));const inS=hit(p.x,p.y,rs);if(inS||!hit(nx,p.y,rs))p.x=nx;const ny=Math.max(minY,Math.min(maxY,p.y+vy*sp));if(inS||!hit(p.x,ny,rs))p.y=ny;
@@ -1630,11 +1631,11 @@ function follow(dt){const w0=scene==='world',K=scene+M.id;if(K!==stepsK){stepsK=
   if(dp>170||bad(bot.x,bot.y)){home();return}
   let to=null;if(see(bot.x,bot.y,g[0],g[1])){to=g;aim=null;lostT=0}else{aimT-=dt;if(!aim||aimT<=0||Math.hypot(aim[0]-bot.x,aim[1]-bot.y)<3){aimT=.12;aim=null;for(let i=steps.length-1;i>=0;i--)if(see(bot.x,bot.y,steps[i][0],steps[i][1])){aim=steps[i];break}}to=aim;lostT+=dt;if(lostT>2.5&&dp>30){home();return}}
   const dx=to?to[0]-bot.x:0,dy=to?to[1]-bot.y:0,dd=Math.hypot(dx,dy);
-  if(to&&dd>2&&(dp>26||dd>9||aim)){const sp=Math.min(dd,(dp>70?(w0?330:170):(w0?145:110))*dt);bot.x+=dx/dd*sp;bot.y+=dy/dd*sp;if(Math.abs(dx)>Math.abs(dy)){bot.dir='side';bot.fl=dx<0}else bot.dir=dy<0?'up':'down';bot.ft+=dt;bot.fr=Math.floor(bot.ft*10)%4}
-  else{bot.fr=0;bot.ft=0;if(dp<40){bot.dir='side';bot.fl=p.x<bot.x}}}
+  if(to&&(tp&&Math.hypot(p.sx||0,p.sy||0)>.12?dd>.2:dd>2&&(dp>26||dd>9||aim))){/* держит шаг с Софой: чем дальше отстал, тем быстрее, без рывков */if(tp){const v0=Math.min(340,Math.hypot(p.sx||0,p.sy||0)*150+20+(aim?dp:dd)*4.5);bot.sv=(bot.sv||0)+(v0-(bot.sv||0))*(1-Math.exp(-dt*9))}const sp=Math.min(dd,(tp?bot.sv:dp>70?(w0?330:170):(w0?145:110))*dt);bot.x+=dx/dd*sp;bot.y+=dy/dd*sp;if(Math.abs(dx)>Math.abs(dy)){bot.dir='side';bot.fl=dx<0}else bot.dir=dy<0?'up':'down';bot.ft+=dt;bot.fr=Math.floor(bot.ft*10)%4}
+  else{bot.fr=0;bot.ft=0;bot.sv=0;if(dp<40){bot.dir='side';bot.fl=p.x<bot.x}}}
 function update(dt){
   t+=dt;fadeA=Math.max(0,fadeA-dt*2.4);goal();if(rotOn())return;tickSay(dt);tickDlg(dt);if(scene==='title')return;if(MG){miniTick(dt);return}if(CS){cutTick(dt);return}if(mapOpen||choiceOpen)return;chapterTick();trailTick();funTick(dt);if(scene==='world')carsTick(dt);
-  const v=(dCur||pose||cardOpen)?{vx:0,vy:0}:move(dt);if(dCur||pose||cardOpen){p.fr=0;p.ft=0}
+  const v=(dCur||pose||cardOpen)?{vx:0,vy:0}:move(dt);if(dCur||pose||cardOpen){p.fr=0;p.ft=0;p.sx=p.sy=p.cw=0}
   if(!pose)follow(dt);
   if(scene==='world'){
     if(M.id==='rostov'&&p.x>HX+140&&p.x<HX+200&&p.y<HY+290&&v.vy<0){scene='room';rIdx=1;fadeA=1;p.x=DOORX;p.y=250;p.dir='up';bot.x=DOORX-26;bot.y=252;bot.dir='up';
@@ -2017,7 +2018,7 @@ const GATE=(()=>{const T=document.getElementById('title'),g=document.getElementB
   let n=0,lt=0;{const h=T.querySelector('h1');h.style.pointerEvents='auto';h.style.cursor='pointer';h.style.touchAction='manipulation';h.style.padding='14px 20px'}T.querySelector('h1').addEventListener('pointerup',()=>{const z=Date.now();n=z-lt<1200?n+1:1;lt=z;if(n>=7){n=0;if(localStorage.getItem(ME))localStorage.removeItem(ME);else localStorage.setItem(ME,1);if(!timer)timer=setInterval(tick,1000);tick()}});
   timer=setInterval(tick,1000);tick();return{state,tick}})();
 let last=performance.now();
-function loop(now){const raw=(now-last)/1000,dt=Math.max(0,Math.min(0.05,raw));last=now;window.FDT=dt;window.FRAW=raw;update(dt);render();requestAnimationFrame(loop)}
+let dS=0;function loop(now){const raw=(now-last)/1000;/* шаг времени сглажен: один поздний кадр не превращается в толчок */let dt=Math.max(0,Math.min(0.05,raw));dS=dS&&raw<.05?dS+(dt-dS)*.2:dt;dt=dS;last=now;window.FDT=dt;window.FRAW=raw;update(dt);render();requestAnimationFrame(loop)}
 resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{buildWorld();if(M.id==='rostov'){p.x=HX+170;p.y=HY+300;bot.x=HX+130;bot.y=HY+300}cam.x=p.x-VW/2;cam.y=p.y-VH/2;requestAnimationFrame(loop)});
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

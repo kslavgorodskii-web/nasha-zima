@@ -13,6 +13,8 @@ rep("if(L>0)b.fillRect(0,0,L,VH);if(Rr<VW)b.fillRect(Rr,0,VW-Rr,VH)}","}")
 rep("if(scene==='room'||M.id==='sochi')return;b.fillRect(Math.round(f.x)","return;b.fillRect(Math.round(f.x)")
 rep("#c{position:absolute;","#gl{position:fixed;inset:0;width:100%;height:100%}#c{position:absolute;")
 rep('<canvas id="c"></canvas>','<canvas id="gl"></canvas><canvas id="c"></canvas>')
+# слой с надписями не чётче двойного: тройной ничего не добавляет, а рисовать его вдвое дольше
+rep("const w=innerWidth,h=innerHeight,dpr=devicePixelRatio||1,dw=","const w=innerWidth,h=innerHeight,dpr=Math.min(2,devicePixelRatio||1),dw=")
 # версия в адресе каждого модуля, чтобы браузер не брал старые файлы из кеша
 import hashlib,json
 V={f.name:hashlib.md5(f.read_bytes()).hexdigest()[:8] for f in sorted((R/'js').glob('*.js'))}

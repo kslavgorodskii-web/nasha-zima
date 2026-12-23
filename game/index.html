@@ -1797,7 +1797,7 @@ function doAct(a){if(a.train){if(!busy)trainGo(a.train);return}if(a.our){openOur
   const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes(a.id)&&!(st.days[d]||{})[a.id]){st.days[d]=st.days[d]||{};st.days[d][a.id]=1;save();if(dayDone(d)){pendingCard=st.card=d;save()}}}
 function roomTick(dt,v){kimTick(dt);
   st.got.forEach(id=>{if(st.placed.includes(id))return;const s=SLOTS[id];if(Math.hypot(p.x-s.x,p.y-s.y)<18){st.placed.push(id);ckpt(`Наш дом · ${st.placed.length} из ${ITEMS.length}`);hud();
-    if(st.placed.length===ITEMS.length){talk('@С капец, как красиво… ураааа');chapter('Глава 3<br>Дни до встречи ♥',5);talk('Каждый день тут три маленьких дела. За все три — открытка ♥')}
+    if(st.placed.length===ITEMS.length){talk('@С капец, как красиво… ураааа');chapter('Наш дом<br>Дни до встречи ♥',5);talk('Каждый день тут три маленьких дела. За все три — открытка ♥')}
     else say(['Красиво!','Так уютнее, правда?','Тебе идёт уют, '+nm(),'Ещё чуть-чуть, и будет сказка'][st.placed.length%4])}});
   for(const k in fx)if(fx[k]>0&&!dCur)fx[k]-=dt;
   if(pendingCard!==null&&!dCur&&!pose&&!cardOpen){openCard(pendingCard);pendingCard=null}

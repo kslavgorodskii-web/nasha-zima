@@ -57,7 +57,7 @@ export function ours(w){const S=w.S,an=[],parts={},big=[];OUR.forEach(o=>{if(!B[
     if(o.id==='rink')an.push(...[['#5a8fe0','#d8394a','#2b3350'],['#ffb347','#3f8a5a','#3a2a3a'],['#c98af0','#ffd36b','#262a3c']].map((c,i)=>{const a=skater(...c).mesh(S),k0=i;return tt=>{const[x,z,q]=skPos(k0,tt);a.position.set(m.position.x+x,.05,m.position.z+z);a.rotation.set(0,-q,Math.sin(tt*3+i)*.07)}}))});
   return Object.assign(tt=>an.forEach(f=>f(tt)),{parts,big})}
 /* гирлянда у самой камеры не рисуется, чтобы не закрывать лица */
-const GM=MAT.clone();GM.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vViewPosition.z<7.)discard;')};
+const GM=MAT.clone();GM.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(smoothstep(5.5,9.5,vViewPosition.z)<=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;')};
 /* уличные мелочи: гирлянды между фонарями, урны, почта, голуби, сугробы */
 export function street(S,lamps,road=()=>false){const side=(x,z,d)=>road(x+d,z)||road(x+d*1.6,z)?x-d:x+d;const rows={};lamps.forEach(([x,z])=>(rows[Math.round(z*2)]??=[]).push([x,z]));const C=['#ffd98a','#ffb3c6','#fff0c8','#9fd8ff'];
   Object.values(rows).forEach(r=>{if(r.length<3)return;r.sort((a,b)=>a[0]-b[0]);let g=new GB(),n=0;const out=()=>{if(n)g.mesh(S,{cast:0,recv:0,mat:GM});g=new GB();n=0};

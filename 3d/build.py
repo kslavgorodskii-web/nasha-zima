@@ -2,6 +2,8 @@
 import pathlib,shutil
 R=pathlib.Path(__file__).resolve().parent;G=R.parent/'game'
 s=(G/'index.html').read_text()
+# миссии и новые игры лежат отдельным файлом; в 3D-версию вшиваем внутрь, чтобы обновлялось всё разом
+assert s.count('<script src="more.js"></script>')==1;s=s.replace('<script src="more.js"></script>','<script>\n'+(G/'more.js').read_text()+'</script>')
 def rep(a,b):
     global s
     assert s.count(a)==1,(a[:60],s.count(a));s=s.replace(a,b)
@@ -24,12 +26,12 @@ rep('</body>',f'<script type="importmap">{imp}</script>\n<script type="module" s
 ver=hashlib.md5(s.encode()).hexdigest()[:10]
 rep('</body>','''<script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='%s';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='%s';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(fresh,60000)}
 </script>
 </body>'''%ver)
 (R/'version.txt').write_text(ver+'\n')
 (R/'index.html').write_text(s)
 for f in G.iterdir():
-    if f.is_file() and f.name!='index.html':shutil.copy(f,R/f.name)
+    if f.is_file() and f.name not in('index.html','more.js'):shutil.copy(f,R/f.name)
 print('3d/index.html',len(s))

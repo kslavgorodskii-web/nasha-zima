@@ -58,7 +58,7 @@ export function install(a){const{W,enter,beginFrame,lens,now,por,holdTick}=a;let
     // бариста
     const bar=person({npc:1,girl:0,skin:'#f2c9a8',hair:'#6a3c22',hair2:'#8a5230',coat:'#1c1b20',pants:'#1c1b20',shoe:'#111',eye:'#3a5a4a'});const ap=new GB();ap.cb(.5,.72,.05,0,.9,.21,'#fffaf2');ap.cb(.3,.07,.02,0,1.05,.245,'#b98630');bar.b.add(ap.mesh(null));S.add(bar.g);
     const food={};return{S,bar,food,fx:new Hearts(60,S),nn}}
-  const old=W.renderWorld;W.renderWorld=()=>{if(CAFE&&!CS&&!MG&&scene==='world')draw();else old()};
+  a.kexRoom=()=>{if(!H){H=room();atlasDone()}return H};const old=W.renderWorld;W.renderWorld=()=>{if(CAFE&&!CS&&!MG&&scene==='world')draw();else old()};
   function draw(){const dt=beginFrame(),tt=now();if(!H){H=room();atlasDone()}const{S,bar,food}=H;holdTick();enter(S);her.sit=him.sit=1;if(CAFE.n){CAFE.n=0;her.lx=him.lx=null;her.face=Math.PI/2;him.face=-Math.PI/2}
     const sip=CAFE.sip>0;CAFE.sip=Math.max(0,(CAFE.sip||0)-dt);her.arm=[-.75,sip?-1.5:-.75];him.arm=[-.75,-.75];her.set(TX-1.62,TZ,Math.PI/2-.28,dt,.34);him.set(TX+1.62,TZ,-Math.PI/2+.28,dt,.34);her.h.rotation.y=Math.sin(tt*.7)*.12;
     const bxx=-4.2+Math.sin(tt*.35)*1.9;bar.arm=[-.9+Math.sin(tt*3)*.2,-.9-Math.sin(tt*3)*.2];bar.set(bxx,1.15,0,dt,.12);

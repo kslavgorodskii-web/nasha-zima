@@ -71,7 +71,7 @@ export const heartM=new T.MeshStandardMaterial({color:'#ff5f86',emissive:'#ff2f6
 export class Hearts{constructor(n,p){this.m=new T.InstancedMesh(heartG,heartM,n);this.m.frustumCulled=false;this.m.count=0;this.n=n;this.o=new T.Object3D();p.add(this.m)}
   begin(){this.k=0}put(x,y,z,s=1,ry=0){if(this.k>=this.n)return;this.o.position.set(x,y,z);this.o.rotation.set(0,ry,0);this.o.scale.setScalar(s);this.o.updateMatrix();this.m.setMatrixAt(this.k++,this.o.matrix)}end(){this.m.count=this.k;this.m.instanceMatrix.needsUpdate=true}}
 /* ---- свет и сцена ---- */
-export function stage(o={}){const S=new T.Scene();S.background=new T.Color(o.sky||'#18204a');if(o.fog!==null)S.fog=new T.Fog(o.fog||'#222b5c',o.near||26,o.far||66);
+export function stage(o={}){const S=new T.Scene();S.background=new T.Color(o.sky||'#18204a');if(o.fog!==null)S.fog=new T.Fog(o.fog||'#222b5c',o.near||26,o.far||66);/* в помещении тумана нет, но для видеочипа материал тот же: не надо готовить его заново */else S.fog=new T.Fog('#000000',1e5,2e5);
   const out=o.fog!==null;S.environment=env(gl,out?'out':'in');S.userData.bloom=out?1:.75;
   S.add(new T.HemisphereLight(o.h1||'#8ea6ff',o.h2||'#4a4270',(o.hi??.85)*(out?.8:.92)));const sun=new T.DirectionalLight(o.sun||'#c2d0ff',o.si??1.15);const q=o.area||17;
   sun.castShadow=true;sun.shadow.mapSize.set(...(phone?[1536,1536]:[2048,2048]));Object.assign(sun.shadow.camera,{left:-q,right:q,top:q,bottom:-q,far:70});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;S.add(sun,sun.target);

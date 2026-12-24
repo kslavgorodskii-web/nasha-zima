@@ -7,6 +7,7 @@ import * as places from './places.js';
 import * as scenes from './scenes.js';
 import * as kex from './kex.js';
 import * as rides from './rides.js';
+import * as games from './games.js';
 await Promise.race([document.fonts.load('16px "Press Start 2P"','КЕКС').catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);
 const W=window,v3=new T.Vector3(),WORLDS={},mk={rostov};
 const por=()=>innerWidth<innerHeight,now=()=>performance.now()/1000;
@@ -25,7 +26,11 @@ function fauna(w,tt){if(w.id!=='rostov')return;if(!CS&&!MG&&!dCur)OUR.forEach(o=
   FUN.dogs.forEach((d,i)=>{const o=w.fauna.dogs[i];o.position.set(d.x/U,Math.abs(Math.sin(tt*9))*.07,d.y/U);o.rotation.y=d.dir>0?Math.PI/2:-Math.PI/2;if(d.bark>4.5&&!CS)label('ГАВ!',d.x/U,1.4,d.y/U)})}
 /* ---- проекция 3D -> экран игры ---- */
 function proj(x,y,z){v3.set(x,y,z).project(camera);const X=(v3.x+1)/2*innerWidth,Y=(1-v3.y)/2*innerHeight;return{x:(X-offX)/scale,y:(Y-offY)/scale,X,Y,ok:v3.z<1}}
-function label(s,x,y,z,col='#fff',sz=6){const q=proj(x,y,z);if(q.ok)txt(b,s,q.x,q.y,col,sz)}
+/* подписи в городе — отдельные лёгкие надписи: их двигает сама система, весь экран ради них не перерисовываем */
+const LB=[],lbE=document.createElement('div');lbE.id='lbs';cv.after(lbE);let lbN=0,lbA='';
+function label(s,x,y,z,col='#fff',sz=6){const q=proj(x,y,z);if(!q.ok||q.X<-150||q.X>innerWidth+150||q.Y<-30||q.Y>innerHeight+30)return;let l=LB[lbN];if(!l){const e=document.createElement('b');lbE.append(e);l=LB[lbN]={e,s:'',c:'',z:0,on:0}}lbN++;
+  if(l.s!==s){l.s=s;l.e.textContent=s}if(l.c!==col){l.c=col;l.e.style.color=col}const f=Math.round(sz*scale*10)/10;if(l.z!==f){l.z=f;l.e.style.fontSize=f+'px'}if(!l.on){l.on=1;l.e.style.visibility='visible'}l.e.style.transform=`translate3d(${q.X.toFixed(1)}px,${q.Y.toFixed(1)}px,0) translate(-50%,-50%)`}
+function labelsEnd(){for(let i=lbN;i<LB.length;i++)if(LB[i].on){LB[i].on=0;LB[i].e.style.visibility='hidden'}lbN=0;const a=(1-Math.min(1,Math.max(0,fadeA))).toFixed(2);if(a!==lbA)lbE.style.opacity=lbA=a}
 /* ---- покупка в руке ---- */
 const HG={};const holdMesh=k=>HG[k]??=(()=>{const g=new GB();if(k==='lit'||k==='lit2'){g.cyl(.1,.1,.34,0,-.17,0,'#b8203a',10);g.cyl(.102,.102,.1,0,-.06,0,'#ffd36b',10);g.cyl(.085,.085,.02,0,.17,0,'#d9d9e0',10)}else if(k==='cup'){g.cyl(.11,.14,.3,0,-.15,0,'#fff6ea',10);g.cyl(.135,.14,.1,0,-.05,0,'#d8487a',10);g.cyl(.15,.15,.04,0,.15,0,'#6a4630',10)}else if(k==='cake'){g.cyl(.12,.17,.18,0,-.12,0,'#c98a5a',10);g.ball(.17,0,.12,0,'#ffb3c6',{s:[1,.75,1]});g.ball(.07,0,.28,0,'#e03048')}else if(k==='note'){g.cb(.3,.22,.03,0,.05,0,'#fff8e8');g.cb(.07,.07,.02,0,.05,.02,'#ff5f86')}else if(k==='vata'){g.cyl(.025,.025,.6,0,-.25,0,'#f4ead8',5);g.ball(.28,0,.28,0,'#ffb3cc');g.ball(.19,.16,.16,.05,'#ffc8da');g.ball(.17,-.16,.2,0,'#ff9ab4')}else if(k==='bear'){const c='#b98a5a';g.ball(.2,0,0,0,c,{s:[1,1.15,.9]});g.ball(.17,0,.3,0,c);[-.12,.12].forEach(x=>{g.ball(.06,x,.43,0,c);g.ball(.07,x*1.5,.06,.06,c);g.ball(.08,x,-.18,.1,c);g.cb(.03,.04,.02,x*.5,.33,.16,'#1a1216')});g.ball(.08,0,.26,.13,'#f0d8b8');g.cb(.2,.06,.14,0,.15,.08,'#d8394a')}else if(k==='mand'){g.ball(.15,0,.05,0,'#f58a2a');g.cb(.07,.04,.05,0,.2,0,'#4f9e58')}else{const n=k==='rose'?1:13;for(let i=0;i<n;i++)g.ball(n>1?.12:.1,Math.cos(i*2.4)*.055*Math.sqrt(i)*1.4,.36-i*.008,Math.sin(i*2.4)*.055*Math.sqrt(i)*1.4,n>1?['#ff8fb0','#ffffff','#ff5f86'][i%3]:'#e03048',{seg:7,seg2:5});n>1?g.geo(new T.ConeGeometry(.24,.5,9),0,.06,0,'#fff0dc',{r:[Math.PI,0,0]}):g.cyl(.02,.02,.5,0,-.18,0,'#3f8a4a',5)}const m=g.mesh(null);m.position.set(0,-.5,.2);m.rotation.x=1.15;return m})();
 let held=null;function holdTick(){const k=!CS&&!MG&&!pose&&!CAFE?HOLD:null;if(k!==held){if(held)holdMesh(held).removeFromParent();held=k;if(k)(k==='lit2'?him:her).A[1].add(holdMesh(k))}if(k){const o=k==='lit2'?him:her;o.arm=[0,-1.15]}}
@@ -59,7 +64,7 @@ function drawWorld(o={}){const dt=beginFrame(),w=getWorld(M.id),S=w.S,tt=now();
   w.fx.begin();for(let i=wparts.length-1;i>=0;i--){const q=wparts[i];if(q.gy==null)q.gy=p.y;q.x+=q.vx*dt*60;q.y+=q.vy*dt*60;q.life-=dt;if(q.life<=0){wparts.splice(i,1);continue}w.fx.put(q.x/U,1+(q.gy-q.y)/U*1.3,(q.gy+6)/U,.5*Math.min(1,q.life),tt*3+i)}if(o.fx)o.fx(w.fx,tt);w.fx.end();
   const s=curStep(),need=s&&s.fetch&&M.id==='rostov'&&!cut?s.fetch.filter(f=>!st.cf.includes(f[0])):[];for(const k in w.items)w.items[k].visible=false;
   need.forEach(f=>{const sp=spot(f[2]),o2=w.items[f[0]]||(w.items[f[0]]=itemSprite(f[0],S));o2.visible=true;o2.position.set((sp.x+f[3][0])/U,1.1+Math.sin(tt*3)*.12,(sp.y+f[3][1])/U)});
-  const tg=!cut&&!MG&&!dCur&&!pose&&scene==='world'?target():null;w.arrow.visible=w.ring.visible=!!tg;if(tg){w.arrow.position.set(tg.x/U,3+Math.sin(tt*5)*.2,tg.y/U);w.arrow.rotation.y=tt*2;w.arrow.visible=Math.hypot(tg.x-p.x,tg.y-p.y)>30;w.ring.position.set(tg.x/U,.06,tg.y/U+.2);const k=1+Math.sin(tt*4)*.1;w.ring.scale.set(k,k,k)}road(w,tg,tt);
+  const tg=!cut&&!MG&&!dCur&&!pose&&scene==='world'?target():null;w.arrow.visible=w.ring.visible=!!tg;if(tg){w.arrow.position.set(tg.x/U,3+Math.sin(tt*5)*.2,tg.y/U);w.arrow.rotation.y=tt*2;w.arrow.visible=Math.hypot(tg.x-p.x,tg.y-p.y)>30;w.ring.position.set(tg.x/U,.06,tg.y/U+.2);const k=1+Math.sin(tt*4)*.1;w.ring.scale.set(k,k,k)}road(w,tg,tt);if(W.moreWorld)W.moreWorld(w,tt,cut);
   /* на прогулке герои чуть меньше — город вокруг просторнее; в сценах обычный рост */if(tp){her.g.scale.setScalar(.78);him.g.scale.setScalar(.82)}
   gl.render(S,camera);if(tp){her.g.scale.setScalar(.95);him.g.scale.setScalar(1)}return w}
 /* золотая дорожка: метки лежат на асфальте и бегут огоньком к цели */
@@ -78,8 +83,8 @@ W.arrow=()=>{if(CAFE||dCur||pose||busy||scene!=='world')return;const tg=target()
   if(q.ok&&q.X>n&&q.X<innerWidth-n){x=q.X;y=Math.max(top,Math.min(innerHeight*.6,q.Y))}
   else{const P=NV.pts,l=P[Math.min(P.length-1,NV.i+9)]||[tg.x,tg.y],r=proj(l[0]/U,.1,l[1]/U);if(inS(r))return;const a=Math.atan2(l[0]-p.x,l[1]-p.y)-Math.atan2(-Math.sin(CAMY),-Math.cos(CAMY));c=Math.sin(a)>0?'l':'r';x=c==='l'?n+16:innerWidth-n-16;y=innerHeight*.42}
   nvOn=1;const s=`${navLeft(tg)} м`,k=s+c;if(k!==nvS){nvS=k;nvB.textContent=c?'сюда':s;nvE.className=c}nvE.style.transform=`translate(${(x-n).toFixed(1)}px,${(y-34).toFixed(1)}px)`};
-const _render=render;W.render=()=>{nvOn=0;_render();const nd=nvOn?'flex':'none';if(nvE.style.display!==nd)nvE.style.display=nd;if(!CS&&!MG&&!mapOpen&&bubT>0){const bd=pose&&pose.id==='bed',q=bd?proj(him.g.position.x,3.5,him.g.position.z-2):proj(him.g.position.x,2.1,him.g.position.z);/* облачко не залезает на мини-карту и плашку */const y=Math.max(118,q.Y),mr=y<200?document.getElementById('mm').getBoundingClientRect().right:0;bubble.style.left=Math.max(mr+130,Math.min(innerWidth-130,q.X))+'px';bubble.style.top=y+'px'}};
+let bbN=0,bbR=[0,0,0,130,50];const _render=render;W.render=()=>{nvOn=0;_render();labelsEnd();const nd=nvOn?'flex':'none';if(nvE.style.display!==nd)nvE.style.display=nd;if(!CS&&!MG&&!mapOpen&&bubT>0){const bd=pose&&pose.id==='bed',q=bd?proj(him.g.position.x,3.5,him.g.position.z-2):proj(him.g.position.x,2.1,him.g.position.z);/* облачко не залезает на мини-карту и плашку */if(++bbN%12===1){const m=document.getElementById('mm').getBoundingClientRect(),k=document.getElementById('tasks').getBoundingClientRect();bbR=[m.right,k.right,k.height?k.bottom:0,bubble.offsetWidth/2+8,bubble.offsetHeight]}const X0=Math.max(bbR[3],Math.min(innerWidth-bbR[3],q.X)),y=Math.max(118,q.Y,X0-bbR[3]<bbR[1]?bbR[2]+bbR[4]+16:0),mr=y-bbR[4]<bbR[0]&&y<200?bbR[0]:0;bubble.style.left=bubble.style.top='0';bubble.style.transform=`translate3d(${Math.max(mr?mr+bbR[3]:0,X0).toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-100%)`}};
 flakes.length=0;
 const api={mk,por,now,proj,label,beginFrame,lens,idle,enter,actors,holdTick,drawWorld,getWorld,itemSprite,W};
-[places,scenes,kex,rides].forEach(m=>m.install(api));
+[places,scenes,kex,rides,games].forEach(m=>m.install(api));
 document.body.classList.add('d3');W.D3={T,Q,gl,camera,WORLDS,her,him,atlasUse,...api};

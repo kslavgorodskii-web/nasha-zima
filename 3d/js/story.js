@@ -21,7 +21,7 @@ export function story({enter,beginFrame,lens,now,por}){
     [-5.2,5.2].forEach(x=>{g.box(x-.5,1.04,-5.1,x+.5,3.1,-4.8,'#23242c');g.geo(new T.CylinderGeometry(.34,.34,.06,14),x,1.65,-4.78,'#3c3e4a',{r:[Math.PI/2,0,0]});g.geo(new T.CylinderGeometry(.2,.2,.06,12),x,2.5,-4.78,'#3c3e4a',{r:[Math.PI/2,0,0]})});
     for(let i=0;i<5;i++){const x=-6+i*3;g.cyl(.03,.03,1.1,x,7.9,2,'#5a4030',4);g.ball(.34,x,7.7,2,'#fff',{a:glow('#ffe6b0')})}
     // микрофон на стойке
-    g.cyl(.26,.26,.05,0,1.04,-5.55,'#1c1d24',12);g.cyl(.028,.028,1.32,0,1.08,-5.55,'#8a8f9c',6);g.geo(new T.CylinderGeometry(.04,.055,.28,8),0,2.43,-5.6,'#23242c',{r:[-.6,0,0]});g.ball(.085,0,2.56,-5.69,'#b8bdc8');
+    g.cyl(.26,.26,.05,0,1.04,-5.55,'#1c1d24',12);g.cyl(.028,.028,1.08,0,1.08,-5.55,'#8a8f9c',6);g.geo(new T.CylinderGeometry(.04,.055,.28,8),0,2.19,-5.6,'#23242c',{r:[-.6,0,0]});g.ball(.085,0,2.32,-5.69,'#b8bdc8');
     g.mesh(S);
     // ряды со школьниками: каждый ряд — один меш, чтобы зал дышал
     const rows=[],ht=['#4a2e20','#8a5a3c','#2a1c18','#c9a06a','#6a4630','#b5753f'],ct=['#f4f5fa','#2b3350','#f4f5fa','#262a3c','#e8c6cf','#f4f5fa','#5a6a94'];
@@ -31,13 +31,13 @@ export function story({enter,beginFrame,lens,now,por}){
         q.cb(.62,.6,.56,x+dx,1.64+y,z+.08,'#eec6a4');q.cb(.7,.2,.66,x+dx,1.96+y,z+.09,h);q.cb(.7,gr?.95:.5,.16,x+dx,(gr?1.5:1.75)+y,z+.38,h);[-.33,.33].forEach(d=>q.cb(.08,gr?.8:.32,.4,x+d+dx,(gr?1.56:1.82)+y,z+.12,h));
         [-.14,.14].forEach(d=>q.cb(.09,.13,.02,x+d+dx,1.68+y,z-.205,'#2a1c18'));q.cb(.14,.03,.02,x+dx,1.46+y,z-.205,'#d8606a');if(gr&&n%2)q.ball(.16,x+dx,2.1+y,z+.3,'#ffffff')}
       st.mesh(S);rows.push(q.mesh(S))}
-    const sp=new T.SpotLight('#fff0cc',165,26,.26,.5,1.6);sp.position.set(0,9.5,5);sp.target.position.set(0,1.6,-6);S.add(sp,sp.target);const cone=new T.Mesh(new T.ConeGeometry(1.9,9.4,24,1,true),new T.MeshBasicMaterial({color:'#ffeec0',transparent:true,opacity:.075,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}));cone.position.set(0,5.75,-6);S.add(cone);
-    const wl=new T.PointLight('#ffd09a',26,18,1.5);wl.position.set(0,6.6,3);S.add(wl);const hl=new T.PointLight('#ff9ab4',0,4,1.6);hl.position.set(SX+.9,2.6,SZ-1.1);S.add(hl);const fl=new T.PointLight('#ffe0b8',34,15,1.5);fl.position.set(0,5.4,-2.6);S.add(fl);atlasDone();return{S,rows,hl,he:new Hearts(26,S)}}
+    const sp=new T.SpotLight('#fff0cc',62,26,.26,.5,1.6);sp.position.set(0,9.5,5);sp.target.position.set(0,1.6,-6);S.add(sp,sp.target);const cone=new T.Mesh(new T.ConeGeometry(1.9,9.4,24,1,true),new T.MeshBasicMaterial({color:'#ffeec0',transparent:true,opacity:.045,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}));cone.position.set(0,5.75,-6);S.add(cone);
+    const wl=new T.PointLight('#ffd09a',15,18,1.5);wl.position.set(0,6.6,3);S.add(wl);const hl=new T.PointLight('#ff9ab4',0,4,1.6);hl.position.set(SX+.9,2.6,SZ-1.1);S.add(hl);const fl=new T.PointLight('#ffe0b8',22,15,1.5);fl.position.set(0,5.4,-2.6);S.add(fl);atlasDone();return{S,rows,hl,he:new Hearts(26,S)}}
   function hall(o,tm){const dt=beginFrame(),tt=now();H=H||mkHall();const{S,rows,hl,he}=H,sh=o.shot,clap=sh==='clap',self=/him|over/.test(sh);enter(S);her.nobag=1;
     rows.forEach((m,i)=>m.position.y=clap?Math.abs(Math.sin(tt*7+i*1.3))*.07:Math.sin(tt*1.3+i)*.008);
     const talk=/stage2|stage3|over|wide/.test(sh),glance=sh==='stage3'&&tm>1.6;her.arm=[-1.15+(talk?Math.sin(tt*2.2)*.18:0),talk?-.55+Math.sin(tt*2.7)*.4:-.15];const hx=sh==='stage'?1.9-1.9*ease(tm/2.2):0;her.set(hx,-6.15,sh==='clap'?0:glance?-.16:Math.sin(tt*.7)*.22,dt,1.04);her.h.rotation.x=talk?Math.sin(tt*4.4)*.045:clap?.22:0;
     him.sit=1;if(clap){const c=Math.sin(tt*15)*.16;him.arm=[-1.35,-1.35];him.set(SX,SZ,Math.PI,dt,.02);him.A[0].rotation.z=.38+c;him.A[1].rotation.z=-.38-c}else{him.arm=[-.75,-.75];him.set(SX,SZ,Math.PI-.18,dt,.02);him.A[0].rotation.z=him.A[1].rotation.z=0}him.h.rotation.x=-.12;him.h.rotation.z=self?Math.sin(tt*.9)*.07:0;
-    he.begin();if(self||clap)for(let i=0;i<9;i++){const a=(tt*.32+i/9)%1;he.put(SX+Math.sin(i*2.3+tt)*.5,2.35+a*2,SZ-.1+Math.cos(i*1.9)*.35,.55*Math.sin(a*3.14),tt*2+i)}he.end();hl.intensity=self?5+Math.sin(tt*3)*1.2:0;
+    he.begin();if(self||clap)for(let i=0;i<9;i++){const a=(tt*.32+i/9)%1;he.put(SX+Math.sin(i*2.3+tt)*.5,2.35+a*2,SZ-.1+Math.cos(i*1.9)*.35,.55*Math.sin(a*3.14),tt*2+i)}he.end();hl.intensity=self?2.4+Math.sin(tt*3)*1.2:0;
     aimSun(S,0,0);const P=por(),k=ease(tm/4.5);lens(P?52:40,1);
     if(sh==='wide')look(mix([0,6.4,11.4],[0,5,8.6],k),[0,2.2,-5]);else if(sh==='stage')look(mix([2.6,3.1,-.6],[1.1,2.9,-1.4],k),[0,2.35,-6]);else if(sh==='stage2')look(mix([-1.5,2.7,-2.2],[-.6,2.75,-2.9],k),[0,2.5,-6.2]);else if(sh==='stage3')look(mix([1.4,2.9,-2],[.9,2.8,-3.1],k),[0,2.5,-6.2]);
     else if(sh==='him')look(mix([1.35,2.6,.1],[.85,2.3,.45],k),[SX+.1,1.7,SZ]);else if(sh==='him2')look(mix([.75,2.2,.5],[.45,2.1,.75],k),[SX+.05,1.8,SZ]);else if(sh==='over')look(mix([-.05,2.85,5.9],[-.15,2.7,5.45],k),[-.95,2.1,-6]);else look(mix([3.8,4.6,-4],[2.4,3.7,-2.9],k),[-.7,1.3,2.6]);

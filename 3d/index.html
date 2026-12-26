@@ -883,7 +883,7 @@ const OUR=[
  {id:'flor',n:'Наш цветочный',x:1150,y:1894,oy:1882,s:0,h:3.9,r:60,t:['@С давай, когда вырастем, откроем цветочный','Вывеску я уже повесил ♥']},
  {id:'rink',n:'Каток',ride:'skate',go:'Кататься за ручку',x:2698,y:1262,oy:1250,s:0,h:3.9,r:80,t:['Пошли на каток, малыш','@С ладно. каток!']},
  {id:'alp',n:'Альпаки',ride:'alp',go:'Покормить альпак',x:2030,y:1312,ox:2070,oy:1276,s:0,h:3.6,r:90,t:['@С АЛЬПАКИИИ','Самая пушистая смотрит на тебя. Понимаю её']},
- {id:'poster',n:'Список Софы',x:1676,y:664,oy:652,s:13,h:4.1,t:['@* Список Софы: кино, альпаки, h2o, каток, лего','Вернусь, и пойдём по порядку']},
+ {id:'poster',n:'Список Софы',x:1676,y:664,oy:652,s:13,h:4.1,t:['@* Список Софы, 2025 год: кино, альпаки, h2o, каток, лего','Вернусь, и пойдём по порядку']},
  {id:'lego',n:'Лего-собака',x:1988,y:664,oy:650,s:20,h:3,t:['@С лего собака!','Соберём вдвоём?']},
  {id:'stop',n:'Остановка',x:470,y:666,oy:654,s:30,h:3.8,t:['@С я вышла, щас в Кекс пойду','Быстрее беги греться']},
  {id:'ozon',n:'Озон',x:3720,y:664,oy:650,s:28,h:3.7,t:['@С иду на озон. это последнее','Ты и вчера так говорила ♥']},
@@ -2367,11 +2367,11 @@ resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
-<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=d2b7bcd2", "./js/core.js": "./js/core.js?v=be884911", "./js/east.js": "./js/east.js?v=ee5e5e0c", "./js/games.js": "./js/games.js?v=3751ea88", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=0cf85bc4", "./js/look.js": "./js/look.js?v=81308e4c", "./js/main.js": "./js/main.js?v=7c135b57", "./js/ours.js": "./js/ours.js?v=a07a9412", "./js/places.js": "./js/places.js?v=ef50becf", "./js/rides.js": "./js/rides.js?v=ce554310", "./js/scenes.js": "./js/scenes.js?v=b3114f0d", "./js/story.js": "./js/story.js?v=802ef53d"}}</script>
+<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=d2b7bcd2", "./js/core.js": "./js/core.js?v=be884911", "./js/east.js": "./js/east.js?v=ee5e5e0c", "./js/games.js": "./js/games.js?v=3751ea88", "./js/houses.js": "./js/houses.js?v=716b727c", "./js/kex.js": "./js/kex.js?v=0cf85bc4", "./js/look.js": "./js/look.js?v=81308e4c", "./js/main.js": "./js/main.js?v=7c135b57", "./js/ours.js": "./js/ours.js?v=2f8ce891", "./js/places.js": "./js/places.js?v=ef50becf", "./js/rides.js": "./js/rides.js?v=ce554310", "./js/scenes.js": "./js/scenes.js?v=b3114f0d", "./js/story.js": "./js/story.js?v=802ef53d"}}</script>
 <script type="module" src="js/main.js?v=7c135b57"></script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='89284f34e5';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='aa63b42143';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(()=>{if(scene==='title')fresh()},60000)}/* посреди прогулки сама не перезапускается */
 </script>
 </body>

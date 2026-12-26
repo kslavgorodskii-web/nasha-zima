@@ -22,6 +22,11 @@ import hashlib,json
 V={f.name:hashlib.md5(f.read_bytes()).hexdigest()[:8] for f in sorted((R/'js').glob('*.js'))}
 imp=json.dumps({'imports':{f'./js/{n}':f'./js/{n}?v={v}' for n,v in V.items()}})
 rep('</body>',f'<script type="importmap">{imp}</script>\n<script type="module" src="js/main.js?v={V["main.js"]}"></script>\n</body>')
+# пока 3D не загрузилось, игру не начать: иначе на медленном интернете открывалась старая 2D-картинка
+rep('</body>','''<script>
+{const b=document.getElementById('start'),ok=()=>document.body.classList.contains('d3');let w=0,bad=0;b.addEventListener('click',e=>{if(ok())return;e.stopImmediatePropagation();e.preventDefault();if(bad){location.reload();return}if(w)return;b.textContent='Загружаю…';const t0=Date.now();w=setInterval(()=>{if(ok()){clearInterval(w);w=0;bad=0;resume()}else if(!bad&&Date.now()-t0>25000){bad=1;b.textContent='Ещё раз'}},150)},true)}
+</script>
+</body>''')
 # номер версии: игра сверяет его с сайтом и сама берёт новую (см. fresh ниже)
 ver=hashlib.md5(s.encode()).hexdigest()[:10]
 rep('</body>','''<script>

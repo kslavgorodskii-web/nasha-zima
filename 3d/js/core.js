@@ -30,6 +30,8 @@ export const atlasUse=()=>(ay+ah)/AH;
 export const MAT=new T.MeshStandardMaterial({map:tA,emissiveMap:tE,emissive:'#ffffff',emissiveIntensity:.85,vertexColors:true,roughness:.8,envMapIntensity:.5});MAT.defines={...MAT.defines,CITY:1};
 /* то же самое, но тает перед камерой: фонари, деревья, вывески */
 export const SEE=MAT.clone();SEE.defines={STANDARD:'',CITY:1,SEE:1};SEE.onBeforeCompile=q=>{q.uniforms.seeU=seeU};
+/* дом, к которому прижались спиной: перед героями в нём тает окошко */
+export const HSE=MAT.clone();HSE.defines={STANDARD:'',CITY:1,SEE:1,HOUSE:1};HSE.onBeforeCompile=SEE.onBeforeCompile;
 /* блестящая краска для машин */
 export const GLOSS=MAT.clone();GLOSS.roughness=.22;GLOSS.metalness=.15;GLOSS.envMapIntensity=1.5;GLOSS.defines={STANDARD:''};
 /* ящик со скруглёнными краями */
@@ -113,6 +115,7 @@ export function person(o){const g=new T.Group(),b=new T.Group();g.add(b);
     set(x,z,idle,dt,y=0){let vx=0,vz=0;if(this.lx!==null&&dt>0){vx=(x-this.lx)/dt;vz=(z-this.lz)/dt;if(Math.hypot(vx,vz)>30)vx=vz=0}this.lx=x;this.lz=z;const fk=this.fake!=null,s=fk?this.fake:Math.hypot(vx,vz);this.v+=(s-this.v)*Math.min(1,dt*12);
       const a=s>.6&&!fk?Math.atan2(vx,vz):idle;let d=a-this.face;d=Math.atan2(Math.sin(d),Math.cos(d));this.face+=d*Math.min(1,dt*(s>.6?11:7));this.ph+=dt*Math.min(s,9)*2.1;
       const w=Math.sin(this.ph)*Math.min(1,this.v/2)*.65;L[0].rotation.x=this.sit?-1.45:w;L[1].rotation.x=this.sit?-1.45:-w;A[0].rotation.x=this.arm?this.arm[0]:-w*.8;A[1].rotation.x=this.arm?this.arm[1]:w*.8;
+      /* руки: третье и четвёртое число — в сторону; поднятые выше плеч сами расходятся, чтобы не лезть в голову */for(let i=0;i<2;i++){const q=this.arm&&this.arm[i+2],e=Math.max(0,Math.min(1,(-A[i].rotation.x-1.8)/.7));A[i].rotation.z=q??(i?1:-1)*e*e*(3-2*e)*.55}
       b.position.y=Math.abs(Math.sin(this.ph))*.05*Math.min(1,this.v);b.scale.y=1+Math.sin(performance.now()/450+g.id)*.008;
       if(bag)bag.visible=!this.arm&&!this.sit&&!this.shut&&!this.nobag;this.bl-=dt;if(this.bl<0)this.bl=2.5+Math.random()*3;hd.material[4]=this.bl<.12||this.shut?f1:f0;g.position.set(x,y,z);g.rotation.set(0,this.face,0)}}}
 export const HERO={girl:1,skin:'#f6cfae',hair:'#b98a52',hair2:'#d9b271',hair3:'#c89c60',fit:'her',coat:'#d8393a',dark:'#a82a2e',light:'#ef6a5e',zip:'#ecd89c',bag:'#141418',gold:'#d9c27a',pants:'#cdd3db',crease:'#a9b1bc',wide:1,shoe:'#f6f6f6',sole:'#e4e6ec',cuff:'#a82a2e',eye:'#6fb4ee',eye2:'#1f4a86'};

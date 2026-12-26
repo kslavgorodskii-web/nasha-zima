@@ -1,6 +1,6 @@
 // Город: тот же план Ростова, что и в 2D, только объёмный
 import {phone,seeU} from './look.js';
-import {T,U,GB,PLAIN,glow,sign,cell,R,reseed,keepSeed,SNOWC,MAT,SEE,stage,glowTex,softTex,canvasTex,rbox,sky,water} from './core.js';
+import {T,U,GB,PLAIN,glow,sign,cell,R,reseed,keepSeed,SNOWC,MAT,SEE,HSE,stage,glowTex,softTex,canvasTex,rbox,sky,water} from './core.js';
 import {front,storefront,house,wall,hcells} from './houses.js';
 import {kexFront} from './kex.js';
 import {ours,street} from './ours.js';
@@ -47,6 +47,8 @@ export class Folds{constructor(){this.a=[];this.trees=[]}add(m,z0,h){this.a.push
     const cut=(b,u,w,e)=>{let t0=0,t1=L+e;for(let i=0;i<2;i++){const o=i?pz:px,d=i?w:u,lo=(i?b.min.z:b.min.x)-e,hi=(i?b.max.z:b.max.x)+e;if(Math.abs(d)<1e-6){if(o<lo||o>hi)return-1;continue}let a=(lo-o)/d,c=(hi-o)/d;if(a>c){const q=a;a=c;c=q}t0=Math.max(t0,a);t1=Math.min(t1,c);if(t0>t1)return-1}return t0};
     const ray=(u,w)=>{let t=L;for(const b of B){let k=cut(b,u,w,.35);if(k<0)continue;if(k<=.05){/* стоим у самой стены */k=cut(b,u,w,0);if(k<=0)continue;k=Math.max(.05,k-.35)}if(k<t)t=k}return t};
     let t=ray(ux,uz);for(let k=1;k<8;k++)for(const s of[-1,1]){const c=Math.cos(k*.05),n=Math.sin(k*.05)*s,r=ray(ux*c-uz*n,ux*n+uz*c);if(r<L)t=Math.min(t,r+(L-r)*k/8)}return t}
+  /* стена между камерой и героями: этому дому даём материал с окошком */
+  near(c){if(!c&&!this.hs)return;this.hs=!!c;for(const q of this.a){const m=q.m;if(m.material!==MAT&&m.material!==HSE)continue;const b=q.bb;m.material=c&&b&&c.x>b.min.x-1.5&&c.x<b.max.x+1.5&&c.z>b.min.z-2&&c.z<b.max.z+2?HSE:MAT}}
   tick(px,pz,dt,snap,cx=px,cz=pz+10,fold=true){/* на прогулке дома стоят целиком: камеру держит block(). В мультиках и мини-играх камера стоит южнее, там дома перед ней опускаем */
     if(this.fo!==fold){this.fo=fold;snap=true}this.a.forEach(q=>{const to=fold&&q.z0>pz-.6?Math.min(1,.24/q.h):1;let k=snap?to:q.k+(to-q.k)*Math.min(1,dt*7);if(Math.abs(k-to)<.001)k=to;if(q.fix&&k===q.k)return;q.k=q.m.scale.y=k;q.fix=1;if(q.m.updateMatrix){q.m.matrixAutoUpdate=false;q.m.updateMatrix()}});const L=Math.hypot(cx-px,cz-pz)||1,ux=(cx-px)/L,uz=(cz-pz)/L;
     /* на прогулке деревья и фонари не сжимаются: они тают в шейдере (SEE) */if(!fold&&!snap)return;this.trees.forEach(q=>{const a=(q.x-px)*ux+(q.z-pz)*uz,b=Math.abs((q.x-px)*uz-(q.z-pz)*ux),near=!fold?0:a>.8&&a<Math.max(L,11)&&b<4.2;const to=near?.12:q.s;if(q.k===to)return;q.k+=(to-q.k)*(snap?1:Math.min(1,dt*7));if(Math.abs(q.k-to)<.003)q.k=to;q.o.scale.setScalar(q.k)})}}
@@ -146,6 +148,7 @@ export function rostov(m){cells();const S=stage({fog:'#3a3c78',near:30,far:78}),
   const lm=inst(S,lampG(),lp,{mat:SEE});halos(S,lp);const doves=street(S,lp,(x,z)=>{const X=x*U/2,Y=z*U/2,G=m.geo;return G.HR.some(h=>Y>h[1]-2&&Y<h[2]+2&&X>0)||G.VR.some(v=>X>v[1]-2&&X<v[2]+2&&Y<1786)});const ot=ours({S});/* фонари и голые деревья — одним куском, но каждое умеет прятаться перед камерой */
   const hide=(im,list,w)=>{const q=new T.Object3D();if(im)list.forEach(([x,z,r,s],i)=>{const s0=s||1;let last=s0;F.trees.push({x,z,w,s:s0,k:s0,o:{scale:{setScalar(k){if(k===last||Math.abs(k-last)<.004&&k!==s0)return;last=k;q.position.set(x,0,z);q.rotation.y=r||0;q.scale.setScalar(k);q.updateMatrix();im.userData.put(i,q.matrix)}}}})})};
   hide(inst(S,bareG(),bare,{mat:SEE}),bare);hide(lm,lp,.75);
+  {const h=new T.Mesh(F.a[0].m.geometry,HSE);h.receiveShadow=h.castShadow=true;h.visible=false;S.add(h)}/* чтобы видеокарта подготовила его заранее */
   /* беседка, экран, карусель: камера в них не заезжает */ot.big.forEach(o=>{const bb=new T.Box3().setFromObject(o);/* мелкое (вывески, арки, ларьки) просто тает, камера из-за него не дёргается */if(Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z)<4.3){if(o.material===MAT)o.material=SEE}else if(bb.max.y>2.2)F.a.push({m:o,z0:-1e9,h:1,k:1,bb})});inst(S,benchG(),bench);hide(inst(S,pineG(),pine,{mat:SEE}),pine);
   S.add(sky());
   return{S,F,L:new Lamps(S,lp),id:'rostov',wheel:et.info,parts:ot.parts,tick:(dt,tt,x,z)=>{ot(tt);et(tt,x,z);doves&&doves(tt,x,z)},zone(x,z){const a=q=>{const dx=Math.max(q.x0-x,0,x-q.x1),dz=Math.max(q.z0-z,0,z-q.z1-3);return Math.max(0,1-Math.hypot(dx,dz)/6)};const n={...In(9,9),x1:In(10,9).x1};return Math.max(a(In(9,3)),a(In(10,3)),a(n)*.6)}}}

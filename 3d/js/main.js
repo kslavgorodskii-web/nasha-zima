@@ -2,7 +2,7 @@
 import {T,U,gl,camera,GB,glow,sign,SNOWC,MAT,GLOSS,Q,her,him,Hearts,Snow,aimSun,atlasDone,atlasUse} from './core.js';
 import {rostov,carG} from './city.js';
 import {seeU} from './look.js';
-// все сцены грузятся сразу: если хоть один файл не пришёл, остаётся целая 2D-игра
+// все сцены грузятся сразу: пока хоть один файл не пришёл, кнопка на заставке ждёт (см. build.py)
 import * as places from './places.js';
 import * as scenes from './scenes.js';
 import * as kex from './kex.js';

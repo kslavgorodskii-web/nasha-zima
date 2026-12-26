@@ -1,6 +1,7 @@
 // Дома и магазины: стены, окна, витрины с товаром, вывески, балконы, крыши
 import {T,GB,PLAIN,glow,sign,cell,R,SNOWC} from './core.js';
 import {roofTop,awn,cells} from './city.js';
+import {crown} from './rostov.js';
 /* рисовалка: обычный слой и свечение */
 const pen=c=>{const r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
   r.o=(x,y,q,k,e=1)=>{for(let j=-q;j<=q;j++){const h=Math.sqrt(q*q-j*j)*e;r(x-h,y+j,h*2+1,1,k)}};r.tri=(x,y,w,h,k,d=1)=>{for(let j=0;j<h;j++){const q=w*(d>0?1-j/h:j/h)/2;r(x-q,y+j,q*2+1,1,k)}};return r};
@@ -75,7 +76,7 @@ export function wall(g,x0,x1,y0,y1,z,mat,col){const q=hcells().w[mat],mw=WW/PU,m
 const pq=(g,x0,x1,y0,y1,z,uv)=>g.quad([x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z],[0,0,1],uv,'#fff');
 /* этажи с окнами: o={mat,col,floors,bays,win,skip,lit,trim,bal,ac,hat} */
 export function front(g,x0,x1,y0,y1,z,o){const H=hcells(),w=x1-x0,nf=o.floors||Math.max(1,Math.round((y1-y0)/1.95)),nb=o.bays||Math.max(2,Math.round(w/1.55)),fh=(y1-y0)/nf,bw=w/nb,ww=Math.min(o.win===3?1.3:1.02,bw*.7)/2,wh=Math.min(1.42,fh*.72),tr=o.trim||'#fbf6ec';wall(g,x0,x1,y0,y1,z+.02,o.mat,o.col);
-  for(let r=0;r<nf;r++){const y=y0+r*fh+(fh-wh)*.42;if(r&&o.band!==0)g.box(x0,y0+r*fh-.06,z,x1,y0+r*fh+.06,z+.1,tr);for(let i=0;i<nb;i++){if(o.skip&&o.skip(i,r))continue;const x=x0+(i+.5)*bw,lit=R()<(o.lit??.6),k=lit?R()*7|0:7+(R()*3|0);pq(g,x-ww,x+ww,y,y+wh,z+.05,H.win[o.win||0][k]);
+  for(let r=0;r<nf;r++){const y=y0+r*fh+(fh-wh)*.42;if(r&&o.band!==0)g.box(x0,y0+r*fh-.06,z,x1,y0+r*fh+.06,z+.1,tr);for(let i=0;i<nb;i++){if(o.skip&&o.skip(i,r))continue;const x=x0+(i+.5)*bw,lit=R()<(o.lit??.6),k=lit?(o.in?o.in[R()*o.in.length|0]:R()*7|0):7+(R()*3|0);pq(g,x-ww,x+ww,y,y+wh,z+.05,H.win[o.win||0][k]);
       const bal=o.bal&&r>0&&R()<o.bal;if(bal){const c=o.mat==='panel'?['#7fa0b8','#c8a078','#a8b890'][R()*3|0]:0;g.box(x-ww-.22,y-.2,z,x+ww+.22,y-.1,z+.62,'#b8b2c0');if(c){g.box(x-ww-.2,y-.1,z+.5,x+ww+.2,y+.42,z+.6,c);[-1,1].forEach(s=>g.box(x+s*(ww+.2)-.04,y-.1,z,x+s*(ww+.2)+.04,y+.42,z+.6,c))}else{for(let q=-ww-.2;q<=ww+.21;q+=.17)g.box(x+q-.018,y-.1,z+.54,x+q+.018,y+.42,z+.58,'#23263a');g.box(x-ww-.22,y+.42,z+.5,x+ww+.22,y+.48,z+.62,'#23263a')}g.box(x-ww-.2,y+.48,z+.5,x+ww+.2,y+.54,z+.62,SNOWC);if(R()<.4)[-.3,0,.3].forEach(d=>g.ball(.12,x+d,y+.55,z+.56,['#ff8fb0','#ffd36b','#fff'][R()*3|0],{seg:6,seg2:4}))}
       else{g.box(x-ww-.08,y-.1,z,x+ww+.08,y-.02,z+.17,tr);g.box(x-ww-.06,y-.02,z+.05,x+ww+.06,y+.03,z+.17,SNOWC)}
       if(o.hat){if(r%2===0||nf<3)g.geo(new T.CylinderGeometry(ww+.16,ww+.16,.16,3),x,y+wh+.1,z+.06,tr,{r:[Math.PI/2,Math.PI,0],s:[1,1,.42]});else g.box(x-ww-.1,y+wh+.02,z,x+ww+.1,y+wh+.13,z+.18,tr)}
@@ -110,14 +111,27 @@ function pitched(g,x0,x1,h,z0,z,col,rc){const rh=1.75,ov=.42,zm=(z0+z)/2,d=z+ov-
   const n=Math.max(1,Math.round((x1-x0)/3.4));for(let i=0;i<n;i++){const x=x0+(i+.5)*(x1-x0)/n,zz=z-.35;g.box(x-.55,h+.3,zz-1.2,x+.55,h+1.35,zz,col);pq(g,x-.34,x+.34,h+.42,h+1.26,zz+.03,hcells().win[0][R()*7|0]);g.quad([x-.75,h+1.28,zz+.2],[x,h+1.85,zz+.2],[x,h+1.85,zz-1.3],[x-.75,h+1.28,zz-1.3],[-.6,.8,0],PLAIN,SNOWC);g.quad([x,h+1.85,zz+.2],[x+.75,h+1.28,zz+.2],[x+.75,h+1.28,zz-1.3],[x,h+1.85,zz-1.3],[.6,.8,0],PLAIN,SNOWC);g.quad([x-.6,h+1.32,zz+.02],[x+.6,h+1.32,zz+.02],[x,h+1.8,zz+.02],[x,h+1.8,zz+.02],[0,0,1],PLAIN,'#fbf6ec')}return rh}
 function chimney(g,x,y,z){g.box(x-.25,y,z-.25,x+.25,y+1,z+.25,'#8a5a4a');g.box(x-.32,y+1,z-.32,x+.32,y+1.14,z+.32,SNOWC)}
 function flat(g,x0,x1,h,z0,z,tr){roofTop(g,x0,x1,h,z0,z);g.box(x0,h+.16,z-.16,x1,h+.52,z+.04,tr);g.box(x0-.03,h+.52,z-.2,x1+.03,h+.6,z+.08,SNOWC);if(R()<.75)chimney(g,x0+1+R()*(x1-x0-2),h+.2,z-1.6-R()*2);if(R()<.45){const x=x0+.8+R()*(x1-x0-1.6);g.box(x-.02,h+.2,z-1,x+.02,h+1.9,z-.96,'#3a3f52');[1.1,1.4,1.7].forEach((y,i)=>g.box(x-.4+i*.08,h+y,z-1,x+.4-i*.08,h+y+.03,z-.96,'#3a3f52'))}}
-const ST=[{mat:'plaster',win:1,hat:1,bal:.2,trim:'#fbf6ec',pil:1,cols:['#f0d596','#eab8a6','#b8d4dc','#d2e2c2','#e8c4cc','#d8cae8']},{mat:'brick',win:0,roof:1,bal:.1,trim:'#f4e8d4',cols:['#c8694f','#b85a48','#d08a5e','#a8584a']},{mat:'panel',win:3,bal:.45,ac:.22,trim:'#d8dce8',band:0,cols:['#cfd8e4','#e2d8c8','#c8d8cc','#dccad0']},{mat:'stone',win:0,hat:1,bal:.18,trim:'#fff6e4',pil:1,bay:1,cols:['#e6cf9e','#d9c2a0','#e8d8b8','#cfc2b0']},{mat:'wood',win:2,roof:1,trim:'#f8ecd4',cols:['#8fb0b8','#c8a068','#9ab48a','#c88a7a']},{mat:'brick',win:1,hat:1,trim:'#fff4e0',pil:1,cols:['#b5604c','#c87a58','#9c5448']}];
+const ST=[{mat:'plaster',win:1,hat:1,bal:.2,trim:'#fbf6ec',pil:1,cols:['#f0d596','#eab8a6','#b8d4dc','#d2e2c2','#e8c4cc','#d8cae8']},{mat:'brick',win:0,roof:1,bal:.1,trim:'#f4e8d4',cols:['#c8694f','#b85a48','#d08a5e','#a8584a']},{mat:'panel',win:3,bal:.45,ac:.22,trim:'#d8dce8',band:0,cols:['#cfd8e4','#e2d8c8','#c8d8cc','#dccad0']},{mat:'stone',win:0,hat:1,bal:.18,trim:'#fff6e4',pil:1,bay:1,cols:['#e6cf9e','#d9c2a0','#e8d8b8','#cfc2b0']},{mat:'wood',win:2,roof:1,trim:'#f8ecd4',cols:['#8fb0b8','#c8a068','#9ab48a','#c88a7a']},{mat:'brick',win:1,hat:1,trim:'#fff4e0',pil:1,cols:['#b5604c','#c87a58','#9c5448']},
+/* дальше — настоящие ростовские дома, по снимкам 2024–2025 годов */
+/* 6 Пушкинская 108: розовый кирпич, серая лепнина */{mat:'brick',win:1,hat:1,bal:.28,trim:'#ddd3c8',pil:1,top:'bal',cols:['#c9827a','#c4766c']},
+/* 7 Пушкинская 72: светло-жёлтый, белые наличники */{mat:'plaster',win:0,hat:1,trim:'#fbf7ea',pil:1,top:'tri',cols:['#ecdba2','#e8d398','#efe2b6']},
+/* 8 Пушкинская 116: серо-кремовый, полукруглый аттик */{mat:'plaster',win:1,hat:1,bal:.16,trim:'#f3efe2',pil:1,top:'arc',cols:['#d6d0bc','#cdc7b4','#ddd8c8']},
+/* 9 Социалистическая 41: старый бурый кирпич */{mat:'brick',win:1,hat:1,trim:'#b8977a',pil:1,top:'par',cols:['#96694c','#a07254','#8a5f48']},
+/* 10 Социалистическая 162: тёмно-красный кирпич, ступенчатые щипцы */{mat:'brick',win:1,hat:1,trim:'#e9dccb',pil:1,top:'step',cols:['#9c4638','#a65040']},
+/* 11 Станиславского 52: охристый, с арками */{mat:'stone',win:1,hat:1,bal:.2,trim:'#f6e6bc',pil:1,top:'arc',cols:['#dfb469','#d9ad60']},
+/* 12 Большая Садовая: сталинский, балюстрада с вазами */{mat:'stone',win:0,hat:1,bal:.14,trim:'#f1ece1',pil:1,bay:1,top:'bal',cols:['#d8d1c4','#cabfae','#e2dcd0']},
+/* 13 Дом Генч-Оглуева: рыжий кирпич в полоску, угловой шпиль */{mat:'brick',win:1,hat:1,bal:.12,trim:'#f5ead8',pil:1,stripe:1,top:'spire',cols:['#c56c4e','#cc7658']},
+/* 14 Пушкинская 107: песочный кирпич, застеклённые балконы */{mat:'brick',win:3,bal:.42,ac:.2,trim:'#ead9b4',band:0,cols:['#d9b776','#cfa968']}];
+/* какие дома стоят на какой улице */
+export const STREET={0:[9,2,7,14,10],1:[7,9,8,10,6,14],2:[6,7,8,11,14,6],3:[12,13,8,11,12,6],4:[9,7,8,10],5:[9,10,8,7],6:[11,6,8,9],7:[9,8,6,10],8:[9,7,14],9:[8,14,11,7]};
 let last=-1;
 /* целый дом. shop — номер магазина или null; возвращает высоту */
-export function house(g,x0,x1,z0,z,h,o={}){hcells();const side=cells();let s=o.st??(R()*ST.length|0);if(s===last&&o.st==null)s=(s+1)%ST.length;last=s;const q=ST[s],col=q.cols[R()*q.cols.length|0],w=x1-x0,shop=o.shop!=null?SHOPS[o.shop%SHOPS.length]:null,G=shop?2.9:.5,tr=q.trim;if(q.roof)h-=.7;g.box(x0,0,z0,x1,h,z,col,{s:side});
+export function house(g,x0,x1,z0,z,h,o={}){hcells();const side=cells();const pl=o.pool||[0,1,2,3,4,5];let s=o.st??pl[R()*pl.length|0];if(s===last&&o.st==null)s=pl[(pl.indexOf(s)+1)%pl.length];last=s;const q=ST[s],col=q.cols[R()*q.cols.length|0],w=x1-x0,shop=o.shop!=null?SHOPS[o.shop%SHOPS.length]:null,G=shop?2.9:.5,tr=q.trim;if(q.roof)h-=.7;g.box(x0,0,z0,x1,h,z,col,{s:side});
   if(shop)storefront(g,x0+.06,x1-.06,z,shop);else{g.box(x0,0,z,x1,.5,z+.16,'#8a8494');g.box(x0,.5,z,x1,.55,z+.2,SNOWC)}
   const nb=Math.max(2,Math.round(w/1.55)),nf=Math.max(1,Math.round((h-G-.3)/1.95)),ei=nb>>1,bay=q.bay&&w>6&&nf>1;front(g,x0,x1,G,h-.2,z,{...q,col,bays:nb,floors:nf,lit:.64,skip:shop?(bay?(i)=>i===ei:null):(i,r)=>i===ei&&(r===0||bay)});
+  if(q.stripe)for(let y=G+.35;y<h-.5;y+=.62)g.box(x0,y,z,x1,y+.16,z+.04,tr);
   if(!shop){const x=x0+(ei+.5)*w/nb;pq(g,x-.62,x+.62,0,1.82,z+.21,hcells().en);g.box(x-.66,0,z,x+.66,1.86,z+.2,tr);g.box(x-.95,1.95,z,x+.95,2.05,z+.8,tr);g.box(x-.97,2.05,z,x+.97,2.13,z+.83,SNOWC);g.box(x-.8,0,z+.2,x+.8,.14,z+.7,'#b8b2c0');g.cb(.16,.2,.12,x+.82,1.65,z+.2,'#fff',{a:glow('#ffd98a')})}
   if(bay){const x=x0+(ei+.5)*w/nb,y0=G+.15,y1=h-.1;g.box(x-.85,y0,z,x+.85,y1,z+.55,col,{s:PLAIN});front(g,x-.85,x+.85,y0+.1,y1-.1,z+.56,{...q,col,bays:1,floors:nf,bal:0,hat:0,lit:.85});g.geo(new T.ConeGeometry(1.25,1.3,4),x,y1+.85,z+.05,'#4f7a74',{r:[0,Math.PI/4,0]});g.geo(new T.ConeGeometry(.62,.66,4),x,y1+1.2,z+.05,SNOWC,{r:[0,Math.PI/4,0]})}
   if(q.pil)[x0+.16,x1-.16].forEach(x=>{g.box(x-.16,G,z,x+.16,h-.2,z+.14,tr);g.box(x-.22,h-.5,z,x+.22,h-.28,z+.2,tr)});else g.cyl(.06,.06,h-G,x1-.14,G,z+.12,'#8a90a0',6);
   g.box(x0,h-.24,z,x1,h,z+.26,tr);if(q.pil)for(let x=x0+.3;x<x1-.2;x+=.55)g.box(x-.08,h-.38,z,x+.08,h-.24,z+.2,tr);
-  if(q.roof)return h+pitched(g,x0,x1,h,z0,z,col,RC[R()*4|0]);flat(g,x0,x1,h,z0,z,tr);return h+.6}
+  if(q.roof)return h+pitched(g,x0,x1,h,z0,z,col,RC[R()*4|0]);if(q.top){roofTop(g,x0,x1,h,z0,z);if(R()<.7)chimney(g,x0+1+R()*(x1-x0-2),h+.2,z-2-R()*1.5);return h+crown(g,q.top,x0,x1,h,z,col,tr)}flat(g,x0,x1,h,z0,z,tr);return h+.6}

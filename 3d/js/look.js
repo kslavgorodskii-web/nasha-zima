@@ -20,7 +20,11 @@ vWP=(modelMatrix*q).xyz;}`);
   f=rp(f,'#include <map_fragment>',`
 #ifdef SEE
 /* фонарь или дерево у самой камеры и прямо перед героями тает мелкой сеточкой, без рывков */
-{float z=vViewPosition.z,q=length(-vViewPosition.xy/z-seeU.xy/seeU.z),a=min(smoothstep(.9,3.,z),max(smoothstep(.12,.42,q),smoothstep(seeU.z-1.3,seeU.z-.5,z)));a=(a-.28)/.6;if(seeU.w>0.&&a<=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;}
+{float z=vViewPosition.z,q=length(-vViewPosition.xy/z-seeU.xy/seeU.z),a=min(smoothstep(.9,3.,z),max(smoothstep(.12,.42,q),smoothstep(seeU.z-1.3,seeU.z-.5,z)));
+#ifdef HOUSE
+a=1.-clamp(seeU.w-1.,0.,1.)*(1.-max(smoothstep(.95,1.5,q),smoothstep(seeU.z-.75,seeU.z-.35,z)));
+#endif
+a=(a-.28)/.6;if(seeU.w>0.&&a<=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;}
 #endif
 #ifdef GROUND
 {vec2 sz=vec2(textureSize(map,0)),w=vec2(vn(vWP.xz*2.6),vn(vWP.xz*2.6+31.7))-.5;vec2 q=vMapUv*sz+w*.8-.5,fr=fract(q);q=floor(q)+.5+smoothstep(.15,.85,fr);diffuseColor*=texture2D(map,clamp(q/sz,vec2(.0005),vec2(.9995)));}

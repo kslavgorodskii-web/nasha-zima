@@ -15,7 +15,9 @@ function icons(){for(const id in ART)if(!ICON[id])ICON[id]=mkCanvas(16,16,c=>ART
 
 /* ---------- мини-игры: правила. Картинка — в 3d/js/games.js ---------- */
 const hint=(m,a,c)=>{if(m.t>3.2||!m.tip)return;const cx=VW>>1,y=(VH*.13|0)+26,z=VW<300?6:7;px(b,0,y-20,VW,38,'rgba(20,14,34,.72)');txt(b,a,cx,y-9,'#ffe3ea',z);txt(b,c,cx,y+8,'#ffd36b',z)};
-const bar=(...A)=>{px(b,0,0,VW-(VW>330?96:0),22,'rgba(20,14,34,.8)');const w=VW-(VW>330?96:0);A.forEach(([s,c],i)=>txt(b,s,w*(i+.5)/A.length,11,c||'#ffe3ea',VW<330?6:8))};
+/* цель миссии рядом со счётом: «Этажей 4/13», набрали — зелёным */
+const goalBar=A=>{const s=R.s;if(!s||s.t!=='mini'||!s.need||!MG||MG.type!==s.g||MD[s.g].lo||A[0][0].includes('/'))return A;const n=goalN(s);return[[A[0][0].replace(/\d+/,v=>v+'/'+n),MG.score>=n?'#9be0a8':A[0][1]],...A.slice(1)]};
+const bar=(...A)=>{A=goalBar(A);px(b,0,0,VW-(VW>330?96:0),22,'rgba(20,14,34,.8)');const w=VW-(VW>330?96:0);A.forEach(([s,c],i)=>txt(b,s,w*(i+.5)/A.length,11,c||'#ffe3ea',VW<330?6:8))};
 const big=(m,s)=>{if(m.fin)txt(b,s,VW>>1,VH*.3|0,'#ffd36b',12)};
 const pop=(m,s,sec=1)=>{m.msg=s;m.mt=sec};
 const finTick=(m,dt)=>{if(!m.fin)return false;m.done+=dt;if(m.done>1.7)endMini();return true};
@@ -215,7 +217,7 @@ function tick(dt){noteTick(dt);if(scene==='title')return;frm++;
   if(hintT){const h=hintT;if(h.gone()){hintT=null}}
   events(dt)}
 function mTick(dt){const s=R.s;if(!s)return;const N=(x,y,r)=>Math.hypot(p.x-x,p.y-y)<r,adv=()=>{R.s=null;R.T=null;if(s.talk)R.q.push(()=>talk(...s.talk));R.q.push(next)};
-  if(s.t==='mini'){if(s.at&&!R.go){if(scene==='world'){const q=tgo(s);if(N(q.x,q.y,30)){R.go=1;R.res=null;R.q.push(()=>startMini(s.g))}}return}if(R.res&&R.res.k===s.g){const r=R.res;R.res=null;const g=MD[s.g],n=goalN(s),ok=!s.need||(g.lo?r.v<=n:r.v>=n);if(ok&&!r.quit)adv();else again(r.quit?'Ушли посреди игры. Доиграем?':`Почти! Надо ${n}, а вышло ${r.v}`)}return}
+  if(s.t==='mini'){if(s.at&&!R.go){if(scene==='world'){const q=tgo(s);if(N(q.x,q.y,30)){R.go=1;R.res=null;R.q.push(()=>{startMini(s.g);/* на экране — цель миссии, а не обычная */if(MG&&MG.need!=null&&s.need)MG.need=goalN(s)})}}return}if(R.res&&R.res.k===s.g){const r=R.res;R.res=null;const g=MD[s.g],n=goalN(s),ok=!s.need||(g.lo?r.v<=n:r.v>=n);/* цель уже набрана — «Хватит» тоже засчитывается */if(ok&&(!r.quit||s.need&&!g.lo))adv();else again(r.quit?'Ушли посреди игры. Доиграем?':`Почти! Надо ${n}, а вышло ${r.v}`)}return}
   if(scene!=='world'||M.id!==(s.map||(R.ch?M.id:'rostov')))return;
   if(R.T!=null&&chl.style.display!=='flex'&&!mapOpen){R.T-=dt;if(R.T<=0){if(s.t==='hide'){R.hid=null;bot.x=p.x-24;bot.y=p.y;R.q.push(()=>talk('Ку-ку! Я тут!','@С так нечестно хахахаха'))}else R.q.push(()=>talk(pick(['Чуть-чуть не успели!','Фух… Почти!'])));again('Время вышло. Ещё раз?');return}}
   if(s.t==='go'){const q=tgo(s);if(N(q.x,q.y,s.intro?42:26)){sfx('ok');if(s.intro)reach();else adv()}return}

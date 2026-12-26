@@ -34,6 +34,8 @@ export const SEE=MAT.clone();SEE.defines={STANDARD:'',CITY:1,SEE:1};SEE.onBefore
 export const HSE=MAT.clone();HSE.defines={STANDARD:'',CITY:1,SEE:1,HOUSE:1};HSE.onBeforeCompile=SEE.onBeforeCompile;
 /* блестящая краска для машин */
 export const GLOSS=MAT.clone();GLOSS.roughness=.22;GLOSS.metalness=.15;GLOSS.envMapIntensity=1.5;GLOSS.defines={STANDARD:''};
+/* машины: такие же блестящие, но тают, если встали между камерой и героями */
+export const CARM=GLOSS.clone();CARM.defines={STANDARD:'',SEE:1};CARM.onBeforeCompile=q=>{q.uniforms.seeU=seeU};
 /* ящик со скруглёнными краями */
 const rbs={};export function rbox(w,h,d,r=.1,s=4){return rbs[[w,h,d,r,s]]??=(()=>{const g=new T.BoxGeometry(w,h,d,s,s,s),P=g.attributes.position,N=g.attributes.normal,v=new T.Vector3(),c=new T.Vector3();r=Math.min(r,w/2,h/2,d/2);const X=w/2-r,Y=h/2-r,Z=d/2-r,
   // узлы сетки сдвигаем к краям, чтобы скругление было гладким

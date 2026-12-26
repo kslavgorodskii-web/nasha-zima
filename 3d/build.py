@@ -7,6 +7,8 @@ assert s.count('<script src="more.js"></script>')==1;s=s.replace('<script src="m
 def rep(a,b):
     global s
     assert s.count(a)==1,(a[:60],s.count(a));s=s.replace(a,b)
+# названия больших зданий есть на 3D-вывесках; плоские 2D-надписи вылезали из-под домов на дорогу
+for t in("'СТАРШАЯ ГИМНАЗИЯ · 10–11',sx+124,sy-8,'#fff3cf',6","'МЛАДШАЯ ГИМНАЗИЯ · ВРУЧЕНИЕ',sx+124,sy-8,'#fff3cf',6","'ГОРОДСКАЯ ДУМА',ix0+dw/2,dy+4,'#fff3cf',5","'ВОКЗАЛ',155,sy+28,'#3a2a24',6","'ЦЕНТРАЛЬНЫЙ РЫНОК',(ix0+mx1)>>1,iy1-6,'#3a2a24',5","'ТЕАТР',cx,iy0+18,'#3a2a24',8"):rep(f"txt(w,{t});","")
 # размеры машины как у 3D-модели
 rep("c.h?{x:c.x-35,y:c.y-15,w:70,h:17}:{x:c.x-15,y:c.y-28,w:30,h:30};","c.h?{x:c.x-33,y:c.y-26,w:66,h:33}:{x:c.x-15,y:c.y-51,w:30,h:69};")
 for f in('facadeOld','facade'):

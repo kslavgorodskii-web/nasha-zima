@@ -987,7 +987,7 @@ function playCut(n){CS={a:CUTS[n](),i:-1,t:0,bar:0,sub:'',subShown:0,ov:null,ph:
 function nextAct(){const c=CS;c.i++;c.t=0;const a=c.a[c.i];if(!a){c.end=true;return}
   if(a.fx)a.fx();if('ov' in a&&a.ov===null)c.ov=null;
   c.sub=a.sub||'';c.subShown=0;
-  if(a.cam){a.from={x:cam.x+VW/2,y:cam.y+VH/2};if(!a.d)setCam(a.cam[0],a.cam[1])}
+  if(a.cam){a.from={x:cam.x+VW/2,y:cam.y+VH/2};if(!a.d||Math.hypot(a.from.x-a.cam[0],a.from.y-a.cam[1])>700){/* далеко — сразу на месте, а не полёт через весь город */setCam(a.cam[0],a.cam[1]);a.from={x:a.cam[0],y:a.cam[1]}}}
   if(a.scene)c.ov=Object.assign({scene:a.scene,t:0},a.opt||{});
   if(a.title)c.ov={title:a.title,t:0,d:a.d||3};
   if(a.phone){const ph=Object.assign({t:0,at:[]},a.phone);let tt=0.6;ph.msgs.forEach(m=>{tt+=0.5+Math.min(2,m[1].length*0.05);ph.at.push(tt)});ph.total=tt+1.8;c.ph=ph}}
@@ -1008,7 +1008,7 @@ function cutTick(dt){const c=CS;SHK.e=Math.max(0,SHK.e-dt*.8);SHK.x*=Math.max(0,
   c.bar=Math.min(1,c.bar+dt*2.5);
   const a=c.a[c.i];c.t+=dt;let done=true;
   if(a.cam&&a.d){const k=Math.min(1,c.t/a.d),e=ease(k);setCam(a.from.x+(a.cam[0]-a.from.x)*e,a.from.y+(a.cam[1]-a.from.y)*e)}
-  else if(!a.cam&&!c.ov){const cx=(p.x+bot.x)/2,cy=(p.y+bot.y)/2-20;setCam(cam.x+VW/2+(cx-cam.x-VW/2)*Math.min(1,dt*3),cam.y+VH/2+(cy-cam.y-VH/2)*Math.min(1,dt*3))}
+  else if(!a.cam&&!c.ov){const cx=(p.x+bot.x)/2,cy=(p.y+bot.y)/2-20,q=Math.hypot(cx-cam.x-VW/2,cy-cam.y-VH/2)>900?1:Math.min(1,dt*3);setCam(cam.x+VW/2+(cx-cam.x-VW/2)*q,cam.y+VH/2+(cy-cam.y-VH/2)*q)}
   if(a.walk)a.walk.forEach(([who,x,y])=>{const o=who==='p'?p:bot,dx=x-o.x,dy=y-o.y,d=Math.hypot(dx,dy);
     if(d>1){done=false;const s=Math.min(d,(a.spd||45)*dt);o.x+=dx/d*s;o.y+=dy/d*s;if(Math.abs(dx)>Math.abs(dy)){o.dir='side';o.fl=dx<0}else o.dir=dy<0?'up':'down';o.ft+=dt;o.fr=Math.floor(o.ft*8)%4}else{o.fr=0;o.ft=0}});
   const dur=Math.max(a.d||0,a.sub?a.sub.length/22+2:0);/* фраза печатается и ещё 2 секунды стоит */if(c.t<dur)done=false;
@@ -1578,7 +1578,7 @@ function jumpTo(i,cs){try{if(!localStorage.getItem(BACK)){posSave();localStorage
   dq.length=afterQ.length=queue.length=0;dCur=null;dlg.style.display='none';document.body.classList.remove('dl','cafe');CS=null;if(MG&&MG.music)setMusic(false);MG=null;pose=null;CAFE=null;busy=choiceOpen=mapOpen=false;bubT=0;bubble.style.opacity=0;chEl.style.display=chl.style.display='none';
   scene='world';st.intro=1;st.ch=i;st.cs=cs;st.cf=[];const s=CH[i].steps[cs],q=stepPos(s)||MAPS.rostov.spots.house;useMap(s.map||'rostov');const L=M.id==='sochi'?[78,232]:freeNear(q.x-120,q.y+8);p.x=L[0];p.y=L[1];p.dir='down';bot.x=p.x-20;bot.y=p.y;steps.length=0;trail.length=0;CAMY=M.id==='sochi'?-1.25:0;CAMP=0;fadeA=1.6;stepKey();save();chapter(`Глава ${i+1}<br>${CH[i].n}`,3)}
 function jumpBack(){const v=readSave(BACK);if(!v)return;for(const k in st)delete st[k];Object.assign(st,v);save();localStorage.removeItem(BACK);scene='title';location.reload()}
-function openJump(){const go=(j,n)=>`<button data-j="${j}">${n}</button>`;chl.innerHTML='<div class="cb"><div class="ct">Главы · проверка</div><div class="gn">Это видишь только ты. Твоё прохождение сохранится, его можно вернуть внизу</div>'+CH.map((c,i)=>`<div class="gf"><span style="flex:1">${i<st.ch?'✓':i===st.ch?'▶':'○'} ${i+1}. ${c.n}</span>${i===2?go('2,2','К морю'):''}${go(i+',0','Играть')}</div>`).join('')+(localStorage.getItem(BACK)?'<button id="jback">Вернуть моё прохождение</button>':'')+'<button id="chok">Закрыть</button></div>';chl.style.display='flex';
+function openJump(){const go=(j,n)=>`<button data-j="${j}">${n}</button>`;chl.innerHTML='<div class="cb dl"><div class="ct">Главы · проверка</div><div class="gn">Это видишь только ты. Твоё прохождение сохранится, его можно вернуть внизу</div><div class="bd">'+CH.map((c,i)=>`<div class="gf"><span style="flex:1">${i<st.ch?'✓':i===st.ch?'▶':'○'} ${i+1}. ${c.n}</span>${i===2?go('2,2','К морю'):''}${go(i+',0','Играть')}</div>`).join('')+'</div>'+(localStorage.getItem(BACK)?'<button id="jback">Вернуть моё прохождение</button>':'')+'<button id="chok">Закрыть</button></div>';chl.style.display='flex';
   chl.querySelectorAll('[data-j]').forEach(b0=>b0.onclick=e=>{e.stopPropagation();jumpTo(...b0.dataset.j.split(',').map(Number))});const k=document.getElementById('jback');if(k)k.onclick=e=>{e.stopPropagation();jumpBack()};document.getElementById('chok').onclick=e=>{e.stopPropagation();chl.style.display='none'}}
 function openChapters(){if(isMe()){openJump();return}let h='<div class="cb dl"><div class="ct">Главы</div><div class="bd">';CH.forEach((c,i)=>{const done=i<st.ch,cur=i===st.ch,open=chOpen(i);
   h+=`<div class="ci ${done?'d':cur&&open?'c':''}">${done?'✓':cur&&open?'▶':open?'○':'🔒'} ${i+1}. ${c.n}${cur&&open?` <span class="hs">${ckHearts()}</span>`:''}${!open&&c.day!=null?` <i>— ${dayDate(c.day)}</i>`:''}</div>`});

@@ -24,6 +24,9 @@ vWP=(modelMatrix*q).xyz;}`);
 #ifdef HOUSE
 a=1.-clamp(seeU.w-1.,0.,1.)*(1.-max(smoothstep(.95,1.5,q),smoothstep(seeU.z-.75,seeU.z-.35,z)));
 #endif
+#ifdef ROOM
+if(vWP.y<.1)a=1.;
+#endif
 a=(a-.28)/.6;if(seeU.w>0.&&a<=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;}
 #endif
 #ifdef GROUND

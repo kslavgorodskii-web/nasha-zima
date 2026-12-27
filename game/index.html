@@ -1616,8 +1616,8 @@ mzB.onclick=e=>{e.stopPropagation();if(!MV)return;mapZoom(1/1.5,MV.cx,MV.cy)};
 document.getElementById('mp').onclick=e=>{e.stopPropagation();if(!MV)return;if(MV.k<MV.k0*1.01){const o=scene==='room'?MAPS.rostov.spots.house:p;MV.x=o.x/2;MV.y=o.y/2}mapZoom(1.5,MV.cx,MV.cy)};
 document.getElementById('mcl').onclick=e=>{e.stopPropagation();mapOpen=false};
 const joy=document.getElementById('joy'),knob=document.getElementById('knob');let jv={x:0,y:0},jid=null,jo=null;
-addEventListener('pointerdown',e=>{if(scene==='title'||cardOpen||(e.target&&e.target.closest&&e.target.closest('button,#chl,#choice')))return;if(CS){cutSkip();return}if(mapOpen){mapDown(e);return}if(isRide(MG)&&MG.type!=='skate'&&!MORE.joy(MG.type)){rideTap(Math.max(0,Math.min(2,e.clientX/innerWidth*3|0)),e);return}if(MG&&MG.type==='gaze'){MG.hold=1;return}if(MG&&MG.type==='run'){runLane(e.clientX<innerWidth/2?-1:1);return}if(MG&&MG.type==='dance'){danceHit(e.clientX<innerWidth/2?0:1);return}if(dCur){advance();return}if(e.pointerType==='mouse')return;/* правая половина экрана — крутим камеру */if(scene==='world'&&!MG&&document.body.classList.contains('d3')&&e.clientX>innerWidth/2&&innerWidth>innerHeight){if(camId===null){camId=e.pointerId;camP={x:e.clientX,y:e.clientY}}else if(!pin){pin={id:e.pointerId,x:e.clientX,y:e.clientY,d:Math.hypot(e.clientX-camP.x,e.clientY-camP.y)}}return}if(jid!==null)return;jid=e.pointerId;jo={x:e.clientX,y:e.clientY};joy.className='';joy.style.display='block';joy.style.left=jo.x+'px';joy.style.top=jo.y+'px'});
-let camId=null,camP=null;window.CAMY=0;window.CAMP=0;window.CAMZ=1;let pin=null;const zoomBy=k=>{CAMZ=Math.max(.55,Math.min(2.4,CAMZ*k))};addEventListener('wheel',e=>{if(scene==='world')zoomBy(Math.exp(e.deltaY*.0012))},{passive:true});
+addEventListener('pointerdown',e=>{if(scene==='title'||cardOpen||(e.target&&e.target.closest&&e.target.closest('button,#chl,#choice')))return;if(CS){cutSkip();return}if(mapOpen){mapDown(e);return}if(isRide(MG)&&MG.type!=='skate'&&!MORE.joy(MG.type)){rideTap(Math.max(0,Math.min(2,e.clientX/innerWidth*3|0)),e);return}if(MG&&MG.type==='gaze'){MG.hold=1;return}if(MG&&MG.type==='run'){runLane(e.clientX<innerWidth/2?-1:1);return}if(MG&&MG.type==='dance'){danceHit(e.clientX<innerWidth/2?0:1);return}if(dCur){advance();return}if(e.pointerType==='mouse')return;/* правая половина экрана — крутим камеру */if(CAM3()&&!MG&&e.clientX>innerWidth/2&&innerWidth>innerHeight){if(camId===null){camId=e.pointerId;camP={x:e.clientX,y:e.clientY}}else if(!pin){pin={id:e.pointerId,x:e.clientX,y:e.clientY,d:Math.hypot(e.clientX-camP.x,e.clientY-camP.y)}}return}if(jid!==null)return;jid=e.pointerId;jo={x:e.clientX,y:e.clientY};joy.className='';joy.style.display='block';joy.style.left=jo.x+'px';joy.style.top=jo.y+'px'});
+let camId=null,camP=null;window.CAMY=0;window.CAMP=0;window.CAMZ=1;let pin=null;const zoomBy=k=>{CAMZ=Math.max(.55,Math.min(2.4,CAMZ*k))};addEventListener('wheel',e=>{if(CAM3())zoomBy(Math.exp(e.deltaY*.0012))},{passive:true});
 addEventListener('pointermove',e=>{if(pin&&e.pointerId===pin.id){pin.x=e.clientX;pin.y=e.clientY;const d=Math.hypot(pin.x-camP.x,pin.y-camP.y);if(pin.d>20&&d>20)zoomBy(pin.d/d);pin.d=d;return}if(e.pointerId===camId&&pin){camP={x:e.clientX,y:e.clientY};const d=Math.hypot(pin.x-camP.x,pin.y-camP.y);if(pin.d>20&&d>20)zoomBy(pin.d/d);pin.d=d;return}if(e.pointerId===camId){const k=Math.PI*1.6/innerWidth;CAMY-=(e.clientX-camP.x)*k;CAMP=Math.max(-.7,Math.min(.95,CAMP+(e.clientY-camP.y)*k*.85));camP={x:e.clientX,y:e.clientY};return}if(e.pointerId!==jid)return;let dx=e.clientX-jo.x,dy=e.clientY-jo.y;const d=Math.hypot(dx,dy),m=46;if(d>m){dx*=m/d;dy*=m/d;if(d>m*1.6){/* палец ушёл далеко — джойстик едет за ним */jo.x=e.clientX-dx*1.6;jo.y=e.clientY-dy*1.6;joy.style.left=jo.x+'px';joy.style.top=jo.y+'px'}}
   knob.style.transform=`translate(${dx}px,${dy}px)`;{const q=Math.hypot(dx,dy)/m,g=q<.16?0:Math.min(1,q*1.35)/q;jv={x:dx/m*g,y:dy/m*g}}});
 const joff=()=>{jid=null;jv={x:0,y:0};joy.style.display='none';knob.style.transform='';joyS=''},jend=e=>{if(pin&&(e.pointerId===pin.id||e.pointerId===camId))pin=null;if(e.pointerId===camId)camId=null;if(e.pointerId===jid)joff()};
@@ -1657,25 +1657,25 @@ let honkCD=0;function carsTick(dt){if(!M.cars)return;honkCD-=dt;M.cars.forEach(c
   const r2=carBox(c);[p,bot].forEach(o=>{if(!inBox(o.x,o.y,r2))return;const k=dt*160,A=c.h?[[0,o.y<r2.y+r2.h/2+2?-1:1]]:[[o.x<r2.x+r2.w/2?-1:1,0]];A.push([-A[0][0],-A[0][1]]);const q=A.map(([dx,dy])=>[o.x+dx*k,o.y+dy*k]).find(([x,y])=>!solids.some(s=>inBox(x,y,s)));if(q){o.x=q[0];o.y=q[1]}})})}
 function move(dt){
   let vx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0)+jv.x,vy=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0)+jv.y;
-  if(scene==='world'&&document.body.classList.contains('d3')){/* «вперёд» — туда, куда смотрит камера */const fw=Math.max(0,-vy);const c=Math.cos(CAMY),s0=Math.sin(CAMY),a=vx*c+vy*s0,b0=-vx*s0+vy*c;vx=a;vy=b0;
+  if(CAM3()){/* «вперёд» — туда, куда смотрит камера */const fw=Math.max(0,-vy);const c=Math.cos(CAMY),s0=Math.sin(CAMY),a=vx*c+vy*s0,b0=-vx*s0+vy*c;vx=a;vy=b0;
     /* идёшь вперёд — камера плавно заходит за спину */let w=0;if(camId===null&&fw>.3&&Math.hypot(vx,vy)>.3){let d=Math.atan2(-vx,-vy)-CAMY;d=Math.atan2(Math.sin(d),Math.cos(d));w=d*1.4*fw}if(camId!==null)p.cw=0;p.cw=(p.cw||0)+(w-(p.cw||0))*(1-Math.exp(-dt*7));CAMY+=p.cw*dt}
   let m=Math.hypot(vx,vy);if(m>1){vx/=m;vy/=m}
   /* мягкий разгон и остановка */if(document.body.classList.contains('d3')){const k=1-Math.exp(-dt*13);p.sx=(p.sx||0)+(vx-(p.sx||0))*k;p.sy=(p.sy||0)+(vy-(p.sy||0))*k;vx=p.sx;vy=p.sy;m=Math.hypot(vx,vy)}
   if(m>0.15)p.run=(p.run||0)+dt;else p.run=0;const sp=(scene==='world'?135*(1+Math.min(0.35,Math.max(0,p.run-1.5)*0.3))*(litT>0?1.45:1):105)*dt,rs=scene==='world'?solids:roomSolids();
-  const minX=scene==='world'?6:24,maxX=scene==='world'?WW-6:IW-24,minY=scene==='world'?16:150,maxY=scene==='world'?WH-4:262;
+  const minX=scene==='world'?6:24,maxX=scene==='world'?WW-6:IW-24,minY=scene==='world'?16:150,maxY=scene==='world'?WH-4:RYM;
   const ox0=p.x,oy0=p.y;if(m>0.15){const nx=Math.max(minX,Math.min(maxX,p.x+vx*sp));const inS=hit(p.x,p.y,rs);if(inS||!hit(nx,p.y,rs))p.x=nx;const ny=Math.max(minY,Math.min(maxY,p.y+vy*sp));if(inS||!hit(p.x,ny,rs))p.y=ny;
     if(Math.abs(vx)>Math.abs(vy)){p.dir='side';p.fl=vx<0}else p.dir=vy<0?'up':'down';p.ft+=dt;p.fr=Math.floor(p.ft*10)%4;if(scene==='world'&&Math.hypot(p.x-ox0,p.y-oy0)<sp*0.2){p.bump=(p.bump||0)+dt;if(p.bump>0.35&&bumpCD<=0){bumpCD=9;p.bump=0;say(['Бьин хахахаха','Капец, осторожно','Бьин! Ты как?','Ой бьин'][Math.random()*4|0],2);sfx('no')}}else p.bump=0}else{p.fr=0;p.ft=0}
   return {vx,vy}}
 /* Кирюш идёт следом: напрямую, если путь свободен, иначе по следам Софы. Сквозь стены и мебель не проходит */
 const steps=[];let aim=null,aimT=0,lostT=0,stepsK='';
 function follow(dt){const w0=scene==='world',K=scene+M.id;if(K!==stepsK){stepsK=K;steps.length=0;aim=null}
-  const minX=w0?6:24,maxX=w0?WW-6:IW-24,minY=w0?16:150,maxY=w0?WH-4:262,rs=(w0?solids:roomSolids()).filter(r=>r.x<p.x+230&&r.x+r.w>p.x-230&&r.y<p.y+230&&r.y+r.h>p.y-230);
+  const minX=w0?6:24,maxX=w0?WW-6:IW-24,minY=w0?16:150,maxY=w0?WH-4:RYM,rs=(w0?solids:roomSolids()).filter(r=>r.x<p.x+230&&r.x+r.w>p.x-230&&r.y<p.y+230&&r.y+r.h>p.y-230);
   if(w0&&M.cars)M.cars.forEach(c=>{if(Math.abs(c.x-p.x)<270&&Math.abs(c.y-p.y)<270){const r=carBox(c);if(!inBox(p.x,p.y,r)&&!inBox(bot.x,bot.y,r))rs.push(r)}});
   const bad=(x,y)=>x<minX||x>maxX||y<minY||y>maxY||rs.some(r=>x+6>r.x&&x-6<r.x+r.w&&y>r.y&&y-5<r.y+r.h);
   const see=(x0,y0,x1,y1)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0)/4);for(let i=1;i<=n;i++)if(bad(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n))return false;return true};
   const L=steps[steps.length-1];if(!L||Math.hypot(L[0]-p.x,L[1]-p.y)>5){if(L&&Math.hypot(L[0]-p.x,L[1]-p.y)>45)steps.length=0;steps.push([p.x,p.y]);if(steps.length>45)steps.shift()}
   const sd=p.dir==='side'?(p.fl?22:-22):-21,dy0=p.dir==='up'?7:-3,back=steps[Math.max(0,steps.length-5)];
-  /* камера за спиной — идёт сбоку от Софы, чтобы не закрывать её */const tp=w0&&document.body.classList.contains('d3'),rx=Math.cos(CAMY)*20,ry=-Math.sin(CAMY)*20;
+  /* камера за спиной — идёт сбоку от Софы, чтобы не закрывать её */const tp=CAM3(),rx=Math.cos(CAMY)*20,ry=-Math.sin(CAMY)*20;
   const g=[...(tp?[[p.x-rx,p.y-ry],[p.x+rx,p.y+ry]]:[]),[p.x+sd,p.y+dy0],[p.x-sd,p.y+dy0],[p.x+sd,p.y],[p.x-sd,p.y],back].find(q=>!bad(q[0],q[1])&&see(p.x,p.y,q[0],q[1]))||back;
   const dp=Math.hypot(p.x-bot.x,p.y-bot.y),home=()=>{bot.x=g[0];bot.y=g[1];aim=null;lostT=0};
   if(dp>170||bad(bot.x,bot.y)){home();return}
@@ -1688,11 +1688,11 @@ function update(dt){
   const v=(dCur||pose||cardOpen)?{vx:0,vy:0}:move(dt);if(dCur||pose||cardOpen){p.fr=0;p.ft=0;p.sx=p.sy=p.cw=0}
   if(!pose&&!MORE.hold())follow(dt);
   if(scene==='world'){
-    if(M.id==='rostov'&&p.x>HX+140&&p.x<HX+200&&p.y<HY+290&&v.vy<0){scene='room';rIdx=1;fadeA=1;p.x=DOORX;p.y=250;p.dir='up';bot.x=DOORX-26;bot.y=252;bot.dir='up';
+    if(M.id==='rostov'&&p.x>HX+140&&p.x<HX+200&&p.y<HY+290&&v.vy<0){scene='room';rIdx=1;fadeA=1;p.x=DOORX;p.y=RYM-(DEEP?16:12);p.dir='up';bot.x=DOORX-26;bot.y=p.y+2;bot.dir='up';if(DEEP){CAMY=0;CAMP=0;steps.length=0}
       if(!st.seenRoom){st.seenRoom=1;save();talk('Вот наш домик. Давай его украсим ♥','Подходи туда, где мерцает')}else if(st.got.length>st.placed.length)talk('Подходи к мерцающим местам, украшение поставится само')}
     cam.x=Math.max(0,Math.min(WW-VW,Math.round(p.x)-(VW>>1)));cam.y=Math.max(0,Math.min(WH-VH,Math.round(p.y)-20-(VH>>1)));if(VW>WW)cam.x=-((VW-WW)/2|0);
   }else{
-    {const ri=roomAt(p.x);if(ri!==rIdx){const [a0,a1]=ROOMS[ri],fw=ri>rIdx;p.x=fw?Math.max(p.x,a0+18):Math.min(p.x,a1-18);bot.x=p.x;bot.y=p.y;steps.length=0;rIdx=ri;fadeA=1;say(RNAME[ri],1.6)}}
+    {const ri=roomAt(p.x);if(DEEP){/* проходим в дверь без затемнения; у самого порога комната не мигает */if(ri!==rIdx&&(Math.abs(ri-rIdx)>1||Math.abs(p.x-ROOMS[Math.max(ri,rIdx)][0])>5)){rIdx=ri;say(RNAME[ri],1.6)}}else if(ri!==rIdx){const [a0,a1]=ROOMS[ri],fw=ri>rIdx;p.x=fw?Math.max(p.x,a0+18):Math.min(p.x,a1-18);bot.x=p.x;bot.y=p.y;steps.length=0;rIdx=ri;fadeA=1;say(RNAME[ri],1.6)}}
     {const [r0,r1]=ROOMS[rIdx],rw=r1-r0;cam.x=rw<=VW?r0-Math.round((VW-rw)/2):Math.max(r0,Math.min(r1-VW,Math.round(p.x)-(VW>>1)))}cam.y=VH<270?Math.max(0,Math.min(270-VH,Math.round(p.y)-20-(VH>>1))):-Math.round((VH-270)/2);
     roomTick(dt,v);
   }
@@ -1732,13 +1732,16 @@ function renderWorld(){
 }
 /* ---------- дом: 4 комнаты ---------- */
 const LX=360,BX=840,WX=1200,IW=1500,DOORX=LX+240;
+/* в 3D комнаты вдвое глубже: у них есть и четвёртая стена, и мебель вдоль неё */
+const DEEP=!!document.getElementById('gl'),RYM=DEEP?386:262,CAM3=()=>(scene==='world'||scene==='room')&&document.body.classList.contains('d3');
 const ROOMS=[[0,LX],[LX,BX],[BX,WX],[WX,IW]],RNAME=['Кухня','Гостиная','Спальня','Ванная'];let rIdx=1,fadeA=0;const roomAt=x=>x<LX?0:x<BX?1:x<WX?2:3;
 // мебель и стены: x,y — задний левый угол, w,h — ширина и глубина. key — появляется вместе с украшением
 const RS=[[28,130,226,38],[260,130,44,38],[146,188,88,34],[124,194,16,20],[240,194,16,20],
  [LX+46,170,52,36,'tree'],[LX+120,190,40,28,'gifts'],[LX+30,203,20,16,'gifts'],[LX+131,130,24,28],[LX+382,130,88,46],[LX+285,221,90,31],
  [BX+36,130,118,69],[BX+160,130,98,33],[BX+256,155,32,32],[BX+302,188,32,20],
  [WX+40,130,56,42],[WX+118,130,44,35],[WX+174,130,102,47]].map(([x,y,w,h,key])=>({x,y,w,h,key}));
-[LX,BX,WX].forEach(x=>{RS.push({x:x-5,y:130,w:10,h:54},{x:x-5,y:230,w:10,h:50})});
+[LX,BX,WX].forEach(x=>{RS.push({x:x-5,y:130,w:10,h:54},{x:x-5,y:230,w:10,h:DEEP?180:50})});
+if(DEEP)RS.push(...[[46,368,118,40],[212,378,54,30],[277,336,38,32],[26,328,24,22],[486,382,66,30],[634,378,122,34],[766,370,28,40],[LX+298,280,64,26],[LX+384,226,16,14],[LX,264,30,78],[BX-24,266,30,88],[BX+42,370,108,40],[BX+212,376,70,36],[BX+236,346,22,20],[BX+324,366,26,40],[BX+14,316,32,30],[WX+42,370,48,40],[WX+112,368,28,40],[WX+174,382,42,30],[WX+240,364,26,40]].map(([x,y,w,h])=>({x,y,w,h})));
 const roomSolids=()=>RS.filter(r=>!r.key||st.placed.includes(r.key));
 const ACTS=[
  {id:'sink',x:95,y:156,mx:95,my:96,label:'Помыть посуду',fx:2.5,lines:()=>['Давай я мою, а ты вытираешь','Вот так. Чистота ♥']},
@@ -1758,10 +1761,11 @@ const ACTS=[
  {id:'wash',x:WX+140,y:156,mx:WX+140,my:32,label:'Умыться',fx:2.5,lines:()=>['Умываемся, чистим зубки','Красотка в зеркале — это ты, если что']},
  {id:'toilet',x:WX+55,y:158,mx:WX+55,my:88,label:'Туалет',fx:4,lines:()=>['Всё-всё, я отворачиваюсь!','…я ничего не видел']},
  {id:'bath',x:WX+225,y:182,mx:WX+225,my:104,label:'Набрать ванну',fx:3,lines:()=>['Набираю ванну с пеной','Отдыхай, '+nm()+'. Я подожду за дверью']}];
+if(DEEP)ACTS.push({id:'tv',x:LX+334,y:366,mx:LX+334,my:90,label:'Включить кино',fx:4,lines:()=>pick([['Выбирай ты. Я всё равно буду смотреть на тебя'],['Снова про любовь?','@С ну да. а что'],['Попкорн на столе. Почти весь твой']])},{id:'mirror',x:BX+226,y:362,mx:BX+247,my:90,label:'Посмотреться в зеркало',fx:3,lines:()=>pick([['Капец красивая'],['@С я не накрашена','Ты и так самая красивая'],['Осторожно, в зеркале моя девушка']])},{id:'bowl',x:239,y:370,mx:239,my:100,label:'Покормить Кимико',fx:3,lines:()=>pick([['@* Кимико уже тут как тут','Вот у кого аппетит как у тебя'],['@С кушай, моя маленькая','А мне?']])});
 /* Кимико — собака Софы, живёт дома: ходит за Софой по комнатам, её можно погладить */
 const KIM={x:LX+205,y:236,dir:1,ft:0,run:0,yip:0};
 const KIMACT={id:'kimiko',label:'Погладить Кимико',fx:4,lines:()=>st.kimi?pick([['@С Кимикошка моя','Вот кто тут главная милашка. После тебя'],['@С кто тут хорошая девочка','Обе. Ты и Кимико ♥'],['Кимико за тобой присмотрит, пока я в отъезде'],['@* Кимико виляет всем телом сразу','Мне бы такую встречу в аэропорту']]):(st.kimi=1,['@С Кимикооо','А вот и Кимико. Она весь день тебя ждала'])};
-function kimTick(dt){const K=KIM,rs=roomSolids(),[r0,r1]=ROOMS[rIdx],bad=(x,y)=>x<r0+26||x>r1-26||y<186||y>258||rs.some(r=>x+8>r.x&&x-8<r.x+r.w&&y>r.y&&y-6<r.y+r.h);
+function kimTick(dt){const K=KIM,rs=roomSolids(),[r0,r1]=ROOMS[rIdx],bad=(x,y)=>x<r0+26||x>r1-26||y<186||y>RYM-6||rs.some(r=>x+8>r.x&&x-8<r.x+r.w&&y>r.y&&y-6<r.y+r.h);
   if(roomAt(K.x)!==rIdx||bad(K.x,K.y)){let q=null;for(let d=34;d<200&&!q;d+=8)for(const [a,c] of [[-d,0],[d,0],[-d,14],[d,14],[-d,-14],[d,-14]])if(!q&&!bad(p.x+a,p.y+c))q=[p.x+a,p.y+c];if(q){K.x=q[0];K.y=q[1]}}
   K.yip-=dt;const dx=p.x-K.x,dy=p.y+6-K.y,d=Math.hypot(dx,dy);K.go=!pose&&!dCur&&(d>(K.go?38:64));
   if(K.go){const s=Math.min(96,40+d*.6)*dt,nx=K.x+dx/d*s,ny=K.y+dy/d*s;let mv=0;if(!bad(nx,K.y)){K.x=nx;mv=1}if(!bad(K.x,ny)){K.y=ny;mv=1}if(Math.abs(dx)>4)K.dir=dx>0?1:-1;K.run=mv;K.ft+=mv?dt:0}else{K.run=0;if(Math.abs(dx)>6)K.dir=dx>0?1:-1}
@@ -1854,7 +1858,7 @@ function doAct(a){if(a.mis){MORE.start(a.mis);return}if(a.train){if(!busy)trainG
   talk(...a.lines());
   const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes(a.id)&&!(st.days[d]||{})[a.id]){st.days[d]=st.days[d]||{};st.days[d][a.id]=1;save();if(dayDone(d)&&!DAYQ.hold(d)){pendingCard=st.card=d;save()}}}
 function roomTick(dt,v){kimTick(dt);
-  st.got.forEach(id=>{if(st.placed.includes(id))return;const s=SLOTS[id];if(Math.hypot(p.x-s.x,p.y-s.y)<18){st.placed.push(id);ckpt(`Наш дом · ${st.placed.length} из ${ITEMS.length}`);hud();
+  st.got.forEach(id=>{if(st.placed.includes(id))return;const s=SLOTS[id];if(Math.hypot(p.x-s.x,p.y-s.y)<24){st.placed.push(id);ckpt(`Наш дом · ${st.placed.length} из ${ITEMS.length}`);hud();
     if(st.placed.length===ITEMS.length){talk('@С капец, как красиво… ураааа');chapter('Наш дом<br>Дни до встречи ♥',5);talk('Каждый день тут три маленьких дела. За все три — открытка ♥')}
     else say(['Красиво!','Так уютнее, правда?','Тебе идёт уют, '+nm(),'Ещё чуть-чуть, и будет сказка'][st.placed.length%4])}});
   for(const k in fx)if(fx[k]>0&&!dCur)fx[k]-=dt;
@@ -1876,7 +1880,7 @@ function roomTick(dt,v){kimTick(dt);
   if(fx.wash>0&&r<0.2)spawn('spark',WX+140,60);
   for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.x+=q.vx;q.y+=q.vy;q.life-=dt;if(q.life<=0)parts.splice(i,1)}
   nearAct=null;if(!pose){let bd=31;ACTS.forEach(a=>{const d=Math.hypot(p.x-a.x,p.y-a.y);if(d<bd){bd=d;nearAct=a}});if(!nearAct&&Math.hypot(p.x-KIM.x,p.y-KIM.y)<46)nearAct=KIMACT}
-  if(p.y>=258&&Math.abs(p.x-DOORX)<16&&v.vy>0){scene='world';fadeA=1;nearAct=null;p.x=HX+170;p.y=HY+300;p.dir='down';bot.x=HX+130;bot.y=HY+300;bot.dir='down'}}
+  if(p.y>=RYM-4&&Math.abs(p.x-DOORX)<18&&v.vy>0){scene='world';fadeA=1;CAMY=0;CAMP=0;nearAct=null;p.x=HX+170;p.y=HY+300;p.dir='down';bot.x=HX+130;bot.y=HY+300;bot.dir='down'}}
 /* рисование комнат */
 function ob(c,x,y,w,h,col){px(c,x-1,y-1,w+2,h+2,shadeHex(col,0.36));px(c,x,y,w,h,col);if(h>3){px(c,x,y,w,1,shadeHex(col,1.18));px(c,x,y+h-2,w,2,shadeHex(col,0.8))}if(w>3){px(c,x,y+1,1,h-3,shadeHex(col,1.1));px(c,x+w-1,y+1,1,h-3,shadeHex(col,0.85))}}
 function shd(c,x,y,w){c.fillStyle='rgba(20,10,20,.28)';for(let i=0;i<5;i++){const k=Math.sqrt(1-((i-2)/2.5)**2),hw=Math.round(w/2*k);c.fillRect(x-hw,y+i-2,hw*2,1)}}
@@ -2015,7 +2019,7 @@ function target(){const X=MORE.target();if(X!==null)return X||null;{const q=busy
   const need=st.got.filter(i=>!st.placed.includes(i));if(need.length){let b0=null,bd=1e9;need.forEach(i=>{const s0=SLOTS[i],d=Math.hypot(s0.x-p.x,s0.y-p.y);if(d<bd){bd=d;b0=s0}});return{x:b0.x,y:b0.y-6,txt:'Подойди к мерцающим местам'}}
   const und=todayLeft().filter(a=>!a.need||st.done[a.need]||DAYS[curDay()].includes(a.need));
   if(und.length){let b0=null,bd=1e9;und.forEach(a=>{const ok=!a.need||st.done[a.need];const tg=ok?a:actById(a.need);const d=Math.hypot(tg.x-p.x,tg.y-p.y);if(d<bd){bd=d;b0=tg}});return{x:b0.mx,y:b0.my,txt:`Дела дня: ${b0.label.toLowerCase()}`}}
-  if(s&&sp)return{x:DOORX,y:262,txt:'Выйди на улицу: '+s.txt.toLowerCase()};return null}
+  if(s&&sp)return{x:DOORX,y:RYM,txt:'Выйди на улицу: '+s.txt.toLowerCase()};return null}
 const ttlEl=document.getElementById('title');document.body.classList.add('ttl');
 /* мини-карта: вокруг нас ~ два квартала, сверху — куда смотрит камера */
 const mmEl=document.getElementById('mm'),mmc=mmEl.getContext('2d');mmEl.addEventListener('pointerdown',e=>{e.stopPropagation();if(!busy&&!dCur)mapOpen=true});

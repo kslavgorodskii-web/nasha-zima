@@ -187,6 +187,10 @@ body.ttl canvas{visibility:hidden!important}html:has(body.ttl),body.ttl{backgrou
 #chl .dq s{display:block;height:7px;border-radius:4px;background:#f0ddcc;margin-top:6px;overflow:hidden;text-decoration:none}#chl .dq s i{display:block;height:100%;background:var(--rose);border-radius:4px}#chl .dl .ct{font-size:17px;font-weight:800;margin-bottom:4px}#chl .dl .ci{font-size:15px;line-height:1.35;padding:7px 2px;border-bottom:1.5px solid #f0ddcc}#chl .dl .ci.c{font-weight:700}#chl .dl #doX,#chl .dl #gfok,#chl .dl #chok{position:static;margin:8px auto 0;flex:none;font:700 13px -apple-system,system-ui,sans-serif;padding:9px 26px}
 #chl .gp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#chl figure{margin:0;background:#fff;padding:5px 5px 7px;border-radius:8px;box-shadow:0 3px 10px rgba(60,20,40,.22);cursor:pointer}#chl figure img{width:100%;display:block;border-radius:5px}#chl figcaption{font-size:11px;line-height:1.3;text-align:center;margin-top:4px;color:#8a5a6a}#chl .dl>div>button[data-a=photo]{font:700 14px -apple-system,system-ui,sans-serif;padding:12px 22px}#chl .dl.big{align-items:center;justify-content:center;gap:8px;width:auto;max-width:94vw}#chl .dl.big img{max-width:100%;max-height:68vh;border-radius:12px}
 #mh{left:50%;top:calc(62px + env(safe-area-inset-top));transform:translateX(-50%);display:none;align-items:center;gap:10px;background:rgba(26,18,46,.86);border:1.5px solid rgba(255,211,107,.6);border-radius:16px;padding:6px 15px;font:800 16px -apple-system,system-ui,sans-serif;white-space:nowrap;z-index:2}#mh b{font-size:20px;color:#fff;min-width:26px;text-align:center}#mh b.lo{color:#ff8a8a}
+#dw{display:none;position:absolute;z-index:4;right:calc(14px + env(safe-area-inset-right));top:calc(118px + env(safe-area-inset-top));padding:11px 16px;border:1.5px solid rgba(255,255,255,.7);border-radius:20px;background:var(--rose);color:#fff;font:800 14px -apple-system,system-ui,sans-serif;box-shadow:0 5px 16px rgba(120,20,60,.45);animation:dwp 1.6s ease-in-out infinite}@keyframes dwp{50%{transform:scale(1.06)}}
+#card .cn{display:none;margin:0 auto 14px;padding:12px 14px;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(60,20,40,.2);transform:rotate(-1.2deg);font:600 14px/1.5 -apple-system,system-ui,sans-serif;color:#5a3a48}
+#pz{position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;background:#fff8ec;border-radius:20px;padding:12px 14px;box-shadow:0 16px 44px rgba(8,4,20,.55);text-align:center;font:800 14px -apple-system,system-ui,sans-serif;color:#b23a48}#pz.on{opacity:1;transform:translate(-50%,-50%)}#pz .pg{position:relative;width:min(54vw,270px);aspect-ratio:3/2;margin:8px auto;border-radius:12px;overflow:hidden;background:#f3d9d9}#pz .pi{position:absolute;inset:-8px;background-size:cover;background-position:center 30%;filter:blur(7px) saturate(.7)}#pz .pi.nt{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffd9e2,#fff3d8 50%,#ffc4d2);font-size:54px;color:#e2486f}#pz i{position:absolute;width:33.33%;height:50%;box-sizing:border-box;border:1px solid rgba(255,255,255,.7);background:#e9b8c4;color:#fff;font:800 24px/1 -apple-system,sans-serif;display:flex;align-items:center;justify-content:center}#pz i.o{background:none}#pz i.n{animation:pzn .8s}@keyframes pzn{0%{background:#fff}100%{background:transparent}}#pz .ps{font-weight:600;font-size:12px;color:#8a6a6a}
+#chl .wd{text-align:center}#chl .wi{display:flex;gap:8px;justify-content:center;margin:12px 0}#chl .wi input{font:18px -apple-system,sans-serif;min-width:0;width:220px;border:2px solid #e9b8c4;border-radius:14px;padding:9px 12px;background:#fff;color:#3a2230;user-select:text;-webkit-user-select:text;touch-action:auto}#chl .wi button{margin:0}
 #mn,#mh{pointer-events:none}#mn{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;transition:opacity .35s,transform .35s;background:linear-gradient(160deg,#ffe07a,#ffbf3a);color:#4a2f10;border-radius:18px;padding:9px 18px;font:800 14px/1.3 -apple-system,system-ui,sans-serif;max-width:62vw;text-align:center;z-index:5}#mn.on{opacity:1;transform:translate(-50%,0)}body.dl #mn{opacity:0}
 #phb{display:none;position:absolute;right:calc(26px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));align-items:center;gap:18px;z-index:5}#phb button{cursor:pointer;touch-action:manipulation}#phP{font:800 15px -apple-system,system-ui,sans-serif;color:#fff;background:var(--gl);border:1.5px solid var(--ln);border-radius:22px;padding:13px 20px}#phS{width:84px;height:84px;border-radius:50%;border:5px solid #fff;background:none;padding:6px;box-shadow:0 6px 18px rgba(10,6,24,.4)}#phS i{display:block;width:100%;height:100%;border-radius:50%;background:var(--rose)}#phS:active i{transform:scale(.88)}
 #lbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}#lbs b{position:absolute;left:0;top:0;white-space:nowrap;font-weight:400;font-family:'Press Start 2P',monospace;line-height:1;text-shadow:1.5px 1.5px 0 rgba(20,16,36,.6);will-change:transform;visibility:hidden}
@@ -200,7 +204,7 @@ body.ttl canvas{visibility:hidden!important}html:has(body.ttl),body.ttl{backgrou
 <div id="hint" class="ui"></div>
 <div id="goal" class="ui"></div>
 <div id="tasks" class="ui"></div><div id="nav"><svg viewBox="0 0 24 24" fill="none" stroke="#4a2f10" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg><b></b></div><div id="dz"><div class="dl"><i></i></div><div class="dl r"><i></i></div><div id="dq"></div></div><canvas id="mm" width="208" height="208"></canvas>
-<div id="card"><div class="cb"><div class="ct"></div><div class="cx"></div><img class="cp" alt=""><div class="cf">— твой Кирюша</div><div class="cl"><small></small><span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="секретное слово"><button type="button">Открыть</button></span></div><button id="cardok">Сохранить ♥</button></div></div>
+<div id="card"><div class="cb"><div class="ct"></div><div class="cx"></div><div class="cn"></div><img class="cp" alt=""><div class="cf">— твой Кирюша</div><div class="cl"><small></small><span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="секретное слово"><button type="button">Открыть</button></span></div><button id="cardok">Сохранить ♥</button></div></div>
 <div id="dlg" class="ui"><div class="nm">Кирюша</div><div class="tx"></div><div class="nx"></div></div>
 <div id="joy"><svg viewBox="0 0 124 124" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M55 16l7-7 7 7M55 108l7 7 7-7M16 55l-7 7 7 7M108 55l7 7-7 7"/></svg><div id="knob"><svg viewBox="0 0 24 24" fill="#e2486f"><path d="M12 20.5C5.5 15.6 3 12.4 3 8.9 3 6.2 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.600 4 16.300 4 18.900 4 21 6.200 21 8.900c0 3.500-2.500 6.700-9 11.600z"/></svg></div></div><div id="pads"></div><div id="rot"><i></i><div id="rotT"></div><button id="rotB">Играть так</button></div>
 <button id="act"></button><button id="mgx">Хватит</button><div id="mapb"><button id="mz" aria-label="Дальше">−</button><button id="mp" aria-label="Ближе">+</button><button id="mcl">Закрыть</button></div>
@@ -208,7 +212,7 @@ body.ttl canvas{visibility:hidden!important}html:has(body.ttl),body.ttl{backgrou
 <div id="choice" class="ui"></div>
 <div id="paint"><div class="pbox"><div class="pt"></div><canvas id="pcv" width="16" height="16"></canvas><div class="pal"></div><div class="pbt"><button data-a="no">Выйти</button><button data-a="clear">Стереть</button><button data-a="ok">Готово ♥</button></div></div></div>
 <div id="chl"></div>
-<div id="mh" class="ui"></div><div id="mn" class="ui"></div><div id="phb"><button id="phP">Поза</button><button id="phS" aria-label="Снять"><i></i></button></div>
+<button id="dw">✉ Слово дня</button><div id="mh" class="ui"></div><div id="mn" class="ui"></div><div id="phb"><button id="phP">Поза</button><button id="phS" aria-label="Снять"><i></i></button></div>
 <div id="ck" class="ui"><b>♥</b><span></span></div>
 <div id="title" class="ui">
   <h1>Наша зима</h1>
@@ -951,8 +955,10 @@ const chOpen=i=>!!(CH[i]&&CH[i].steps&&(CH[i].day==null||unlocked()>CH[i].day));
 /* с 6-й главы история идёт по 2–3 шага в день, чтобы её хватило ровно до 10 января. Число — день поездки минус один: 3 = 27 декабря, 17 = 10 января */
 Object.entries({5:[3,3,4,4,5,5],6:[6,6,6,7,7],7:[8,8,8,9,9,9],8:[10,10,10,11,11],9:[12,12,12,13,13,14,14],10:[15,15,15,16,16],11:[17,17,17,17,17]}).forEach(([i,a])=>{CH[i].day=a[0];CH[i].steps.forEach((s,k)=>s.day=a[k])});
 const stepDay=()=>{const c=CH[st.ch],s=c&&c.steps&&c.steps[st.cs];return s&&s.day!=null?s.day:c?c.day:null};
-const stOpen=()=>{const d=stepDay();return chOpen(st.ch)&&(d==null||unlocked()>d)};
-const waitTxt=()=>st.cs>0?`Глава ${st.ch+1}: продолжение ${dayDate(stepDay())}`:`Глава ${st.ch+1} откроется ${dayDate(stepDay())}`;
+const stOpen=()=>{const d=stepDay();return chOpen(st.ch)&&(d==null||unlocked()>d)&&!DAYQ.gate()};
+/* когда продолжение: дата или «после открытки дня» */
+const whenTxt=()=>DAYQ.gate()&&unlocked()>stepDay()?'после открытки дня':dayDate(stepDay());
+const waitTxt=()=>st.cs>0?`Глава ${st.ch+1}: продолжение ${whenTxt()}`:`Глава ${st.ch+1} откроется ${whenTxt()}`;
 const curStep=()=>stOpen()?CH[st.ch].steps[st.cs]:null;
 const spot=(k,mp)=>{const m=MAPS[mp||'rostov'];return m&&m.spots[k]};
 let busy=false,choiceOpen=false;const afterQ=[];
@@ -1243,7 +1249,7 @@ pEl.querySelectorAll('.pbt button').forEach(bt=>bt.onclick=e=>{e.stopPropagation
   pEl.style.display='none';choiceOpen=false;st.arts=st.arts||[];st.arts.push(pdata.map(v=>v.toString(16)).join(''));if(st.arts.length>8)st.arts.shift();artCv=null;
   const first=!st.done.paint;st.done.paint=1;MORE.ev('paint',1);st.hearts=(st.hearts||0)+3;sfx('ok');for(let k=0;k<10;k++)spawn('heart',p.x,p.y-30);
   talk('@С тадааам','@С ну как, булка?',pick(PRAISE),first?'Повешу на мольберт в спальне. Рисуй ещё, тут влезет целая выставка':'Добавил в нашу галерею на мольберте ♥');
-  const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes('paint')&&!(st.days[d]||{}).paint){st.days[d]=st.days[d]||{};st.days[d].paint=1;save();if(dayDone(d)){pendingCard=st.card=d;save()}}
+  const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes('paint')&&!(st.days[d]||{}).paint){st.days[d]=st.days[d]||{};st.days[d].paint=1;save();if(dayDone(d)&&!DAYQ.hold(d)){pendingCard=st.card=d;save()}}
   save()});
 let artCv=null;
 function drawEasel(X){const ex=X+302,ey=150;px(b,ex+4,ey+10,2,50,'#6e4a34');px(b,ex+30,ey+10,2,50,'#6e4a34');px(b,ex+17,ey+6,2,48,'#5a3a28');px(b,ex,ey+42,36,3,'#8a5a3c');
@@ -1476,7 +1482,7 @@ function rideFlat(m){if(MORE.is(m.type)){m.quit=2;m.score=1e4;MORE.R.flat=1;endM
   rideHud(m)}
 /* такси: кнопка появляется сама, когда до цели далеко; идти пешком можно всегда */
 const bTaxi=document.getElementById('bTaxi');let taxiOn=false;
-function taxiGoal(){if(!taxiOK()||busy||choiceOpen||cardOpen||mapOpen)return null;const tg=target();return tg&&Math.hypot(p.x-tg.x,p.y-tg.y)>420?tg:null}
+function taxiGoal(){if(!taxiOK()||busy||choiceOpen||cardOpen||mapOpen)return null;const tg=target();return tg&&!tg.nt&&Math.hypot(p.x-tg.x,p.y-tg.y)>420?tg:null}
 function taxiBtn(){const on=!!taxiGoal();if(on===taxiOn)return;taxiOn=on;bTaxi.style.display=on?'block':'none';if(on&&!st.taxiHint){st.taxiHint=1;save();say('Далеко идти? Если лень — жми «Такси» ♥',5)}}
 bTaxi.onclick=e=>{e.stopPropagation();const tg=taxiGoal();if(tg)taxiTo(tg.x,tg.y+14,null)};
 function miniTick(dt){const m=MG;m.t+=dt;if(isRide(m)){rideTick(m,dt);return}if(m.type==='gaze'){gazeTick(m,dt);return}if(m.type==='run'){runTick(m,dt);return}
@@ -1586,7 +1592,7 @@ function jumpBack(){const v=readSave(BACK);if(!v)return;for(const k in st)delete
 function openJump(){const go=(j,n)=>`<button data-j="${j}">${n}</button>`;chl.innerHTML='<div class="cb dl"><div class="ct">Главы · проверка</div><div class="gn">Это видишь только ты. Твоё прохождение сохранится, его можно вернуть внизу</div><div class="bd">'+CH.map((c,i)=>`<div class="gf"><span style="flex:1">${i<st.ch?'✓':i===st.ch?'▶':'○'} ${i+1}. ${c.n}</span>${i===2?go('2,2','К морю'):''}${go(i+',0','Играть')}</div>`).join('')+'</div>'+(localStorage.getItem(BACK)?'<button id="jback">Вернуть моё прохождение</button>':'')+'<button id="chok">Закрыть</button></div>';chl.style.display='flex';
   chl.querySelectorAll('[data-j]').forEach(b0=>b0.onclick=e=>{e.stopPropagation();jumpTo(...b0.dataset.j.split(',').map(Number))});const k=document.getElementById('jback');if(k)k.onclick=e=>{e.stopPropagation();jumpBack()};document.getElementById('chok').onclick=e=>{e.stopPropagation();chl.style.display='none'}}
 function openChapters(){if(isMe()){openJump();return}let h='<div class="cb dl"><div class="ct">Главы</div><div class="bd">';CH.forEach((c,i)=>{const done=i<st.ch,cur=i===st.ch,open=chOpen(i);
-  h+=`<div class="ci ${done?'d':cur&&open?'c':''}">${done?'✓':cur&&open?'▶':open?'○':'🔒'} ${i+1}. ${c.n}${cur&&open?` <span class="hs">${ckHearts()}</span>${st.cs>0&&!stOpen()?` <i>— дальше ${dayDate(stepDay())}</i>`:''}`:''}${!open&&c.day!=null?` <i>— ${dayDate(c.day)}</i>`:''}</div>`});
+  h+=`<div class="ci ${done?'d':cur&&open?'c':''}">${done?'✓':cur&&open?'▶':open?'○':'🔒'} ${i+1}. ${c.n}${cur&&open?` <span class="hs">${ckHearts()}</span>${st.cs>0&&!stOpen()?` <i>— дальше ${whenTxt()}</i>`:''}`:''}${!open&&c.day!=null?` <i>— ${dayDate(c.day)}</i>`:''}</div>`});
   h+=`<div class="ci ${decorDone()?'d':''}">${decorDone()?'✓':'○'} Наш дом${decorDone()?'':` <i>— расставь украшения, ${st.placed.length} из ${ITEMS.length}</i>`}</div><div class="ci">♥ ${daysLeft()}</div><div class="ci">✉ Открытки: ${daysDoneN()} из ${DAYS.length}${decorDone()?' <i>— за три дела дома в день</i>':' <i>— откроются, когда украсишь дом</i>'}</div></div><button id="chok">Закрыть</button></div>`;chl.innerHTML=h;chl.style.display='flex';
   document.getElementById('chok').onclick=e=>{e.stopPropagation();chl.style.display='none'}}
 document.getElementById('bCh').onclick=e=>{e.stopPropagation();openChapters()};
@@ -1794,18 +1800,18 @@ const qDay=new URLSearchParams(location.search).get('day');
 const dayNow=()=>qDay!==null?+qDay:Math.floor((nowT()-DAY0.getTime())/864e5)+1;
 function unlocked(){/* у Кирюша (7 нажатий на название) открыто всё сразу */if(localStorage.getItem('nz_me'))return DAYS.length;return Math.max(0,Math.min(DAYS.length,dayNow()))}
 const dayDone=i=>{const d=st.days[i];if(!d)return false;if(!d.ok&&DAYS[i].slice(0,3).every(id=>d[id]))d.ok=1;return!!d.ok};
-/* открытка всегда за сегодняшнее число; пропущенные ждут и открываются по порядку после 10 января */
-function curDay(){const n=dayNow();if(!localStorage.getItem('nz_me')&&n<=DAYS.length)return n<1||dayDone(n-1)?-1:n-1;for(let i=0;i<DAYS.length;i++)if(!dayDone(i))return i;return -1}
+/* сначала открытка за сегодняшнее число, потом можно догнать пропущенные: на них написана их дата */
+function curDay(){const n=dayNow(),q=DAYQ.cur();if(q>=0)return dayDone(q)?-1:q;const me=localStorage.getItem('nz_me'),z=me?DAYS.length:Math.min(n,DAYS.length);if(!me&&n>=1&&n<=DAYS.length&&!dayDone(n-1))return n-1;for(let i=0;i<z;i++)if(!dayDone(i))return i;return -1}
 /* сколько дней до 10 января */
 const daysLeft=()=>{const n=DAYS.length-dayNow();return n>0?`До встречи ${n} ${n%10===1&&n%100!==11?'день':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'дня':'дней'}`:n===0?'Встреча сегодня!':'Мы вместе'};
-const daysDoneN=()=>DAYS.filter((d,i)=>dayDone(i)).length;
+const daysDoneN=()=>DAYS.filter((d,i)=>dayDone(i)&&!DAYQ.hold(i)).length;
 const actById=id=>ACTS.find(a=>a.id===id);
 const decorDone=()=>st.placed.length===ITEMS.length;
 function todayLeft(){const d=curDay();if(d<0||!decorDone())return[];return DAYS[d].slice(0,3).filter(id=>!(st.days[d]||{})[id]).map(actById)}
 /* открытку покажем, даже если игру закрыли за секунду до неё */
 let pendingCard=st.card!=null&&DAYS[st.card]?st.card:null,cardOpen=false;st.got=st.got.filter(id=>ITEMS.some(i=>i.id===id));st.placed=st.placed.filter(id=>st.got.includes(id));
 const tasksEl=document.getElementById('tasks');tasksEl.style.pointerEvents='auto';tasksEl.addEventListener('pointerdown',e=>{e.stopPropagation();tasksOpen=tasksEl.classList.contains('mini')?performance.now()+6500:0});const cardEl=document.getElementById('card');let tasksHtml='',tasksMain='',tasksOpen=0,tasksW='';
-function tasksUI(){if(scene==='title'||MG||mapOpen||CS){tasksEl.style.display='none';return}const d=curDay(),s=curStep(),hv=st.got.length>st.placed.length,mt=MORE.title();let h='';
+function tasksUI(){if(scene==='title'||MG||mapOpen||CS){tasksEl.style.display='none';return}const d=curDay(),s=curStep(),hv=st.got.length>st.placed.length,mt=MORE.title()||(scene==='room'&&d>=0&&decorDone()&&todayLeft().length?null:DAYQ.title());let h='';
   /* главное задание — крупно, со звездой и расстоянием; остальное мелко под ним */
   const dl=decorDone()&&d>=0?todayLeft():[],dn=dl.length&&scene==='room'?`${dl[0].label} · ${3-dl.length}/3`:'';
   const main=mt?mt[1]:dn?dn:s?s.txt+(s.fetch?` ${st.cf.length}/${s.fetch.length}`:''):hv?`Расставь украшения дома ${st.placed.length}/6`:'';
@@ -1823,10 +1829,10 @@ function cardPhoto(n){cardN=n;const cb=cardEl.querySelector('.cb');cb.classList.
   PH.ready.then(async()=>{if(cardN!==n||!PH.has(n))return;if(!PH.on){cardM.textContent='Тут спрятано фото. Секретное слово спроси у Кирюши ♥';cardL.style.display='flex';return}try{const u=await PH.url(n);if(cardN!==n)return;cardIm.onload=()=>{cb.classList.toggle('port',cardIm.naturalHeight>cardIm.naturalWidth);cb.classList.add('ph')};cardIm.src=u}catch(e){}})}
 async function cardTry(){if(!cardW.value.trim()||cardB.disabled)return;cardB.disabled=true;cardM.textContent='Секунду…';let ok=false,net=false;try{ok=await PH.enter(cardW.value)}catch(e){net=true}cardB.disabled=false;if(ok){cardW.value='';cardW.blur();cardPhoto(cardN)}else cardM.textContent=net?'Нет интернета. Попробуй чуть позже':'Не то слово. Попробуй ещё раз ♥'}
 cardB.onclick=e=>{e.stopPropagation();cardTry()};['keydown','keyup','keypress'].forEach(k=>cardW.addEventListener(k,e=>{e.stopPropagation();if(k==='keydown'&&e.key==='Enter')cardTry()}));
-function openCard(i){cardOpen=true;cardPhoto(i+1);cardEl.querySelector('.ct').textContent=`Открытка ${i+1}`;cardEl.querySelector('.cx').textContent=DAYS[i][3];cardEl.style.display='flex';
+function openCard(i){cardOpen=true;cardPhoto(i+1);cardEl.querySelector('.ct').textContent=`Открытка ${i+1}`+(i<dayNow()-1?` · ${dayDate(i)}`:'');cardEl.querySelector('.cx').textContent=DAYS[i][3];{const n=cardEl.querySelector('.cn'),q=DAYQ.note(i);n.style.display='none';PH.ready.then(()=>{if(q&&!PH.has(i+1)&&cardN===i+1){n.textContent=q;n.style.display='block'}})}cardEl.style.display='flex';
   for(let k=0;k<12;k++)spawn('heart',p.x,p.y-30)}
 document.getElementById('cardok').onclick=e=>{e.stopPropagation();cardOpen=false;cardEl.style.display='none';delete st.card;ckpt('Открытка сохранена');
-  const d=curDay();if(d>=0)say(`Новые дела: день ${d+1}`,3)}
+  const d=curDay();if(DAYQ.cur()>=0&&curStep())say('Глава дня открыта!',4);else if(d>=0)say(`Новые дела: день ${d+1}`,3)}
 const doneN=()=>ACTS.filter(a=>st.done[a.id]).length;
 function spawn(type,x,y,n){for(let i=0;i<(n||1);i++)parts.push({type,x:x+(Math.random()-0.5)*10,y,vx:(Math.random()-0.5)*0.3,vy:-(0.2+Math.random()*0.35),life:1.6+Math.random()})}
 /* музыкальная шкатулка */
@@ -1846,7 +1852,7 @@ function doAct(a){if(a.mis){MORE.start(a.mis);return}if(a.train){if(!busy)trainG
   if(a.pose){pose={id:a.pose,t:a.fx,back:{x:p.x,y:p.y,bx:bot.x,by:bot.y}};if(a.pose==='chair'){p.x=132;bot.x=248;p.y=bot.y=212;p.dir=bot.dir='side';p.fl=false;bot.fl=true;p.fr=bot.fr=0}
     if(a.pose==='sofa'){p.x=LX+318;p.y=240;bot.x=LX+343;bot.y=240;p.dir=bot.dir='down';p.fr=bot.fr=0}}
   talk(...a.lines());
-  const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes(a.id)&&!(st.days[d]||{})[a.id]){st.days[d]=st.days[d]||{};st.days[d][a.id]=1;save();if(dayDone(d)){pendingCard=st.card=d;save()}}}
+  const d=curDay();if(d>=0&&decorDone()&&DAYS[d].slice(0,3).includes(a.id)&&!(st.days[d]||{})[a.id]){st.days[d]=st.days[d]||{};st.days[d][a.id]=1;save();if(dayDone(d)&&!DAYQ.hold(d)){pendingCard=st.card=d;save()}}}
 function roomTick(dt,v){kimTick(dt);
   st.got.forEach(id=>{if(st.placed.includes(id))return;const s=SLOTS[id];if(Math.hypot(p.x-s.x,p.y-s.y)<18){st.placed.push(id);ckpt(`Наш дом · ${st.placed.length} из ${ITEMS.length}`);hud();
     if(st.placed.length===ITEMS.length){talk('@С капец, как красиво… ураааа');chapter('Наш дом<br>Дни до встречи ♥',5);talk('Каждый день тут три маленьких дела. За все три — открытка ♥')}
@@ -1999,7 +2005,7 @@ function render(){
   if(CS)bubble.style.opacity=0;else if(bubT>0){bubble.style.left=(offX+(bot.x-cam.x)*scale)+'px';bubble.style.top=(offY+(bot.y-cam.y-HH-2)*scale)+'px'}}
 
 const goalEl=document.getElementById('goal'),bMapEl=document.getElementById('bMap');let goalTxt='';
-function target(){const X=MORE.target();if(X!==null)return X||null;const s=curStep(),sp=busy?null:stepPos(s);
+function target(){const X=MORE.target();if(X!==null)return X||null;{const q=busy||CS?undefined:DAYQ.target();if(q!==undefined)return q}const s=curStep(),sp=busy?null:stepPos(s);
   if(scene==='world'){
     if(s&&sp){if(s.fetch)return{x:sp.x,y:sp.y-10,txt:`${s.txt} (${st.cf.length}/${s.fetch.length})`};if((s.map||'rostov')===M.id)return{x:sp.x,y:sp.y-4,txt:s.txt}}
     if(s&&s.map==='sochi'&&M.id==='rostov'){const q=M.spots.station;return{x:q.x,y:q.y-4,txt:'Поезд в Сочи'}}
@@ -2023,7 +2029,7 @@ function miniMap(){const m=MAPS.rostov,on=scene==='world'&&M.id==='rostov'&&m&&m
   c.fillStyle='#e2486f';c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(R,R-13);c.lineTo(R+9,R+10);c.lineTo(R,R+5);c.lineTo(R-9,R+10);c.closePath();c.fill();c.stroke();
   c.restore();c.strokeStyle='rgba(58,34,48,.35)';c.lineWidth=4;c.beginPath();c.arc(R,R,R-2,0,7);c.stroke();
   c.save();c.translate(R,R);c.rotate(yaw);c.font='bold 20px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#b23a48';c.fillText('С',0,-R+16);c.restore()}
-function goal(){MORE.ui();miniMap();{const on=scene==='room'||M.id==='rostov'?'':'none';if(bMapEl.style.display!==on){bMapEl.style.display=on;if(on)mapOpen=false}}document.body.classList.toggle('ttl',ttlEl.style.display!=='none');padUI();tasksUI();taxiBtn();giftBtn();document.body.classList.toggle('mg',!!(MG||mapOpen||CS));document.body.classList.toggle('ride',canQuit(MG));document.body.classList.toggle('mapo',mapOpen);if(!mapOpen&&mapc.style.display!=='none')mapc.style.display='none';document.body.classList.toggle('dl',!!(dCur||choiceOpen||cardOpen));if(scene==='title'||dCur||cardOpen||MG||mapOpen||CS){goalEl.style.display='none';return}const tg=target();if(!tg){goalEl.style.display='none';return}const txt=tg.txt;goalEl.style.display='block';if(txt!==goalTxt){goalTxt=txt;goalEl.textContent=txt}}
+function goal(){MORE.ui();DAYQ.tick();miniMap();{const on=scene==='room'||M.id==='rostov'?'':'none';if(bMapEl.style.display!==on){bMapEl.style.display=on;if(on)mapOpen=false}}document.body.classList.toggle('ttl',ttlEl.style.display!=='none');padUI();tasksUI();taxiBtn();giftBtn();document.body.classList.toggle('mg',!!(MG||mapOpen||CS));document.body.classList.toggle('ride',canQuit(MG));document.body.classList.toggle('mapo',mapOpen);if(!mapOpen&&mapc.style.display!=='none')mapc.style.display='none';document.body.classList.toggle('dl',!!(dCur||choiceOpen||cardOpen));if(scene==='title'||dCur||cardOpen||MG||mapOpen||CS){goalEl.style.display='none';return}const tg=target();if(!tg){goalEl.style.display='none';return}const txt=tg.txt;goalEl.style.display='block';if(txt!==goalTxt){goalTxt=txt;goalEl.textContent=txt}}
 function arrow(){if(dCur||pose||scene==='title')return;const tg=target();if(!tg)return;const x=tg.x-cam.x,y=tg.y-cam.y;const pad=20;
   const on=x>pad&&x<VW-pad&&y>pad+20&&y<VH-pad;const bounce=Math.sin(t*6)*3;
   if(on){if(Math.hypot(tg.x-p.x,tg.y-p.y)<30)return;const ax=Math.round(x),ay=Math.round(y-22+bounce);b.fillStyle='#ffd36b';for(let i=0;i<5;i++)b.fillRect(ax-4+i,ay+i,9-i*2,1);b.fillRect(ax-1,ay-5,3,5);return}
@@ -2056,7 +2062,7 @@ setInterval(posSave,5000);addEventListener('pagehide',posSave);document.addEvent
 /* Софа накатала на мотике 1000 ♥, а игра их не начислила — возвращаем один раз */
 if(st.mk==null){st.mk=st.intro&&st.ch>=5?1:0;if(st.mk){st.hearts=(st.hearts||0)+1000;afterQ.push(()=>{sfx('reward');for(let k=0;k<16;k++)spawnW('heart');talk('Кись, игра зажала твои сердечки за мотик','Возвращаю все 1000 ♥','Нажми на сердечко наверху и выбирай купон')})}save()}
 function resume(){const b=document.getElementById('start'),r=document.getElementById('rs'),on=!!st.intro;b.textContent=on?'Продолжить':'Начать';r.style.display=on?'':'none';if(!on)return;const c=CH[st.ch];
-  r.innerHTML=!c?'Вся история пройдена ♥':chOpen(st.ch)?`Глава ${st.ch+1} · ${c.n}<br><span class="hs">${ckHearts()}</span>`:`Глава ${st.ch+1} · ${c.n}${st.cs>0?'':`<br>откроется ${dayDate(c.day)}`}`;if(c&&st.cs>0&&!stOpen())r.innerHTML+=`<br>продолжение ${dayDate(stepDay())}`}
+  r.innerHTML=!c?'Вся история пройдена ♥':chOpen(st.ch)?`Глава ${st.ch+1} · ${c.n}<br><span class="hs">${ckHearts()}</span>`:`Глава ${st.ch+1} · ${c.n}${st.cs>0?'':`<br>откроется ${dayDate(c.day)}`}`;if(c&&st.cs>0&&!stOpen())r.innerHTML+=`<br>продолжение ${whenTxt()}`}
 const GATE=(()=>{const T=document.getElementById('title'),g=document.getElementById('gate'),ME='nz_me',ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),inApp=ios&&(!/Safari\//.test(ua)||/Telegram|Instagram|VKAndroid|FBAN|FBAV/i.test(ua)),phone=ios||/Android/.test(ua);
   const app=()=>navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(m=>matchMedia(`(display-mode:${m})`).matches);let ask=null,shown=null,timer=0;
   const li=(n,s,i='')=>`<li><b>${n}</b><span>${s}</span>${i}</li>`,share='<svg viewBox="0 0 26 26" fill="none" stroke="#8fc0ff" stroke-width="2"><path d="M8 10H5v13h16V10h-3M13 16V3M8.500 7.500 13 3l4.500 4.500"/></svg>',plus='<svg viewBox="0 0 26 26" fill="none" stroke="#8fc0ff" stroke-width="2"><rect x="3" y="3" width="20" height="20" rx="4"/><path d="M13 8v10M8 13h10"/></svg>';

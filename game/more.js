@@ -21,6 +21,10 @@ const bar=(...A)=>{A=goalBar(A);px(b,0,0,VW-(VW>330?96:0),22,'rgba(20,14,34,.8)'
 const big=(m,s)=>{if(m.fin)txt(b,s,VW>>1,VH*.3|0,'#ffd36b',12)};
 const pop=(m,s,sec=1)=>{m.msg=s;m.mt=sec};
 const finTick=(m,dt)=>{if(!m.fin)return false;m.done+=dt;if(m.done>1.7)endMini();return true};
+/* сердечки с мотика кладём в копилку и в конце, и при выходе, и если игру свернули */
+const MOTO=40,motoN=()=>st.mh&&st.mh.k===today()?st.mh.n:0;
+function bankH(m){const n=Math.min(m.h||0,m.hm||0)-(m.bk||0);if(n<=0)return;st.mh={k:today(),n:motoN()+n};m.bk+=n;st.hearts+=n;save()}
+{const f=()=>{if(MG&&MG.type==='moto')bankH(MG)};addEventListener('pagehide',f);document.addEventListener('visibilitychange',()=>{if(document.hidden)f()})}
 const fin=(m,ok)=>{if(m.fin)return;m.fin=1;sfx(ok?'reward':'ok')};
 const sec=m=>[`${Math.max(0,Math.ceil(m.left))} сек`,m.left<10?'#ff8a8a':'#ffe3ea'];
 const pl=(n,a,b,c)=>{const d=n%10,h=n%100;return n+' '+(d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c)},MT=n=>pl(n,'метр','метра','метров'),FL=n=>pl(n,'этаж','этажа','этажей'),GT=n=>pl(n,'ход','хода','ходов');
@@ -86,7 +90,7 @@ const G={
   hud(m){bar([`Этажей ${m.score}`],[`рекорд ${Math.max(m.score,st.rec.stack||0)}`,'#ffd36b']);if(m.mt>0)txt(b,m.msg,VW>>1,38,'#fff',8);big(m,m.score>=8?'Вот это башня!':'Упс!');hint(m,'Ставь кубики ровно',touch?'Тапни, когда кубик над башней':'Пробел или клик')},
   say:(m,s)=>s?[`${FL(m.score)}! Архитектор ты мой`,'@С это я ещё не старалась']:['@С ты дышал в мою сторону!','Я вообще молчал хахахаха']},
  moto:{n:'На мотике',d:1,ic:'🏍',t:'Лавируй между машинами, лови сердечки',un:'м',md:[400,900,1500],
-  init:m=>Object.assign(m,{l:1,x:0,v:0,d:0,next:46,ob:[],lf:3,inv:0,y:0,vy:0,h:0,fx:[],msg:'',mt:0,lean:0}),
+  init:m=>Object.assign(m,{hm:MOTO-motoN(),bk:0,l:1,x:0,v:0,d:0,next:46,ob:[],lf:3,inv:0,y:0,vy:0,h:0,fx:[],msg:'',mt:0,lean:0}),
   tick(m,dt){m.fx.forEach(f=>f.t+=dt*2);m.fx=m.fx.filter(f=>f.t<1);m.inv-=dt;const top=m.fin?0:m.t<1.4?6:13+Math.min(16,m.d/75);m.v+=(top-m.v)*Math.min(1,dt*(m.fin?2.2:1.1));m.d+=m.v*dt;m.score=Math.floor(m.d);const px0=m.x;m.x+=(LX3[m.l]-m.x)*Math.min(1,dt*9);m.lean+=((m.x-px0)/Math.max(dt,.001)*-.05-m.lean)*Math.min(1,dt*10);
    if(m.y>0||m.vy>0){m.vy-=21*dt;m.y+=m.vy*dt;if(m.y<=0){m.y=0;m.vy=0;sfx('step')}}
    while(m.next<m.d+95){const z=m.next,r=rnd();if(z>260&&r<.2){const l=rnd()*3|0;m.ob.push({k:'ramp',l,z});for(let i=0;i<3;i++){m.ob.push({k:'snow',l:i,z:z+7});m.ob.push({k:'heart',l,z:z+4+i*2.6,y:1.9+(i===1?.35:0)})}m.next+=22}
@@ -97,8 +101,8 @@ const G={
      if(o.k==='ramp'&&near&&Math.abs(r)<.9&&m.y<.3&&!o.u){o.u=1;m.vy=8.6;m.y=.05;sfx('pick');pop(m,pick(['@С АААА','Держись!','Юхууу']).replace('@С ',''))}
      if((o.k==='car'||o.k==='snow')&&near&&r<(o.k==='car'?2.3:1.2)&&r>-1&&m.y<(o.k==='car'?1.5:.95)&&m.inv<=0){m.lf--;m.inv=1.8;m.v*=.45;sfx('no');pop(m,m.lf?pick(['Бьин!','Держись, малыш','Капец, чуть не упали']):'Приехали…',1.3);if(o.k==='snow')o.hit=1;if(m.lf<=0)fin(m,m.score>=400)}return true});finTick(m,dt)},
   tap(m,l,e){if(m.fin)return;const L=e?e.clientX<innerWidth/2:l===0;m.l=cl(m.l+(L?-1:1),0,2)},key:{arrowleft:0,a:0,arrowright:2,d:2},
-  hud(m){bar([`${m.score} м`],['♥'.repeat(Math.max(0,m.lf))||'—','#ff8aa8'],[`+${m.h}`,'#ffd36b']);if(m.mt>0)txt(b,m.msg,VW>>1,38,'#fff',8);big(m,m.score>=400?'Вот это покатались!':'Приехали!');hint(m,'Объезжай машины',touch?'Тапай слева или справа':'Стрелки влево и вправо')},
-  bonus:m=>Math.min(15,m.h),say:(m,s)=>s?[`${MT(m.score)}! С тобой хоть до Таиланда`,'@С только не рано утром']:[`${MT(m.score)}. Для начала сойдёт`,'@С я требую второй круг']},
+  hud(m){bar([`${m.score} м`],[`жизни ${Math.max(0,m.lf)}`,'#ff8aa8'],[m.hm?`♥ ${Math.min(m.h,m.hm)}/${m.hm}`:'♥ завтра','#ffd36b']);if(m.mt>0)txt(b,m.msg,VW>>1,38,'#fff',8);big(m,m.score>=400?'Вот это покатались!':'Приехали!');hint(m,'Объезжай машины',touch?'Тапай слева или справа':'Стрелки влево и вправо')},
+  /* каждое пойманное сердечко настоящее, до 40 в день */bonus:m=>{bankH(m);return m.bk||0},say:(m,s)=>s?[`${MT(m.score)}! С тобой хоть до Таиланда`,'@С только не рано утром']:[`${MT(m.score)}. Для начала сойдёт`,'@С я требую второй круг']},
  tube:{n:'Ватрушка',d:2,ic:'◎',t:'Спуск с горы: проезжай через ворота',un:'ворот',md:[11,17,22],
   init(m){const g=[],T=[];let x=0;for(let i=0;i<24;i++){{const s=x>2.2?-1:x<-2.2?1:rnd()<.5?-1:1;x=cl(x+s*(2.3+rnd()*(1.2+i*.09)),-4.3,4.3)}g.push({x,z:34+i*17,s:0})}for(let i=0;i<34;i++){const z=42+i*12.3,q=g.find(q=>Math.abs(q.z-z)<6),X=rnd()*11-5.5;if(!q||Math.abs(q.x-X)>2.6)T.push({x:X,z,k:rnd()<.6?'pine':'bump'})}Object.assign(m,{x:0,vx:0,v:3,d:0,g,tr:T,spin:0,sr:0,hits:0,combo:0,fx:[],msg:'',mt:0,end:34+24*17+4})},
   tick(m,dt){m.fx.forEach(f=>f.t+=dt*2);m.fx=m.fx.filter(f=>f.t<1);const D=m.fin?0:(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0)||m.dir||0,top=m.fin?0:12+Math.min(8,m.d/45);m.v+=(top-m.v)*Math.min(1,dt*(m.fin?1.6:.9));const d0=m.d;m.d+=m.v*dt;m.vx+=D*26*dt;m.vx*=Math.exp(-dt*2.6);m.x+=m.vx*dt;if(Math.abs(m.x)>5.9){m.x=5.9*Math.sign(m.x);m.vx*=-.4}m.sr*=Math.exp(-dt*1.4);m.spin+=(m.vx*.25+m.sr)*dt;
@@ -129,10 +133,11 @@ const better=(k,v)=>{const o=st.rec[k];return o==null||(MD[k].lo?v<o:v>o)};
 /* итог любой мини-игры: рекорд, медаль, задания дня, миссия */
 function award(k,v){const g=MD[k];if(!g||!g.md||g.hid)return[];const out=[],nw=better(k,v),had=st.rec[k]!=null;if(nw)st.rec[k]=v;const s=stars(k,v),o=st.mdl[k]||0;if(s>o){let h=0;for(let i=o;i<s;i++)h+=[5,8,12][i];st.mdl[k]=s;st.hearts+=h;out.push(`@* ${['Бронзовая','Серебряная','Золотая'][s-1]} медаль! +${h} ♥`);for(let i=0;i<14;i++)spawnW('heart')}else if(nw&&had)out.push(`@* Новый рекорд: ${v}${g.un?' '+g.un:''}`);save();return out}
 function done(m){const k=m.type;if(G[k]&&G[k].close)G[k].close(m);if(!m.quit){const v=k==='photo'?m.score:m.score||0;ev(k==='photo'?'none':'play',1);if(['wheel','merry','slide','skate','alp','tir'].includes(k))ev('ride',1);if(k!=='photo')ev('g:'+k,k==='skate'?m.got:k==='pairs'||k==='dance'||k==='wheel'?1:v)}
-  if(!m.quit&&MD[k]&&MD[k].old&&MD[k].md)award(k,k==='skate'?m.got:m.score||0).forEach(s=>note(s.slice(3)));
+  else if(m.quit===1&&MD[k]&&!MD[k].lo&&!['photo','pairs','dance','wheel'].includes(k)){const v=k==='skate'?m.got:m.score||0;if(v)ev('g:'+k,v)}
+  if(m.quit!==2&&MD[k]&&MD[k].old&&MD[k].md)award(k,k==='skate'?m.got:m.score||0).forEach(s=>note(s.slice(3)));
   R.res={k,v:k==='skate'?m.got:m.score||0,quit:!!m.quit}}
-function end(m){const g=G[m.type];fadeA=1;if(m.type==='photo'){if(m.score)say(pick(['Красиво вышли ♥','Это на заставку','Распечатаем и на стену']),3);return}if(m.quit){if(!R.on)say('Вернёмся ещё ♥',2.5);return}
-  const A=award(m.type,m.score),s=stars(m.type,m.score);const bn=g.bonus?g.bonus(m):0;if(bn){st.hearts+=bn;save()}talk(...g.say(m,s),...A,...(bn?[`@* Поймали по дороге: ${bn} ♥`]:[]),...rideGift(m.type))}
+function end(m){const g=G[m.type];fadeA=1;if(m.type==='photo'){if(m.score)say(pick(['Красиво вышли ♥','Это на заставку','Распечатаем и на стену']),3);return}if(m.quit){/* вышли сами: собранное, рекорд и медаль остаются */const bn=m.quit===1&&g.bonus?g.bonus(m):0;if(bn)note(`Поймали по дороге: ${bn} ♥`);if(m.quit===1&&!g.lo&&m.score>0)award(m.type,m.score).forEach(s=>note(s.slice(3)));if(!R.on)say('Вернёмся ещё ♥',2.5);return}
+  const A=award(m.type,m.score),s=stars(m.type,m.score);const bn=g.bonus?g.bonus(m):0;talk(...g.say(m,s),...A,...(bn?[`@* Поймали по дороге: ${bn} ♥`]:[]),...rideGift(m.type))}
 
 /* ---------- задания на день ---------- */
 const DP=[['heart',20,'Собери 20 сердечек на улицах'],['walk',900,'Прогуляйся 900 метров пешком'],['play',3,'Сыграй в три любые игры'],['ride',2,'Прокатись на двух аттракционах'],['photo',2,'Сделай два наших фото'],['buy',1,'Купи что-нибудь вкусное'],['kim',1,'Погладь Кимико дома'],['paint',1,'Нарисуй что-нибудь на мольберте дома'],['home',2,'Сделай два дела по дому'],['find',1,'Найди Кирюшу в прятках'],['ring',1,'Пробеги гонку по колечкам'],

@@ -46,10 +46,12 @@ const cc={},lin=c=>cc[c]??=(q=>[q.r,q.g,q.b])(new T.Color(c));
 export class GB{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[]}
   quad(a,b,c,d,n,uv,col){const k=this.p.length/3,q=lin(col);this.p.push(...a,...b,...c,...d);for(let i=0;i<4;i++){this.n.push(...n);this.c.push(...q)}this.u.push(uv.u0,uv.v0,uv.u1,uv.v0,uv.u1,uv.v1,uv.u0,uv.v1);this.i.push(k,k+1,k+2,k,k+2,k+3);return this}
   // ящик от угла до угла; o.f — текстура спереди, o.s — по бокам, o.a — везде
-  box(x0,y0,z0,x1,y1,z1,col='#fff',o={}){const P=o.a||PLAIN,f=o.f||P,s=o.s||P,fc=o.f?(o.fc||'#fff'):col,sc=o.sc||col;
+  box(x0,y0,z0,x1,y1,z1,col='#fff',o={}){const P=o.a||PLAIN,f=o.f||P,s=o.s||P,fc=o.f?(o.fc||'#fff'):col,sc=o.sc||col;if(s.alt||f.alt){const w=(a,b,n,uv,c)=>uv.alt?this.tiles(a,b,y0,y1,n,uv,c):this.quad([a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],y1,b[1]],[a[0],y1,a[1]],n,uv,c);w([x0,z1],[x1,z1],[0,0,1],f,fc);w([x1,z0],[x0,z0],[0,0,-1],o.b||s,sc);w([x1,z1],[x1,z0],[1,0,0],s,sc);w([x0,z0],[x0,z1],[-1,0,0],s,sc);this.quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],PLAIN,o.t||col);return this}
     this.quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],f,fc);this.quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],o.b||s,o.bc||(o.b?'#fff':sc));
     this.quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0],s,sc);this.quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],s,sc);
     this.quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],P,o.t||col);if(y0>.3)this.quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0],P,col);return this}
+  /* стена с окнами: целое число плиток, каждая своя, без растяжения */
+  tiles(a,b,y0,y1,n,uv,col){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=Math.max(1,Math.round(L/uv.tw)),ny=Math.max(1,Math.round((y1-y0)/uv.th));for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=i/nx,m=(i+1)/nx,x=a[0]+(b[0]-a[0])*k,z=a[1]+(b[1]-a[1])*k,X=a[0]+(b[0]-a[0])*m,Z=a[1]+(b[1]-a[1])*m,Y=y0+(y1-y0)*j/ny,V=y0+(y1-y0)*(j+1)/ny,q=uv.alt[Math.abs(Math.round(x*7.3+z*5.1+Y*3.7))%uv.alt.length];this.quad([x,Y,z],[X,Y,Z],[X,V,Z],[x,V,z],n,q,col)}return this}
   // ящик от центра
   cb(w,h,d,x,y,z,col,o){return this.box(x-w/2,y-h/2,z-d/2,x+w/2,y+h/2,z+d/2,col,o)}
   geo(g,x,y,z,col,o={}){const m=new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(...(o.r||[0,0,0]))),new T.Vector3(...(o.s||[1,1,1])));

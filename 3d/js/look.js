@@ -1,5 +1,5 @@
 // Картинка: материалы (снег искрится, асфальт влажный, тени у земли), небо, отражения и свечение огней
-import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as T from '../lib/three.module.js';
 export const phone=matchMedia('(pointer:coarse)').matches;
 /* где на экране герои: x, y, глубина; w — включено */
 export const seeU={value:new T.Vector4(0,0,1,0)};

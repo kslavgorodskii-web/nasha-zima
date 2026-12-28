@@ -1,5 +1,5 @@
 // Ядро: рендер, атлас текстур, сборщик геометрии, персонажи
-import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as T from '../lib/three.module.js';
 import {phone,post,env,sky,water,seeU} from './look.js';
 export {T,sky,water};
 export const U=18;                       // игровых пикселей в одной единице 3D

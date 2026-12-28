@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Наша зима">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>@font-face{font-family:'Press Start 2P';font-display:swap;src:url(lib/font-cyrillic.woff2) format('woff2');unicode-range:U+0,U+D,U+20,U+A0,U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:'Press Start 2P';font-display:swap;src:url(lib/font-latin.woff2) format('woff2');unicode-range:U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2215}@font-face{font-family:'Press Start 2P';font-display:swap;src:url(lib/font-extra.woff2) format('woff2');unicode-range:U+7F,U+2190,U+2192,U+25B2,U+25B6,U+25BC,U+25C0,U+25CA,U+2605-2606,U+2660,U+2663,U+2665-2666,U+266A}</style>
 <style>
 html,body{margin:0;height:100%;background:#0b0e1c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #gl{position:fixed;inset:0;width:100%;height:100%}#c{position:absolute;image-rendering:pixelated}
@@ -2564,14 +2564,14 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const o=do
   chk();const go=()=>{sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
   if(document.readyState==='complete')go();else addEventListener('load',go);addEventListener('online',go)}
 </script>
-<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=e638c003", "./js/core.js": "./js/core.js?v=9ff351d5", "./js/east.js": "./js/east.js?v=1bdd9470", "./js/flat.js": "./js/flat.js?v=e21eb725", "./js/games.js": "./js/games.js?v=6f87bb3a", "./js/home.js": "./js/home.js?v=907f09e5", "./js/houses.js": "./js/houses.js?v=5019f8b3", "./js/kex.js": "./js/kex.js?v=0cf85bc4", "./js/look.js": "./js/look.js?v=8c56ca79", "./js/main.js": "./js/main.js?v=2432eaa7", "./js/moscow.js": "./js/moscow.js?v=20be0d1f", "./js/ours.js": "./js/ours.js?v=2f8ce891", "./js/places.js": "./js/places.js?v=0c05a491", "./js/rides.js": "./js/rides.js?v=7771c87f", "./js/rostov.js": "./js/rostov.js?v=9da0c0c8", "./js/scenes.js": "./js/scenes.js?v=c6d0beb8", "./js/story.js": "./js/story.js?v=e2ebe054"}}</script>
+<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=e638c003", "./js/core.js": "./js/core.js?v=cb76b8e1", "./js/east.js": "./js/east.js?v=1bdd9470", "./js/flat.js": "./js/flat.js?v=e21eb725", "./js/games.js": "./js/games.js?v=6f87bb3a", "./js/home.js": "./js/home.js?v=907f09e5", "./js/houses.js": "./js/houses.js?v=5019f8b3", "./js/kex.js": "./js/kex.js?v=0cf85bc4", "./js/look.js": "./js/look.js?v=355076fd", "./js/main.js": "./js/main.js?v=2432eaa7", "./js/moscow.js": "./js/moscow.js?v=20be0d1f", "./js/ours.js": "./js/ours.js?v=2f8ce891", "./js/places.js": "./js/places.js?v=0c05a491", "./js/rides.js": "./js/rides.js?v=7771c87f", "./js/rostov.js": "./js/rostov.js?v=9da0c0c8", "./js/scenes.js": "./js/scenes.js?v=c6d0beb8", "./js/story.js": "./js/story.js?v=e2ebe054"}}</script>
 <script type="module" src="js/main.js?v=2432eaa7"></script>
 <script>
 {const b=document.getElementById('start'),ok=()=>document.body.classList.contains('d3');let w=0,bad=0;b.addEventListener('click',e=>{if(ok())return;e.stopImmediatePropagation();e.preventDefault();if(bad){location.reload();return}if(w)return;b.textContent='Загружаю…';const t0=Date.now();w=setInterval(()=>{if(ok()){clearInterval(w);w=0;bad=0;resume()}else if(!bad&&Date.now()-t0>25000){bad=1;b.textContent='Ещё раз'}},150)},true)}
 </script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='63f91b8bf4';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='1010247950';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(()=>{if(scene==='title')fresh()},60000)}/* посреди прогулки сама не перезапускается */
 </script>
 </body>

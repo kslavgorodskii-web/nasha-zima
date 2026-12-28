@@ -16,7 +16,7 @@ button.on{background:#f2c9d4;color:#3a2230}
 <div id="top">Проба 3D<br><span id="tip"></span><br>♥ <span id="hc">0</span>/12</div><div id="say"></div><div id="fade"></div>
 <div id="btn"><button id="bOrb">Облёт камеры</button></div>
 <script type="module">
-import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as T from './lib/three.module.js';
 await Promise.race([document.fonts.load('16px "Press Start 2P"','КЕКС').catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
 const $=id=>document.getElementById(id),touch=matchMedia('(pointer:coarse)').matches;
 $('tip').textContent=touch?'Води пальцем — идти':'WASD — идти, мышь — камера';

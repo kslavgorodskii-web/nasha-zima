@@ -17,6 +17,9 @@ rep("if(L>0)b.fillRect(0,0,L,VH);if(Rr<VW)b.fillRect(Rr,0,VW-Rr,VH)}","}")
 rep("if(scene==='room'||M.id==='sochi')return;b.fillRect(Math.round(f.x)","return;b.fillRect(Math.round(f.x)")
 rep("#c{position:absolute;","#gl{position:fixed;inset:0;width:100%;height:100%}#c{position:absolute;")
 rep('<canvas id="c"></canvas>','<canvas id="gl"></canvas><canvas id="c"></canvas>')
+# шрифт и движок лежат рядом с игрой (папка lib): чужие сайты не нужны ни в первый запуск, ни потом
+FONT={'cyrillic':'U+0,U+D,U+20,U+A0,U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116','latin':'U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2215','extra':'U+7F,U+2190,U+2192,U+25B2,U+25B6,U+25BC,U+25C0,U+25CA,U+2605-2606,U+2660,U+2663,U+2665-2666,U+266A'}
+rep('<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">','<style>'+''.join(f"@font-face{{font-family:'Press Start 2P';font-display:swap;src:url(lib/font-{k}.woff2) format('woff2');unicode-range:{r}}}" for k,r in FONT.items())+'</style>')
 # слой с надписями не чётче двойного: тройной ничего не добавляет, а рисовать его вдвое дольше
 rep("const w=innerWidth,h=innerHeight,dpr=devicePixelRatio||1,dw=","const w=innerWidth,h=innerHeight,dpr=Math.min(2,devicePixelRatio||1),dw=")
 # версия в адресе каждого модуля, чтобы браузер не брал старые файлы из кеша
@@ -45,7 +48,10 @@ for f in G.iterdir():
 h=lambda f:hashlib.md5(f.read_bytes()).hexdigest()[:10]
 F={n:h(R/n) for n in('index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png')}
 F.update({f'js/{n}?v={v}':v for n,v in V.items()});F.update({f'p/{f.name}':h(f) for f in sorted((R/'p').iterdir()) if f.suffix in('.bin','.json')})
-NET=sorted({u for f in [R/'index.html',*(R/'js').glob('*.js')] for u in __import__('re').findall(r'''https://(?:cdn\.jsdelivr\.net|fonts\.googleapis\.com)/[^'"` )]+''',f.read_text())})
-w=(G/'sw.js').read_text();a="const V='',FILES={},NET=[];";assert w.count(a)==1
-(R/'sw.js').write_text(w.replace(a,f"const V='{ver}',FILES={json.dumps(F)},NET={json.dumps([u.replace('&amp;','&') for u in NET])};"))
-print('3d/index.html',len(s),'· без интернета:',len(F),'файлов +',len(NET))
+F.update({f'lib/{f.name}':h(f) for f in sorted((R/'lib').iterdir()) if f.suffix in('.js','.woff2')})
+# игра не должна зависеть от чужих сайтов: иначе без интернета она не откроется
+for f in[R/'index.html',*(R/'js').glob('*.js')]:
+    bad=[u for u in __import__('re').findall(r'''(?:src|href|from|import|url|fetch)[\s=(]*['"]?(https?://[^'"` )]+)''',f.read_text())];assert not bad,(f.name,bad)
+w=(G/'sw.js').read_text();a="const V='',FILES={};";assert w.count(a)==1
+(R/'sw.js').write_text(w.replace(a,f"const V='{ver}',FILES={json.dumps(F)};"))
+print('3d/index.html',len(s),'· без интернета:',len(F),'файлов')

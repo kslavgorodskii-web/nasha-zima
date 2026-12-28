@@ -30,7 +30,7 @@ html,body{margin:0;height:100%;background:#0b0e1c;overflow:hidden;touch-action:n
 #gate{display:none;max-width:min(88vw,460px);font-size:11px;line-height:1.9}#title.locked #start,#title.locked>p{display:none}#title.locked{background:rgba(10,12,30,.78)}#title.locked #gate{display:block}body:has(#title.locked) #hint{visibility:hidden}
 #gate .gt{color:#ffe3a0;font-size:13px;margin-bottom:18px}#gate ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:left}#gate li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border:2px solid #f2c9d4;border-radius:4px;padding:10px 12px}#gate li b{color:#ff8fa0;font-weight:400;font-size:14px}#gate svg{width:26px;height:26px;flex:none;margin-left:auto}#gate .gs{color:#cfd6ff;font-size:9px;margin-top:16px}#gate button{margin-top:4px}
 #gate .cd{display:flex;gap:8px;justify-content:center;margin:4px 0 20px}#gate .cd div{background:#fffaf0;color:#3a2230;border:3px solid #3a2230;border-radius:4px;padding:12px 4px 8px;width:64px;font-size:20px;line-height:1.3}#gate .cd i{display:block;font-style:normal;font-size:7px;margin-top:6px;color:#b23a48}
-#title p{font-size:10px;margin:0 0 30px;color:#cfd6ff}
+#title p{font-size:10px;margin:0 0 30px;color:#cfd6ff}#off{margin-top:16px;min-height:14px;font-size:8px;color:#9fd8b0;line-height:1.6}
 #title button,#act{font-family:'Press Start 2P',monospace;font-size:12px;background:#d8393a;color:#fff;border:3px solid #fff;padding:14px 22px;cursor:pointer;box-shadow:4px 4px 0 #6e1f2a}
 #banner{left:50%;top:22%;transform:translate(-50%,-50%);font-size:14px;color:#ffe3ea;text-shadow:2px 2px 0 #b23a48;opacity:0;transition:opacity 1s;text-align:center;line-height:1.8}
 #dlg{left:50%;bottom:18px;transform:translateX(-50%);width:min(92vw,720px);box-sizing:border-box;background:rgba(24,18,38,.94);border:3px solid #f2c9d4;border-radius:6px;padding:22px 20px 18px;font-size:13px;line-height:1.8;display:none;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 3px #3a2230}
@@ -219,6 +219,7 @@ body.ttl canvas{visibility:hidden!important}html:has(body.ttl),body.ttl{backgrou
   <p>маленький мир для моей кисы</p>
   <p id="rs"></p>
   <button id="start">Начать</button>
+  <div id="off"></div>
   <div id="gate"></div>
 </div>
 <script>
@@ -586,7 +587,7 @@ let tk=0;function tick(){if(++tk%6)return;
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
 const mix=w=>{const a=[...w];let s=w.length*31+7;for(let i=a.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}const r=a.join('');return r===w?a.reverse().join(''):r};
 const hrs=t=>{const m=Math.max(1,Math.ceil(t/6e4));return m>60?`${Math.ceil(m/60)} ч`:`${m} мин`};
-function word(){const d=cur();if(stage()!==3)return;open3();const t=d===DL||d<tdy()?(d===DL?1e9:3*36e5):nowT()-g(d).a,H=36e5,h=t<2*H?`Кирюша спит или летит? Подсказка будет через ${hrs(2*H-t)}`:`Подсказка: ${HINT[d]}`+(t<4*H?'':`<br>Буквы: ${mix(W[d]).toUpperCase().split('').join(' ')}`);
+function word(){const d=cur();if(stage()!==3)return;open3();const t=d===DL||d<tdy()?(d===DL?1e9:3*36e5):nowT()-g(d).a,H=36e5,h=t<2*H&&navigator.onLine!==false?`Кирюша спит или летит? Подсказка будет через ${hrs(2*H-t)}`:`Подсказка: ${HINT[d]}`+(t<(navigator.onLine===false?H:4*H)?'':`<br>Буквы: ${mix(W[d]).toUpperCase().split('').join(' ')}`);
   chl.innerHTML=`<div class="cb dl wd"><div class="ct">Слово дня</div><div class="gn">Спроси у Кирюши и введи сюда. ${d===tdy()&&d<DL?'Откроются открытка и глава дня':'Откроется открытка за '+dayDate(d)} ♥</div><span class="wi"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="слово"><button id="wdok">Открыть</button></span><div class="gn wh">${h}</div><button id="wdx">Потом</button></div>`;chl.style.display='flex';
   const I=chl.querySelector('input'),go=()=>{if(!I.value.trim())return;if(norm(I.value)!==norm(W[d])){sfx('no');chl.querySelector('.wh').innerHTML='Не то слово. Попробуй ещё ♥';I.select();return}I.blur();chl.style.display='none';g(d).w=1;st.hearts+=10;pendingCard=st.card=d;save();sfx('reward');for(let k=0;k<16;k++)spawnW('heart');};
   ['keydown','keyup','keypress'].forEach(k=>I.addEventListener(k,e=>{e.stopPropagation();if(k==='keydown'&&e.key==='Enter')go()}));I.addEventListener('pointerdown',e=>e.stopPropagation());document.getElementById('wdok').onclick=e=>{e.stopPropagation();go()};document.getElementById('wdx').onclick=e=>{e.stopPropagation();chl.style.display='none'}}
@@ -2458,7 +2459,11 @@ let last=performance.now();
 let dS=0;function loop(now){const raw=(now-last)/1000;/* шаг времени сглажен: один поздний кадр не превращается в толчок */let dt=Math.max(0,Math.min(0.05,raw));dS=dS&&raw<.05?dS+(dt-dS)*.2:dt;dt=dS;last=now;window.FDT=dt;window.FRAW=raw;update(dt);render();requestAnimationFrame(loop)}
 resize();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{buildWorld();if(M.id==='rostov'){p.x=HX+170;p.y=HY+300;bot.x=HX+130;bot.y=HY+300}cam.x=p.x-VW/2;cam.y=p.y-VH/2;requestAnimationFrame(loop)});
 
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* игра без интернета: на заставке видно, сохранилась ли она на устройство целиком */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const o=document.getElementById('off'),sw=navigator.serviceWorker;let rd=0;const ok=()=>{rd=1;o.textContent='✓ Можно играть без интернета'},chk=async()=>{try{const c=await caches.open('nasha-zima-v2');if(await c.match(new URL('gotovo',location.href.split(/[?#]/)[0]).href))ok()}catch(e){}};
+  sw.addEventListener('message',e=>{const d=e.data||{};if(d.ready)ok();else if(d.off&&!rd)o.textContent=`Сохраняю игру на устройство: ${Math.round(d.off/d.all*100)}%`});
+  chk();const go=()=>{sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
+  if(document.readyState==='complete')go();else addEventListener('load',go);addEventListener('online',go)}
 </script>
 <script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=e638c003", "./js/core.js": "./js/core.js?v=9ff351d5", "./js/east.js": "./js/east.js?v=1bdd9470", "./js/flat.js": "./js/flat.js?v=e21eb725", "./js/games.js": "./js/games.js?v=fd8ab220", "./js/home.js": "./js/home.js?v=907f09e5", "./js/houses.js": "./js/houses.js?v=5019f8b3", "./js/kex.js": "./js/kex.js?v=0cf85bc4", "./js/look.js": "./js/look.js?v=8c56ca79", "./js/main.js": "./js/main.js?v=301e1b76", "./js/ours.js": "./js/ours.js?v=2f8ce891", "./js/places.js": "./js/places.js?v=0c05a491", "./js/rides.js": "./js/rides.js?v=7771c87f", "./js/rostov.js": "./js/rostov.js?v=9da0c0c8", "./js/scenes.js": "./js/scenes.js?v=b3114f0d", "./js/story.js": "./js/story.js?v=ad46e376"}}</script>
 <script type="module" src="js/main.js?v=301e1b76"></script>
@@ -2467,7 +2472,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventLis
 </script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='0f73937d65';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='c742daef50';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(()=>{if(scene==='title')fresh()},60000)}/* посреди прогулки сама не перезапускается */
 </script>
 </body>

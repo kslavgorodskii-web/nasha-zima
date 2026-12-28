@@ -41,4 +41,11 @@ document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',
 (R/'index.html').write_text(s)
 for f in G.iterdir():
     if f.is_file() and f.name not in('index.html','more.js'):shutil.copy(f,R/f.name)
-print('3d/index.html',len(s))
+# список файлов для игры без интернета: имя → отпечаток. Модули — вместе с номером версии в адресе
+h=lambda f:hashlib.md5(f.read_bytes()).hexdigest()[:10]
+F={n:h(R/n) for n in('index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png')}
+F.update({f'js/{n}?v={v}':v for n,v in V.items()});F.update({f'p/{f.name}':h(f) for f in sorted((R/'p').iterdir()) if f.suffix in('.bin','.json')})
+NET=sorted({u for f in [R/'index.html',*(R/'js').glob('*.js')] for u in __import__('re').findall(r'''https://(?:cdn\.jsdelivr\.net|fonts\.googleapis\.com)/[^'"` )]+''',f.read_text())})
+w=(G/'sw.js').read_text();a="const V='',FILES={},NET=[];";assert w.count(a)==1
+(R/'sw.js').write_text(w.replace(a,f"const V='{ver}',FILES={json.dumps(F)},NET={json.dumps([u.replace('&amp;','&') for u in NET])};"))
+print('3d/index.html',len(s),'· без интернета:',len(F),'файлов +',len(NET))

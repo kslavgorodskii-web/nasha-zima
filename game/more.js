@@ -365,8 +365,11 @@ const gate=()=>{const s=stage(),d=cur();return s>0&&d===tdy()&&d<DL};
 const act=()=>gate()||!curStep();
 const hold=i=>i>=D0&&i<=DL&&!!(st.dg&&st.dg[i]&&!st.dg[i].w);
 /* шесть мест на сегодня: каждый день новые, далеко друг от друга; ar — примерный район, сам кусочек где-то рядом */
+/* на полосе машина встаёт прямо на кусочек, и его не взять: такой переносим на ближайший тротуар */
+const road=q=>(M.cars||[]).some(c=>c.h?Math.abs(q[1]-c.y+7)<48:Math.abs(q[0]-c.x)<48);
+const curb=(q,h)=>road(q)&&walkPts(M).filter(z=>Math.abs(z[0]-q[0])<300&&Math.abs(z[1]-q[1])<300&&!road(z)).sort((a,z)=>Math.hypot(a[0]-q[0],a[1]-q[1])-Math.hypot(z[0]-q[0],z[1]-q[1])).find(z=>navFind(M,h.x,h.y+20,z[0],z[1]).length)||q;
 let PC=null,pd=-1;function pcs(){const d=cur();if(d<0||M.id!=='rostov')return[];if(PC&&pd===d)return PC;pd=d;PC=[];const P=walkPts(M),h=MAPS.rostov.spots.house;let s=7331+d*977;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<6;i++)r();
-  for(let k=0,gap=1500;k<4000&&PC.length<6;k++){if(k%400===399)gap*=.8;const q=P[r()*P.length|0];if(q[1]<300||q[1]>3440||q[0]<200||q[0]>M.W-200||PC.some(e=>Math.hypot(e.x-q[0],e.y-q[1])<gap)||Math.hypot(q[0]-h.x,q[1]-h.y)<500)continue;if(!navFind(M,h.x,h.y+20,q[0],q[1]).length)continue;
+  for(let k=0,gap=1500;k<4000&&PC.length<6;k++){if(k%400===399)gap*=.8;const q=curb(P[r()*P.length|0],h);if(q[1]<300||q[1]>3440||q[0]<200||q[0]>M.W-200||PC.some(e=>Math.hypot(e.x-q[0],e.y-q[1])<gap)||Math.hypot(q[0]-h.x,q[1]-h.y)<500)continue;if(!navFind(M,h.x,h.y+20,q[0],q[1]).length)continue;
     let A=null;for(let n=0;n<60&&!A;n++){const z=P[r()*P.length|0],e=Math.hypot(z[0]-q[0],z[1]-q[1]);if(e>90&&e<190&&navFind(M,h.x,h.y+20,z[0],z[1]).length)A=z}if(!A){const z=P.filter(z=>{const e=Math.hypot(z[0]-q[0],z[1]-q[1]);return e>90&&e<190});A=z.length?z[r()*z.length|0]:q}PC.push({x:q[0],y:q[1],ax:A[0],ay:A[1],i:PC.length})}return PC}
 const left=()=>{const d=cur();return d<0?[]:pcs().filter(e=>!g(d).p.includes(e.i))};
 const near=()=>{let b0=null,bd=1e9;left().forEach(e=>{const q=Math.hypot(e.x-p.x,e.y-p.y);if(q<bd){bd=q;b0=e}});return b0&&{e:b0,d:bd}};
@@ -381,9 +384,9 @@ function heat(){if(stage()!==1||scene!=='world'||M.id!=='rostov'||MG||CS||dCur||
 let pzT=0,url=null,ud=-1;const pz=document.createElement('div');pz.id='pz';document.body.append(pz);
 async function photo(d){if(ud===d)return url;ud=d;url=null;try{await PH.ready;if(PH.on&&PH.has(d+1))url=await PH.url(d+1)}catch(e){}return url}
 async function show(last){const d=cur();if(d<0)return;const u=await photo(d),q=g(d).p;pz.innerHTML=`<div class="pt">Фото дня · ${q.length} из 6</div><div class="pg"><div class="pi${u?'':' nt'}"${u?` style="background-image:url(${u})"`:''}>${u?'':'♥ ♥ ♥'}</div>${[0,1,2,3,4,5].map(i=>`<i class="${q.includes(i)?'o':''}${i===last?' n':''}" style="left:${i%3*33.34}%;top:${(i/3|0)*50}%">${q.includes(i)?'':'?'}</i>`).join('')}</div><div class="ps">${q.length<6?'Проявится, когда узнаешь слово дня':'Собрали всё! Осталось проявить'}</div>`;pz.className='on';clearTimeout(pzT);pzT=setTimeout(()=>pz.className='',3400)}
-function got(i){const d=cur();if(d<0||g(d).p.includes(i))return;g(d).p.push(i);st.hearts+=3;save();sfx('reward');for(let k=0;k<10;k++)spawnW('heart');show(i);const n=g(d).p.length;if(n===6)afterQ.push(()=>talk('@* Все шесть кусочков на месте. +3 ♥','@С а почему оно размытое?',dayDone(d)?'Проявится после слова дня':'Проявится после слова дня. А слово — после трёх дел дома'));else MORE.note(`Кусочек ${n} из 6 · +3 ♥`)}
+function got(i,d=cur()){if(d<0||g(d).p.includes(i))return;g(d).p.push(i);st.hearts+=3;save();sfx('reward');for(let k=0;k<10;k++)spawnW('heart');show(i);const n=g(d).p.length;if(n===6)afterQ.push(()=>talk('@* Все шесть кусочков на месте. +3 ♥','@С а почему оно размытое?',dayDone(d)?'Проявится после слова дня':'Проявится после слова дня. А слово — после трёх дел дома'));else MORE.note(`Кусочек ${n} из 6 · +3 ♥`)}
 /* два кусочка из шести Кирюша просто так не отдаёт */
-let ask=0;function dare(e){const d=cur(),k=GAMES[(d*2+(e.i>2?1:0))%GAMES.length],G=MORE.MD[k],n=G.md[0];MORE.start({id:'pc',n:'Кусочек фото',h:2,in:null,s:[{t:'mini',g:k,need:n,txt:`${G.n}: набери ${n}`}],out:['Ладно, держи. Заслужила'],cb:()=>got(e.i)},2)}
+let ask=0;function dare(e){const d=cur(),k=GAMES[(d*2+(e.i>2?1:0))%GAMES.length],G=MORE.MD[k],n=G.md[0];MORE.start({id:'pc',n:'Кусочек фото',h:2,in:null,s:[{t:'mini',g:k,need:n,txt:`${G.n}: набери ${n}`}],out:['Ладно, держи. Заслужила'],cb:()=>got(e.i,d)},2)}
 function open3(){const d=cur(),q=g(d);if(!q.a){q.a=nowT();save()}}
 let tk=0;function tick(){if(++tk%6)return;
   const s=stage(),e=document.getElementById('dw'),vis=s===3&&!MG&&!CS&&!dCur&&!mapOpen&&!cardOpen&&!choiceOpen&&scene!=='title'&&chl.style.display!=='flex';e.style.display=vis?'block':'none';
@@ -391,7 +394,7 @@ let tk=0;function tick(){if(++tk%6)return;
   if(!q.i&&d<tdy()){q.i=1;save();talk(`@* За ${dayDate(d)} тоже осталось фото. Можно догнать, а можно потом`);return}
   if(!q.i){q.i=1;save();const f=!Object.keys(st.dg).some(k=>+k<d&&st.dg[k].i);talk(...(f?['@* Фото дня разлетелось по городу на шесть кусочков','Собери их, потом сделай три дела дома','А потом спроси у меня слово дня. Скажу только тебе ♥','@С а если не скажешь?','Скажу. Я же булка']:['@* Новый день, и новое фото разлетелось по городу','Шесть кусочков, дела дома и слово дня. Поехали!']),...(d===DL?['Сегодня глава открыта сразу. Я уже лечу ♥']:[]));return}
   if(s===3){if(!q.a){open3();afterQ.push(()=>talk('@* Фото собрано, дела сделаны','Теперь спроси у меня слово дня ♥'));afterQ.push(()=>word())}return}
-  if(s===1&&scene==='world'&&M.id==='rostov'&&!busy){const n=near();if(ask&&(!n||n.d>90))ask=0;if(n&&n.d<26&&!ask){if(n.e.i===1||n.e.i===4){ask=1;talk(...pick([['@* Кусочек держит Кирюша','Просто так не отдам!','@С ах так?'],['@* А этот кусочек у Кирюши','Сначала сыграем. Выиграешь — твой','@С готовься плакать, булка']]));afterQ.push(()=>dare(n.e))}else got(n.e.i)}}}
+  if(s===1&&scene==='world'&&M.id==='rostov'&&!busy){const n=near();if(ask&&(!n||n.d>45))ask=0;if(n&&n.d<26&&!ask){if(n.e.i===1||n.e.i===4){ask=1;talk(...pick([['@* Кусочек держит Кирюша','Просто так не отдам!','@С ах так?'],['@* А этот кусочек у Кирюши','Сначала сыграем. Выиграешь — твой','@С готовься плакать, булка']]));afterQ.push(()=>dare(n.e))}else got(n.e.i)}}}
 /* слово дня */
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
 const mix=w=>{const a=[...w];let s=w.length*31+7;for(let i=a.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}const r=a.join('');return r===w?a.reverse().join(''):r};

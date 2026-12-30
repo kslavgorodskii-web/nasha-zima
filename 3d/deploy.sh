@@ -2,7 +2,7 @@
 # Выкладывает папку 3d из последнего коммита на сайт (ветка gh-pages, адрес /3d/). Остальное на сайте не меняется.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-git fetch -q origin gh-pages
+git fetch -q origin +gh-pages:refs/remotes/origin/gh-pages
 export GIT_INDEX_FILE="$(mktemp -d)/index"
 git read-tree origin/gh-pages
 git rm -rqf --cached --ignore-unmatch 3d

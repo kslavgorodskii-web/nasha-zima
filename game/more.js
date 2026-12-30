@@ -125,7 +125,7 @@ const G={
   tick(m,dt){m.fl-=dt;/* в миссии хватит одного кадра */if(m.score&&R.on&&(m.done+=dt)>1.9)endMini()},tap(m,l,e){m.dx=e?e.clientX:null},close(){el('phb').style.display='none';el('mgx').textContent='Хватит'},
   hud(m){if(m.mt>0)txt(b,m.msg,VW>>1,VH*.16|0,'#fff',9);else if(m.tip&&m.t<4)txt(b,touch?'Води пальцем, чтобы повернуть':'Тяни мышкой, чтобы повернуть',VW>>1,VH*.14|0,'#ffe3ea',7);if(m.fl>0){b.fillStyle=`rgba(255,255,255,${Math.min(1,m.fl*3)})`;b.fillRect(0,0,VW,VH)}}}};
 /* ---- вальс, сырники и метро ---- */
-const tone=(n,d,v,type='triangle')=>{try{if(!actx||actx.state!=='running')return;const t0=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=mid(n);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+d+.03)}catch(e){}};
+const tone=(n,d,v,type='triangle')=>{try{if(!actx||actx.state!=='running')return;const t0=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=mid(n);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(sndOut());o.start(t0);o.stop(t0+d+.03)}catch(e){}};
 const BEAT=.56,WCH=[[45,60,64],[41,60,65],[48,60,64],[43,59,62],[45,60,64],[50,62,65],[40,59,64],[45,60,64]],WML=[76,74,72,77,76,74,79,76,72,74,71,67,76,81,76,77,74,69,71,76,68,69,72,76];
 const STN=['Кексовая','Альпачья','Булочная','Мандариновая','Кимикинская','Ракушкина','Лабубовая','Домашняя'];
 Object.assign(G,{

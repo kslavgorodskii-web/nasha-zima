@@ -190,7 +190,7 @@ body.ttl canvas{visibility:hidden!important}html:has(body.ttl),body.ttl{backgrou
 #dw{display:none;position:absolute;z-index:4;right:calc(14px + env(safe-area-inset-right));top:calc(118px + env(safe-area-inset-top));padding:11px 16px;border:1.5px solid rgba(255,255,255,.7);border-radius:20px;background:var(--rose);color:#fff;font:800 14px -apple-system,system-ui,sans-serif;box-shadow:0 5px 16px rgba(120,20,60,.45);animation:dwp 1.6s ease-in-out infinite}@keyframes dwp{50%{transform:scale(1.06)}}
 #card .cn{display:none;margin:0 auto 14px;padding:12px 14px;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(60,20,40,.2);transform:rotate(-1.2deg);font:600 14px/1.5 -apple-system,system-ui,sans-serif;color:#5a3a48}
 #pz{position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;background:#fff8ec;border-radius:20px;padding:12px 14px;box-shadow:0 16px 44px rgba(8,4,20,.55);text-align:center;font:800 14px -apple-system,system-ui,sans-serif;color:#b23a48}#pz.on{opacity:1;transform:translate(-50%,-50%)}#pz .pg{position:relative;width:min(54vw,270px);aspect-ratio:3/2;margin:8px auto;border-radius:12px;overflow:hidden;background:#f3d9d9}#pz .pi{position:absolute;inset:-8px;background-size:cover;background-position:center 30%;filter:blur(7px) saturate(.7)}#pz .pi.nt{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffd9e2,#fff3d8 50%,#ffc4d2);font-size:54px;color:#e2486f}#pz i{position:absolute;width:33.33%;height:50%;box-sizing:border-box;border:1px solid rgba(255,255,255,.7);background:#e9b8c4;color:#fff;font:800 24px/1 -apple-system,sans-serif;display:flex;align-items:center;justify-content:center}#pz i.o{background:none}#pz i.n{animation:pzn .8s}@keyframes pzn{0%{background:#fff}100%{background:transparent}}#pz .ps{font-weight:600;font-size:12px;color:#8a6a6a}
-#chl .cb.wd{text-align:center;height:auto}#chl .wi{display:flex;gap:8px;justify-content:center;margin:12px 0}#chl .wi input{font:18px -apple-system,sans-serif;min-width:0;width:220px;border:2px solid #e9b8c4;border-radius:14px;padding:9px 12px;background:#fff;color:#3a2230;user-select:text;-webkit-user-select:text;touch-action:auto}#chl .wi button{margin:0}
+#chl .dl .gf.au{background:linear-gradient(100deg,#ffe9b0,#fff4d6);border:1.5px solid #e0a93a;border-radius:14px;padding:9px 12px;margin-top:8px}#chl .dl .gf.au span{font-weight:700;color:#6a430c}#chl .cb.wd{text-align:center;height:auto}#chl .wi{display:flex;gap:8px;justify-content:center;margin:12px 0}#chl .wi input{font:18px -apple-system,sans-serif;min-width:0;width:220px;border:2px solid #e9b8c4;border-radius:14px;padding:9px 12px;background:#fff;color:#3a2230;user-select:text;-webkit-user-select:text;touch-action:auto}#chl .wi button{margin:0}
 #mn,#mh{pointer-events:none}#mn{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;transition:opacity .35s,transform .35s;background:linear-gradient(160deg,#ffe07a,#ffbf3a);color:#4a2f10;border-radius:18px;padding:9px 18px;font:800 14px/1.3 -apple-system,system-ui,sans-serif;max-width:62vw;text-align:center;z-index:5}#mn.on{opacity:1;transform:translate(-50%,0)}body.dl #mn{opacity:0}
 #phb{display:none;position:absolute;right:calc(26px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));align-items:center;gap:18px;z-index:5}#phb button{cursor:pointer;touch-action:manipulation}#phP{font:800 15px -apple-system,system-ui,sans-serif;color:#fff;background:var(--gl);border:1.5px solid var(--ln);border-radius:22px;padding:13px 20px}#phS{width:84px;height:84px;border-radius:50%;border:5px solid #fff;background:none;padding:6px;box-shadow:0 6px 18px rgba(10,6,24,.4)}#phS i{display:block;width:100%;height:100%;border-radius:50%;background:var(--rose)}#phS:active i{transform:scale(.88)}
 #lbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}#lbs b{position:absolute;left:0;top:0;white-space:nowrap;font-weight:400;font-family:'Press Start 2P',monospace;line-height:1;text-shadow:1.5px 1.5px 0 rgba(20,16,36,.6);will-change:transform;visibility:hidden}
@@ -350,7 +350,7 @@ const G={
   tick(m,dt){m.fl-=dt;/* в миссии хватит одного кадра */if(m.score&&R.on&&(m.done+=dt)>1.9)endMini()},tap(m,l,e){m.dx=e?e.clientX:null},close(){el('phb').style.display='none';el('mgx').textContent='Хватит'},
   hud(m){if(m.mt>0)txt(b,m.msg,VW>>1,VH*.16|0,'#fff',9);else if(m.tip&&m.t<4)txt(b,touch?'Води пальцем, чтобы повернуть':'Тяни мышкой, чтобы повернуть',VW>>1,VH*.14|0,'#ffe3ea',7);if(m.fl>0){b.fillStyle=`rgba(255,255,255,${Math.min(1,m.fl*3)})`;b.fillRect(0,0,VW,VH)}}}};
 /* ---- вальс, сырники и метро ---- */
-const tone=(n,d,v,type='triangle')=>{try{if(!actx||actx.state!=='running')return;const t0=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=mid(n);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+d+.03)}catch(e){}};
+const tone=(n,d,v,type='triangle')=>{try{if(!actx||actx.state!=='running')return;const t0=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=mid(n);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(sndOut());o.start(t0);o.stop(t0+d+.03)}catch(e){}};
 const BEAT=.56,WCH=[[45,60,64],[41,60,65],[48,60,64],[43,59,62],[45,60,64],[50,62,65],[40,59,64],[45,60,64]],WML=[76,74,72,77,76,74,79,76,72,74,71,67,76,81,76,77,74,69,71,76,68,69,72,76];
 const STN=['Кексовая','Альпачья','Булочная','Мандариновая','Кимикинская','Ракушкина','Лабубовая','Домашняя'];
 Object.assign(G,{
@@ -1645,6 +1645,13 @@ const CUTS={
 
 /* ---------- сердечки, вопросы, звуки ---------- */
 /* ---------- фоновая музыка: своя, спокойная, зимняя ---------- */
+/* общий выход: на динамике телефона всё было едва слышно. Громче, а чтобы не хрипело — ограничитель */
+function sndOut(){if(!actx.out){const v=actx.createGain(),c=actx.createDynamicsCompressor();v.gain.value=2.2;c.threshold.value=-12;c.ratio.value=8;c.attack.value=.004;c.release.value=.2;v.connect(c);c.connect(actx.destination);actx.out=v}return actx.out}
+/* айпад в беззвучном режиме глушит игру целиком, если не сказать, что это музыка. Музыку выключили — снова слушаемся режима */
+const sndMode=()=>{try{if(navigator.audioSession)navigator.audioSession.type=BGM.on?'playback':'ambient'}catch(e){}};
+/* звук уснул и не просыпается (звонок, долго свёрнутая игра) — по следующему касанию собираем его заново */
+let sndT=-1,sndP=0,sndBad=0;function sndWake(){if(!actx||document.hidden)return;const n=performance.now(),run=actx.state==='running';if(actx.state==='closed'||sndBad&&(!run||actx.currentTime===sndT)){const o=actx;clearInterval(BGM.timer);BGM.g=null;BGM.lvl=0;actx=null;sndBad=0;sndT=-1;try{o.close().catch(()=>{})}catch(e){}bgmStart();return}
+  if(!run)actx.resume().catch(()=>{});if(n-sndP<900)return;sndP=n;const a=actx;sndT=a.currentTime;setTimeout(()=>{if(actx===a&&!document.hidden)sndBad=a.state!=='running'||a.currentTime===sndT?1:0},800)}
 const BGM={on:true,g:null,lvl:0,next:0,step:0,timer:null};
 const mid=n=>440*Math.pow(2,(n-69)/12);
 // аккорды: Dmaj9 – Bm9 – Gmaj7 – A6sus4 / Dmaj9 – F#m7 – Gmaj9 – Asus4→A
@@ -1653,27 +1660,27 @@ const ARP=[0,2,4,3,1,3,2,4,0,3,4,2,1,2,3,-1];
 function bgmInit(){if(BGM.g)return true;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
   const g=actx.createGain();g.gain.value=0;const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
   const d1=actx.createDelay(),d2=actx.createDelay(),fb=actx.createGain(),wet=actx.createGain();d1.delayTime.value=0.37;d2.delayTime.value=0.53;fb.gain.value=0.38;wet.gain.value=0.32;
-  g.connect(lp);lp.connect(actx.destination);lp.connect(d1);d1.connect(d2);d2.connect(fb);fb.connect(d1);d2.connect(wet);wet.connect(actx.destination);
+  g.connect(lp);lp.connect(sndOut());lp.connect(d1);d1.connect(d2);d2.connect(fb);fb.connect(d1);d2.connect(wet);wet.connect(sndOut());
   BGM.g=g;BGM.next=actx.currentTime+0.2;BGM.timer=setInterval(bgmSched,120);return true}
 function tone(f,t0,dur,vol,type,att,rel,det){const o=actx.createOscillator(),e=actx.createGain();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;
   e.gain.setValueAtTime(0.0001,t0);e.gain.linearRampToValueAtTime(vol,t0+att);e.gain.setValueAtTime(vol,t0+Math.max(att,dur-rel));e.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
   o.connect(e).connect(BGM.g);o.start(t0);o.stop(t0+dur+0.05)}
 function bgmSched(){if(!BGM.g||actx.state!=='running')return;const room=scene==='room',beat=room?1.05:0.9;if(BGM.next<actx.currentTime-1)BGM.next=actx.currentTime+.1;
   while(BGM.next<actx.currentTime+0.6){const t0=BGM.next,s8=BGM.step%16,bar=Math.floor(BGM.step/16),ch=PROG[bar%PROG.length];
-    if(s8===0){ch.slice(1).forEach((n,i)=>{tone(mid(n),t0,beat*8.4,0.022,'sine',1.6,2.4,i%2?6:-6);tone(mid(n+12),t0,beat*8.4,0.006,'triangle',2.2,2.4)});tone(mid(ch[0]-12),t0,beat*7.5,0.05,'sine',0.4,3)}
+    if(s8===0){ch.slice(1).forEach((n,i)=>{tone(mid(n),t0,beat*8.4,0.022,'sine',1.6,2.4,i%2?6:-6);tone(mid(n+12),t0,beat*8.4,0.006,'triangle',2.2,2.4)});tone(mid(ch[0]-12),t0,beat*7.5,0.04,'sine',0.4,3);tone(mid(ch[0]),t0,beat*7.5,0.022,'triangle',0.4,3)}
     if(s8===8&&!room)tone(mid(ch[0]-5),t0,beat*3.5,0.03,'sine',0.3,2);
     const a=ARP[(s8+bar*3)%16];if(a>=0&&(s8%2===0||Math.random()<0.55)){const n=ch[a]+12+(s8>=12&&bar%2?12:0);tone(mid(n),t0,beat*2.2,room?0.028:0.034,'triangle',0.01,2);tone(mid(n*1+24),t0,beat*0.8,0.004,'sine',0.005,0.7)}
     if(Math.random()<0.06){const pn=[74,76,78,81,83,86][Math.random()*6|0];tone(mid(pn+12),t0+beat*0.25,beat*3,0.012,'sine',0.005,2.8)}
     BGM.next+=beat/2;BGM.step++}
-  const want=BGM.on&&!musicOn&&!(MG&&(MG.type==='dance'||MG.type==='waltz'))&&!document.hidden?(CS?0.9:0.75):0;BGM.lvl+=(want-BGM.lvl)*0.25;BGM.g.gain.setTargetAtTime(BGM.lvl*0.9,actx.currentTime,0.6)}
-function bgmStart(){if(!bgmInit())return;if(actx.state!=='running')actx.resume()}
+  const want=BGM.on&&!musicOn&&!(MG&&(MG.type==='dance'||MG.type==='waltz'))&&!document.hidden?(CS?0.9:0.75):0;BGM.lvl+=(want-BGM.lvl)*0.25;BGM.g.gain.setTargetAtTime(BGM.lvl*1.5,actx.currentTime,0.6)}
+function bgmStart(){sndMode();if(!bgmInit())return;if(actx.state!=='running')actx.resume()}
 function bgmBtn(){const b0=document.getElementById('bMus');if(b0){b0.textContent=BGM.on?'♪':'♪̸';b0.style.opacity=BGM.on?1:0.55}}
 document.addEventListener('visibilitychange',()=>{if(!actx)return;if(document.hidden)actx.suspend();else actx.resume()});
-/* после звонка айфон отдаёт звук обратно только по касанию */addEventListener('pointerup',()=>{if(actx&&actx.state!=='running'&&!document.hidden)actx.resume()});
+/* после звонка айфон отдаёт звук обратно только по касанию */['pointerup','touchend','keydown'].forEach(k=>addEventListener(k,sndWake,true));
 function sfx(k){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume()}catch(e){return}
   const N={pick:[[88,0.05],[93,0.05]],heart:[[91,0.04],[96,0.06]],ok:[[76,0.07],[80,0.07],[83,0.07],[88,0.12]],no:[[52,0.12],[49,0.16]],line:[[84,0.012]],reward:[[72,0.08],[76,0.08],[79,0.08],[84,0.08],[79,0.06],[84,0.18]]}[k];if(!N)return;
   let t0=actx.currentTime;N.forEach(([n,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=k==='no'?'sawtooth':'square';o.frequency.value=440*Math.pow(2,(n-69)/12);
-    const v=k==='line'?0.012:k==='no'?0.03:0.035;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.05);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+d+0.08);t0+=d})}
+    const v=k==='line'?0.012:k==='no'?0.03:0.035;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.05);o.connect(g).connect(sndOut());o.start(t0);o.stop(t0+d+0.08);t0+=d})}
 st.hearts=st.hearts||0;let trail=[],trailKey='',trailFree=0;
 function walkPts(m){if(m.wp)return m.wp;m.wp=[];for(let y=30;y<m.H-30;y+=40)for(let x=30;x<m.W-30;x+=40)if(!m.solids.some(r=>x+6>r.x&&x-6<r.x+r.w&&y+2>r.y&&y-8<r.y+r.h))m.wp.push([x,y]);return m.wp}
 /* маршрут, как в навигаторе: дорога по улицам в обход домов. Клетка 20, дальше выпрямляем и скругляем */
@@ -1786,10 +1793,10 @@ function openShop(id){if(id==='kex'&&!CAFE){kexIn();return}const[nm0,A]=SHOP[id]
     st.hearts-=a[1];MORE.ev('buy',1);st.buys=(st.buys||0)+1;if(id==='kex'){CAFE.items.push(...(a[2]==='duo'?['raf','raf','crois','berry']:[a[2]]));CAFE.sip=2.5;afterQ.unshift(()=>openShop('kex'))}else{HOLD=a[2];holdT=25}sfx('reward');for(let k=0;k<12;k++)spawnW('heart');if(a[4])a[4]();
     if(a[2]==='note'){const i=(st.noteN||0)%NOTES.length;st.noteN=(st.noteN||0)+1;talk('@* Из автомата выпала свёрнутая записка',NOTES[i])}else talk(...a[3]);save()})}
 /* купоны: на что копить сердечки. Кирюш исполняет по-настоящему, когда вернётся */
-const GIFTS=[['hug',80,'Обнимашки, пока не надоест'],['kex',150,'Вкусняшка из Кекса'],['film',220,'Кино: фильм выбираешь ты'],['brk',300,'Завтрак в постель'],['mas',380,'Массаж, полчаса'],['date',480,'Свидание там, где скажешь'],['day',600,'Целый день только для тебя'],['wish',800,'Одно любое желание']];
+const GIFTS=[['hug',80,'Обнимашки, пока не надоест'],['kex',150,'Вкусняшка из Кекса'],['film',220,'Кино: фильм выбираешь ты'],['brk',300,'Завтрак в постель'],['mas',380,'Массаж, полчаса'],['date',480,'Свидание там, где скажешь'],['day',600,'Целый день только для тебя'],['wish',800,'Одно любое желание'],/* четвёртое — золотой, особенный */['yes',1200,'День «да»: весь день соглашаюсь на всё',1],['trip',3000,'Поездка вдвоём на выходные. Город выбираешь ты',1]];
 st.cup=st.cup||[];const bGift=document.getElementById('bGift');let giftN=-1;
-function giftBtn(){if(st.hearts!==giftN){giftN=st.hearts;bGift.textContent='♥ '+giftN}if(!st.giftHint&&st.hearts>=Math.min(...GIFTS.filter(g=>!st.cup.includes(g[0])).map(g=>g[1]))&&scene==='world'&&!dCur&&!CS&&!MG&&!busy){st.giftHint=1;save();say('Хватает на подарок! Жми на ♥',5)}}
-function openGifts(){chl.innerHTML=`<div class="cb dl"><div class="ct">Подарки по-настоящему</div><div class="gn">У тебя ${st.hearts} ♥<br>Меняй их на купоны. Я исполню каждый, когда вернусь ♥</div><div class="bd">`+GIFTS.map(([id,c,n],i)=>`<div class="gf"><span>${n}</span>${st.cup.includes(id)?'<em>✓ твой</em>':`<button data-g="${i}"${st.hearts<c?' disabled':''}>${c} ♥</button>`}</div>`).join('')+'</div><button id="gfok">Закрыть</button></div>';chl.style.display='flex';
+function giftBtn(){if(!st.supH&&st.intro&&st.ch>=5&&scene==='world'&&t>10&&MORE.free()&&!MORE.on()&&!afterQ.length&&!dq.length){st.supH=1;save();talk('Кись, ты просила что-то крутое. Прям дорогое','Я подумал и добавил два золотых подарка. Один из них — поездка вдвоём','@С КУДА?!','Куда скажешь. Жми на ♥ наверху')}if(st.hearts!==giftN){giftN=st.hearts;bGift.textContent='♥ '+giftN}if(!st.giftHint&&st.hearts>=Math.min(...GIFTS.filter(g=>!st.cup.includes(g[0])).map(g=>g[1]))&&scene==='world'&&!dCur&&!CS&&!MG&&!busy){st.giftHint=1;save();say('Хватает на подарок! Жми на ♥',5)}}
+function openGifts(){chl.innerHTML=`<div class="cb dl"><div class="ct">Подарки по-настоящему</div><div class="gn">У тебя ${st.hearts} ♥<br>Меняй их на купоны. Я исполню каждый, когда вернусь ♥</div><div class="bd">`+GIFTS.map(([id,c,n,G],i)=>`<div class="gf${G?' au':''}"><span>${n}</span>${st.cup.includes(id)?'<em>✓ твой</em>':`<button data-g="${i}"${st.hearts<c?' disabled':''}>${c} ♥</button>`}</div>`).join('')+'</div><button id="gfok">Закрыть</button></div>';chl.style.display='flex';
   document.getElementById('gfok').onclick=e=>{e.stopPropagation();chl.style.display='none'};chl.querySelectorAll('[data-g]').forEach(bt=>bt.onclick=e=>{e.stopPropagation();const[id,c,n]=GIFTS[+bt.dataset.g];if(st.hearts<c||st.cup.includes(id))return;if(!bt.dataset.y){chl.querySelectorAll('[data-y]').forEach(q=>{delete q.dataset.y;q.textContent=GIFTS[+q.dataset.g][1]+' ♥'});bt.dataset.y=1;bt.textContent='Точно?';sfx('step');return}st.hearts-=c;st.cup.push(id);save();sfx('reward');for(let k=0;k<16;k++)spawnW('heart');openGifts();say(`Купон твой: ${n.toLowerCase()} ♥`,4)})}
 bGift.onclick=e=>{e.stopPropagation();openGifts()};
 /* подарок за каждый день, когда зашла */
@@ -2335,7 +2342,7 @@ const MEL=[72,76,79,84,79,76,74,77,81,86,81,77,71,74,79,83,79,74,72,76,79,84,88,
 function setMusic(on){musicOn=on;if(!on)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){return}let i=0;const my=setMusic.n=(setMusic.n||0)+1;
   const tick=()=>{if(!musicOn||my!==setMusic.n)return;if(actx.state!=='running'){setTimeout(tick,320);return}const t0=actx.currentTime,f=440*Math.pow(2,(MEL[i%MEL.length]-69)/12);
     [[f,0.07,'triangle',0.9],[i%6===0?f/4:0,0.05,'sine',1.6]].forEach(([fr,vol,tp,dur])=>{if(!fr)return;const o=actx.createOscillator(),g=actx.createGain();o.type=tp;o.frequency.value=fr;
-      g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+0.05)});
+      g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(sndOut());o.start(t0);o.stop(t0+dur+0.05)});
     i++;setTimeout(tick,320)};tick()}
 function doAct(a){if(a.mini){if(!busy)startMini(a.mini);return}if(a.mis){MORE.start(a.mis);return}if(a.train){if(!busy)trainGo(a.train);return}if(a.our){openOur(a.our);return}if(a.lit){openShop(a.shop||'lit');return}
   if(a.id==='paint'){openPaint(a);return}
@@ -2588,7 +2595,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const o=do
 </script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='577f190c92';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='fad82c7f44';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(()=>{if(scene==='title')fresh()},60000)}/* посреди прогулки сама не перезапускается */
 </script>
 </body>

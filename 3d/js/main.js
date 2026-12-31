@@ -9,6 +9,7 @@ import * as kex from './kex.js';
 import * as rides from './rides.js';
 import * as games from './games.js';
 import * as moscow from './moscow.js';
+import * as taxi from './taxi.js';
 await Promise.race([document.fonts.load('16px "Press Start 2P"','КЕКС').catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);
 const W=window,v3=new T.Vector3(),WORLDS={},mk={rostov};
 const por=()=>innerWidth<innerHeight,now=()=>performance.now()/1000;
@@ -91,5 +92,5 @@ W.arrow=()=>{if(CAFE||dCur||pose||busy||scene==='title')return;const tg=target()
 let bbN=0,bbR=[0,0,0,130,50];const _render=render;W.render=()=>{nvOn=0;_render();labelsEnd();const nd=nvOn?'flex':'none';if(nvE.style.display!==nd)nvE.style.display=nd;if(!CS&&!MG&&!mapOpen&&bubT>0){const bd=pose&&pose.id==='bed',q=bd?proj(him.g.position.x,3.5,him.g.position.z-2):proj(him.g.position.x,2.1,him.g.position.z);/* облачко не залезает на мини-карту и плашку */if(++bbN%12===1){const m=document.getElementById('mm').getBoundingClientRect(),k=document.getElementById('tasks').getBoundingClientRect();bbR=[m.right,k.right,k.height?k.bottom:0,bubble.offsetWidth/2+8,bubble.offsetHeight]}const X0=Math.max(bbR[3],Math.min(innerWidth-bbR[3],q.X)),y=Math.max(118,q.Y,X0-bbR[3]<bbR[1]?bbR[2]+bbR[4]+16:0),mr=y-bbR[4]<bbR[0]&&y<200?bbR[0]:0;bubble.style.left=bubble.style.top='0';bubble.style.transform=`translate3d(${Math.max(mr?mr+bbR[3]:0,X0).toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-100%)`}};
 flakes.length=0;
 const api={mk,por,now,proj,label,beginFrame,lens,idle,hop,enter,actors,holdTick,drawWorld,getWorld,itemSprite,W};
-[places,scenes,kex,rides,games,moscow].forEach(m=>m.install(api));
+[places,scenes,kex,rides,games,moscow,taxi].forEach(m=>m.install(api));
 document.body.classList.add('d3');W.D3={T,Q,gl,camera,WORLDS,her,him,atlasUse,...api};

@@ -2129,10 +2129,10 @@ const padsEl=document.getElementById('pads');['←','↓','↑','→'].forEach((
 /* телефон стоймя: просим повернуть, но играть можно и так */
 let rotOK=false;const rotOn=()=>touch&&scene!=='title'&&innerWidth<innerHeight;/* игра только горизонтально */document.getElementById('rotB').onclick=e=>{e.stopPropagation();rotOK=true};
 /* прыжок: только на прогулке и дома, в 3D. Высота — в метрах 3D-мира, на ходьбу и столкновения не влияет */
-const JMP={y:0,v:0};
+const JMP={y:0,v:0},JMB={y:0,v:0,w:0};/* JMB — Кирюша: прыгает следом за Софой, чуть позже */
 const canJump=()=>document.body.classList.contains('d3')&&(scene==='world'||scene==='room')&&!MG&&!CS&&!dCur&&!pose&&!CAFE&&!busy&&!cardOpen&&!mapOpen&&!choiceOpen&&chl.style.display!=='flex';
-function jump(){if(JMP.y>0||JMP.v>0||!canJump())return;JMP.v=4.6;sfx('jump')}
-function jumpTick(dt){if(!JMP.y&&!JMP.v)return;JMP.v-=13*dt;JMP.y+=JMP.v*dt;if(JMP.y<=0||pose)JMP.y=JMP.v=0}
+function jump(){if(JMP.y>0||JMP.v>0||!canJump())return;JMP.v=4.6;if(!MORE.hold())JMB.w=.13;sfx('jump')}
+function jumpTick(dt){if(JMB.w>0&&(JMB.w-=dt)<=0&&!JMB.y)JMB.v=4.6;[JMP,JMB].forEach(q=>{if(!q.y&&!q.v)return;q.v-=13*dt;q.y+=q.v*dt;if(q.y<=0||pose)q.y=q.v=0});if(pose)JMB.w=0}
 document.getElementById('jmp').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();jump()});
 function padUI(){const c=document.body.classList;c.toggle('tch',touch);c.toggle('jm',touch&&canJump());c.toggle('dnc',!!(MG&&MG.type==='dance'));const r=rotOn();if(r!==c.contains('rot')){c.toggle('rot',r);if(r){joff();document.getElementById('rotT').innerHTML=(Math.max(innerWidth,innerHeight)>1000?'Поверни планшет':'Поверни телефон')+'<br>игра только так'+'<small>Не поворачивается? Открой Пункт управления и выключи замок поворота</small>'}}joyRest()}
 addEventListener('orientationchange',()=>{joff();[80,350,800].forEach(d=>setTimeout(resize,d))});
@@ -2597,14 +2597,14 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const o=do
   chk();const go=()=>{sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
   if(document.readyState==='complete')go();else addEventListener('load',go);addEventListener('online',go)}
 </script>
-<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=e638c003", "./js/core.js": "./js/core.js?v=cb76b8e1", "./js/east.js": "./js/east.js?v=1bdd9470", "./js/flat.js": "./js/flat.js?v=e21eb725", "./js/games.js": "./js/games.js?v=6f87bb3a", "./js/home.js": "./js/home.js?v=907f09e5", "./js/houses.js": "./js/houses.js?v=5019f8b3", "./js/kex.js": "./js/kex.js?v=0cf85bc4", "./js/look.js": "./js/look.js?v=355076fd", "./js/main.js": "./js/main.js?v=4412a1f0", "./js/moscow.js": "./js/moscow.js?v=20be0d1f", "./js/ours.js": "./js/ours.js?v=2f8ce891", "./js/places.js": "./js/places.js?v=4655d57f", "./js/rides.js": "./js/rides.js?v=7771c87f", "./js/rostov.js": "./js/rostov.js?v=9da0c0c8", "./js/scenes.js": "./js/scenes.js?v=c6d0beb8", "./js/story.js": "./js/story.js?v=e2ebe054"}}</script>
-<script type="module" src="js/main.js?v=4412a1f0"></script>
+<script type="importmap">{"imports": {"./js/city.js": "./js/city.js?v=e638c003", "./js/core.js": "./js/core.js?v=cb76b8e1", "./js/east.js": "./js/east.js?v=1bdd9470", "./js/flat.js": "./js/flat.js?v=e21eb725", "./js/games.js": "./js/games.js?v=6f87bb3a", "./js/home.js": "./js/home.js?v=907f09e5", "./js/houses.js": "./js/houses.js?v=5019f8b3", "./js/kex.js": "./js/kex.js?v=0cf85bc4", "./js/look.js": "./js/look.js?v=355076fd", "./js/main.js": "./js/main.js?v=2d1f99b4", "./js/moscow.js": "./js/moscow.js?v=20be0d1f", "./js/ours.js": "./js/ours.js?v=2f8ce891", "./js/places.js": "./js/places.js?v=686320b2", "./js/rides.js": "./js/rides.js?v=7771c87f", "./js/rostov.js": "./js/rostov.js?v=9da0c0c8", "./js/scenes.js": "./js/scenes.js?v=c6d0beb8", "./js/story.js": "./js/story.js?v=e2ebe054"}}</script>
+<script type="module" src="js/main.js?v=2d1f99b4"></script>
 <script>
 {const b=document.getElementById('start'),ok=()=>document.body.classList.contains('d3');let w=0,bad=0;b.addEventListener('click',e=>{if(ok())return;e.stopImmediatePropagation();e.preventDefault();if(bad){location.reload();return}if(w)return;b.textContent='Загружаю…';const t0=Date.now();w=setInterval(()=>{if(ok()){clearInterval(w);w=0;bad=0;resume()}else if(!bad&&Date.now()-t0>25000){bad=1;b.textContent='Ещё раз'}},150)},true)}
 </script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='13746f84b0';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='9f2d398862';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(()=>{if(scene==='title')fresh()},60000)}/* посреди прогулки сама не перезапускается */
 </script>
 </body>

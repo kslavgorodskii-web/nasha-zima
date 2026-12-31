@@ -47,9 +47,10 @@ function beginFrame(){let dt;if(W.FDT!=null){dt=W.FDT;tune(W.FRAW);W.FDT=null}el
 function lens(fov,wide=1.28){const a=innerWidth/innerHeight;camera.aspect=a;camera.fov=a<1?fov*wide:fov;camera.updateProjectionMatrix()}
 const idle=o=>o.dir==='up'?Math.PI:o.dir==='side'?(o.fl?-Math.PI/2:Math.PI/2):0;
 function enter(S){if(her.g.parent!==S){S.add(her.g,him.g);her.lx=him.lx=null}her.arm=him.arm=null;her.shut=him.shut=her.nobag=0;her.h.rotation.x=him.h.rotation.x=0}
-/* Софа идёт или прыгает: в воздухе ножки врозь, ручки в стороны (если в них ничего нет) */
-function hop(dt){const y=JMP.y;her.set(p.x/U,p.y/U,idle(p),dt,y);if(y<=0)return;const k=Math.min(1,y/.35),{L,A}=her;L[0].rotation.x+=(-.55-L[0].rotation.x)*k;L[1].rotation.x+=(.4-L[1].rotation.x)*k;if(!her.arm)A.forEach((a,i)=>{a.rotation.x*=1-k;a.rotation.z=(i?1:-1)*.9*k})}
-function actors(S,dt){enter(S);if(SOLO())him.g.visible=false;holdTick();hop(dt);him.set(bot.x/U,bot.y/U,idle(bot),dt);const w=WORLDS[M.id],q=w&&w.seat&&w.seat();if(q){her.sit=him.sit=1;her.lx=him.lx=null;her.set(q[0]+.4,q[1],-.25,dt,.1);him.set(q[0]-.4,q[1],.25,dt,.1);her.lx=him.lx=null}}
+/* идут или прыгают: в воздухе ножки врозь, ручки в стороны (если в них ничего нет) */
+function hop(dt){hop1(her,p,JMP.y,dt);hop1(him,bot,JMB.y,dt)}
+function hop1(o,q,y,dt){o.set(q.x/U,q.y/U,idle(q),dt,y);if(y<=0)return;const k=Math.min(1,y/.35),{L,A}=o;L[0].rotation.x+=(-.55-L[0].rotation.x)*k;L[1].rotation.x+=(.4-L[1].rotation.x)*k;if(!o.arm)A.forEach((a,i)=>{a.rotation.x*=1-k;a.rotation.z=(i?1:-1)*.9*k})}
+function actors(S,dt){enter(S);if(SOLO())him.g.visible=false;holdTick();hop(dt);const w=WORLDS[M.id],q=w&&w.seat&&w.seat();if(q){her.sit=him.sit=1;her.lx=him.lx=null;her.set(q[0]+.4,q[1],-.25,dt,.1);him.set(q[0]-.4,q[1],.25,dt,.1);her.lx=him.lx=null}}
 /* пружина без перелёта: x плавно идёт к to примерно за время k */
 function damp(o,x,v,to,k,dt){const w=2/k,q=w*dt,e=1/(1+q+.48*q*q+.235*q*q*q),d=o[x]-to,m=(o[v]+w*d)*dt;o[v]=(o[v]-w*m)*e;o[x]=to+(d+m)*e}
 const tgt=new T.Vector3();let mode='',zoom=0;

@@ -1702,10 +1702,10 @@ const padsEl=document.getElementById('pads');['←','↓','↑','→'].forEach((
 /* телефон стоймя: просим повернуть, но играть можно и так */
 let rotOK=false;const rotOn=()=>touch&&scene!=='title'&&innerWidth<innerHeight;/* игра только горизонтально */document.getElementById('rotB').onclick=e=>{e.stopPropagation();rotOK=true};
 /* прыжок: только на прогулке и дома, в 3D. Высота — в метрах 3D-мира, на ходьбу и столкновения не влияет */
-const JMP={y:0,v:0};
+const JMP={y:0,v:0},JMB={y:0,v:0,w:0};/* JMB — Кирюша: прыгает следом за Софой, чуть позже */
 const canJump=()=>document.body.classList.contains('d3')&&(scene==='world'||scene==='room')&&!MG&&!CS&&!dCur&&!pose&&!CAFE&&!busy&&!cardOpen&&!mapOpen&&!choiceOpen&&chl.style.display!=='flex';
-function jump(){if(JMP.y>0||JMP.v>0||!canJump())return;JMP.v=4.6;sfx('jump')}
-function jumpTick(dt){if(!JMP.y&&!JMP.v)return;JMP.v-=13*dt;JMP.y+=JMP.v*dt;if(JMP.y<=0||pose)JMP.y=JMP.v=0}
+function jump(){if(JMP.y>0||JMP.v>0||!canJump())return;JMP.v=4.6;if(!MORE.hold())JMB.w=.13;sfx('jump')}
+function jumpTick(dt){if(JMB.w>0&&(JMB.w-=dt)<=0&&!JMB.y)JMB.v=4.6;[JMP,JMB].forEach(q=>{if(!q.y&&!q.v)return;q.v-=13*dt;q.y+=q.v*dt;if(q.y<=0||pose)q.y=q.v=0});if(pose)JMB.w=0}
 document.getElementById('jmp').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();jump()});
 function padUI(){const c=document.body.classList;c.toggle('tch',touch);c.toggle('jm',touch&&canJump());c.toggle('dnc',!!(MG&&MG.type==='dance'));const r=rotOn();if(r!==c.contains('rot')){c.toggle('rot',r);if(r){joff();document.getElementById('rotT').innerHTML=(Math.max(innerWidth,innerHeight)>1000?'Поверни планшет':'Поверни телефон')+'<br>игра только так'+'<small>Не поворачивается? Открой Пункт управления и выключи замок поворота</small>'}}joyRest()}
 addEventListener('orientationchange',()=>{joff();[80,350,800].forEach(d=>setTimeout(resize,d))});

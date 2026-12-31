@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#7a0f2b">
+<title>Любимая, наш 2026</title>
+<style>
+/*FONTS*/
+:root{--u:min(1vw,.56vh);--garnet:#7a0f2b;--straw:#ff5a76;--cream:#fff0dc;--night:#14205c;--butter:#ffc94a;--ink:#2a0713}
+@supports(height:1svh){:root{--u:min(1vw,.56svh)}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--garnet);overscroll-behavior:none}
+body{font:500 calc(4.3*var(--u))/1.42 Onest,system-ui,sans-serif;color:var(--cream);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+section{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--fg,var(--cream));visibility:hidden;clip-path:circle(0 at 50% 100%);overflow:hidden}
+section.on{visibility:visible;clip-path:circle(150% at 50% 100%);transition:clip-path .75s cubic-bezier(.6,0,.2,1);z-index:2}
+section.was{visibility:visible;clip-path:none;z-index:1}
+.in{position:relative;z-index:2;width:calc(86*var(--u));display:flex;flex-direction:column;gap:calc(4.4*var(--u));padding:calc(14*var(--u)) 0 calc(9*var(--u));max-height:100%}
+h1,h2,.big{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+h1{font-size:calc(17.5*var(--u))}h2{font-size:calc(8.6*var(--u))}
+.big{font-size:calc(16.4*var(--u));font-variant-numeric:tabular-nums;letter-spacing:-.055em;white-space:nowrap}
+.s{font-size:calc(3.7*var(--u));opacity:.85}
+.btn{align-self:flex-start;font:700 calc(4.2*var(--u))/1 Unbounded,sans-serif;background:var(--butter);color:var(--ink);padding:calc(4.6*var(--u)) calc(7*var(--u));border-radius:99px;min-height:46px}
+.btn:active{transform:scale(.96)}
+/* каждая строка входит по очереди */
+.on .in>*{animation:up .7s calc(.3s + var(--i,0)*.13s) cubic-bezier(.2,.9,.3,1) both}
+@keyframes up{from{opacity:0;transform:translateY(calc(9*var(--u)))}}
+#bar{position:fixed;z-index:9;top:calc(env(safe-area-inset-top) + 10px);left:14px;right:14px;display:flex;gap:4px;pointer-events:none}
+#bar i{flex:1;height:3px;border-radius:3px;background:currentColor;opacity:.28;transition:opacity .4s}#bar i.d{opacity:1}
+#snd{position:fixed;z-index:9;right:8px;top:calc(env(safe-area-inset-top) + 18px);width:46px;height:46px;font-size:21px}
+#snd.off{opacity:.45;text-decoration:line-through}
+canvas.bg,.deco{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* кольца-сердца */
+.deco path{fill:none;stroke-width:5}
+.on .deco path{animation:beat 3.2s calc(var(--k)*-.22s) ease-in-out infinite;transform-origin:50px 52px}
+@keyframes beat{50%{transform:scale(1.07)}}
+.opts{display:grid;gap:calc(2.6*var(--u))}
+.opts button{text-align:left;font:700 calc(6.4*var(--u))/1 Unbounded,sans-serif;padding:calc(5*var(--u));border-radius:calc(5*var(--u));background:#fff0dc22;box-shadow:inset 0 0 0 2px #fff0dc55;transition:background .25s,opacity .25s}
+.opts .no{opacity:.35;text-decoration:line-through}.opts .ok{background:var(--butter);color:var(--ink);box-shadow:none}
+.after{min-height:calc(18*var(--u))}
+.top{list-style:none;padding:0;display:grid;gap:calc(3*var(--u))}
+.top li{display:grid;grid-template-columns:calc(11*var(--u)) 1fr;align-items:center;column-gap:calc(3*var(--u))}
+.top b{font:800 calc(10*var(--u))/1 Unbounded,sans-serif;color:var(--straw);letter-spacing:-.06em}
+.top strong{display:block;font:700 calc(4.5*var(--u))/1.15 Unbounded,sans-serif;letter-spacing:-.02em}
+.chat{display:flex;flex-direction:column;gap:calc(2.4*var(--u));min-height:calc(76*var(--u));justify-content:flex-end}
+.chat p{max-width:88%;padding:calc(3*var(--u)) calc(4.6*var(--u));border-radius:calc(6*var(--u));font-size:calc(5*var(--u));line-height:1.2;transform-origin:0 100%;opacity:0;transform:scale(.5)}
+.chat p.v{opacity:1;transform:none;transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+.chat .s1{align-self:flex-start;background:var(--cream);color:var(--ink);border-bottom-left-radius:calc(1.4*var(--u))}
+.chat .k1{align-self:flex-end;background:var(--straw);color:#2a0713;transform-origin:100% 100%;border-bottom-right-radius:calc(1.4*var(--u))}
+.chat .loud{max-width:none;font:800 calc(8*var(--u))/1.02 Unbounded,sans-serif;letter-spacing:-.03em;background:var(--butter)}
+.flip{display:grid;gap:calc(3*var(--u))}
+.flip button{position:relative;height:calc(27*var(--u));border-radius:calc(6*var(--u));padding:calc(5*var(--u));text-align:left;background:var(--garnet);color:var(--cream);font:700 calc(5*var(--u))/1.18 Unbounded,sans-serif;letter-spacing:-.02em;transition:transform .28s,background .01s .14s}
+.flip button.t{transform:scaleY(0)}.flip button.o{background:var(--cream);color:var(--ink)}
+.flip small{display:block;font:500 calc(3.7*var(--u))/1.35 Onest,sans-serif;letter-spacing:0;margin-top:calc(1.6*var(--u))}
+#card{width:auto;height:calc(112*var(--u));aspect-ratio:9/16;align-self:center;border-radius:calc(5*var(--u));box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) #2a071355;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+#cd{font:800 calc(13.5*var(--u))/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+#env{align-self:center;width:calc(66*var(--u));padding:0;transition:transform .2s}#env svg{display:block;width:100%;overflow:visible}
+#env.can{animation:shake 1.6s infinite!important}@keyframes shake{0%,70%,100%{transform:none}76%,88%{transform:rotate(-4deg)}82%,94%{transform:rotate(4deg)}}
+#flap{transform-origin:50% 8px;transition:transform .5s}#env.go #flap{transform:scaleY(-1)}
+#let{display:none;background:var(--cream);color:var(--ink);border-radius:calc(4*var(--u));padding:calc(7*var(--u)) calc(6.5*var(--u));font-size:calc(4.35*var(--u));line-height:1.48;overflow:auto;max-height:calc(142*var(--u));animation:up .9s both;-webkit-overflow-scrolling:touch}
+#let p+p{margin-top:.8em}#let .h{font:800 calc(8*var(--u))/1.1 Unbounded,sans-serif;letter-spacing:-.03em;color:var(--garnet)}
+.open #seal{display:none!important}.open #let{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="bar" aria-hidden="true"></div><button id="snd" aria-label="Музыка" hidden>♪</button>
+
+<section style="--bg:var(--garnet)"><svg class="deco" data-h="#ff5a76"></svg><div class="in"><h1 style="font-size:calc(13.2*var(--u))">Любимая, наш 2026</h1><p>Новый год ты не любишь, поэтому тут не про него. Тут про тебя и про нас.</p><button class="btn" id="go">Смотреть</button></div></section>
+
+<section style="--bg:var(--straw);--fg:#2a0713"><svg class="deco" data-h="#ffc94a"></svg><div class="in"><h2>Мы вместе уже</h2><div class="big" id="days" style="font-size:calc(34*var(--u))">0</div><h2 id="dw">дней</h2><p>С 27 марта 2025‑го. А до этого 11 лет ходили по одной гимназии и ни разу нормально не поговорили.</p></div></section>
+
+<section style="--bg:var(--night)"><canvas class="bg" id="rain"></canvas><div class="in" style="margin-bottom:calc(34*var(--u))"><h2>Зато теперь не замолкаем</h2><div class="big" id="msg">0</div><p>сообщений друг другу. Больше 500&nbsp;в&nbsp;день, каждый день.</p><p class="s">Читать всё подряд, по три секунды на каждое, придётся почти 12&nbsp;суток. Без сна и без какао.</p></div></section>
+
+<section style="--bg:var(--garnet)"><div class="in"><h2>Сколько раз там было «люблю»?</h2><div class="opts" id="quiz"><button>1 214</button><button>5 380</button><button>12 137</button></div><p class="after" id="qa">Угадывай.</p></div></section>
+
+<section style="--bg:var(--butter);--fg:#2a0713"><svg class="deco" data-h="#ff5a76"></svg><div class="in"><p>Слово, которое я писал тебе почти 5&nbsp;000 раз</p><h1 style="font-size:calc(14.6*var(--u));color:var(--garnet)">умничка</h1><p>И каждый раз по делу. Сейчас докажу.</p></div></section>
+
+<section style="--bg:var(--night)"><div class="in"><h2>4 августа, 13:24</h2><div class="chat" id="chat"><p class="s1">поступила на бюджет</p><p class="k1">в Москву?!</p><p class="s1">сама</p><p class="k1 loud">АБСОЛЮТНО САМА</p><p class="k1">ТЫ САМАЯ ЛУЧШАЯ</p></div><p>Главное сообщение года. Я его перечитываю.</p></div></section>
+
+<section style="--bg:var(--cream);--fg:#2a0713"><div class="in"><h2>Наш топ-5 за год</h2><ol class="top">
+<li><b>1</b><div><strong>Ты поступила</strong><span class="s">4 августа. Абсолютно сама</span></div></li>
+<li><b>2</b><div><strong>Мы съехались</strong><span class="s">Москва, наша маленькая кухня</span></div></li>
+<li><b>3</b><div><strong>Мы закончили школу</strong><span class="s">Июнь, выпускной и наш вальс</span></div></li>
+<li><b>4</b><div><strong>Твои сырники</strong><span class="s">5 сентября. Я думал, будет тортик</span></div></li>
+<li><b>5</b><div><strong>Первый снег</strong><span class="s">3 ноября, мелкий, но наш</span></div></li></ol></div></section>
+
+<section style="--bg:var(--straw);--fg:#2a0713"><svg class="deco" data-h="#fff0dc"></svg><div class="in"><p>Кто ты в этом году</p><h1 style="font-size:calc(15*var(--u))">Лучик, который всё сам</h1><p>Сама села в старый поезд и поехала на игру ради гранта. Сама сдала экзамены. Сама поступила.</p><p>Но иногда просишь помощи ) И я всегда рядом.</p></div></section>
+
+<section style="--bg:var(--butter);--fg:#2a0713"><div class="in"><h2>А это на 2027-й</h2><p>Три обещания. Нажми на каждое.</p><div class="flip" id="flip"><button data-t="10 января я тебя обниму" data-s="И долго не отпущу.">Первое</button><button data-t="Поездка вдвоём" data-s="На выходные. Город выбираешь ты.">Второе</button><button data-t="День «да»" data-s="Весь день соглашаюсь на всё, что придумаешь.">Третье</button></div></div></section>
+
+<section style="--bg:var(--garnet)"><div class="in" style="gap:calc(5*var(--u));padding-top:calc(15*var(--u))"><img id="card" alt="Карточка: наш 2026 в цифрах"><button class="btn" id="save" style="align-self:center">Сохранить</button></div></section>
+
+<section style="--bg:var(--night)" id="last"><canvas class="bg" id="snow"></canvas><div class="in"><div id="seal" style="display:flex;flex-direction:column;gap:calc(5*var(--u))"><h2 id="lt">Последнее откроется в полночь</h2><button id="env" aria-label="Открыть письмо"><svg viewBox="0 0 200 134"><rect y="8" width="200" height="126" rx="10" fill="#fff0dc"/><path d="M4 130 82 68h36l78 62" fill="none" stroke="#e8cfae" stroke-width="3"/><path id="flap" d="M6 8h188L108 82q-8 6-16 0Z" fill="#ff5a76"/><path d="M100 88c-26-17-17-34-8-34q6 0 8 7 2-7 8-7c9 0 18 17-8 34Z" fill="#7a0f2b"/></svg></button><div id="cd" style="text-align:center"></div><p class="s" id="ls" style="text-align:center">Можно закрыть и вернуться. Письмо никуда не денется.</p></div>
+<div id="let" tabindex="0"><p class="h">любимая моя</p><p>ну вот и прошел очередной год вместе с тобой ❤️</p><p>помнишь, как всё началось? я попросил у тебя умные часы на урок. 11 лет в одной школе, но всегда мы как то проходили друг друга мимо, хотя всегда были так близко, а тут взял и написал, и я уверен что это лучшее, что я сделал в жизни, правда</p><p>потом сочи, 27 марта, я приехал к тебе сюрпризом чтобы ты стала моей, навсегда! и 29-го в три ночи я написал тебе люблю. Вообще то я очень переживал</p><p>потом кекс до уроков, художка, твой чизкейк, а я тебе клубничку из ванлава, я всё это помню, малыш</p><p>потом экзамены, переживания за результат, но проходит время и понимаешь, что это все ерунда, но ты все смогла! ты взяла и сдала всё ты моя умничка</p><p>А потом вальс наш. ты была самая красивая, у всех было платье одинаковое, а у тебя особенное, единственное, красивое, ты сияла ярче всех, а помнишь как я бегал тебе за фоткой в классе, потому что ты себя накрутила что ты не в нашем классе ??) люблю тебя малышка ❤️</p><p>а потом ты пишешь: поступила на бюджет. АБСОЛЮТНО САМА. я так тобой гордился, ты не представляешь, и никогда не представишь, потому что я очень переживал и был счастлив и рад за тебя!</p><p>потом квартира. тоже переживали, где жить, как всё будет. а теперь у нас своя маленькая кухня и ты мне готовишь разные вкусняшки на ней) иногда сырники, курочку с рисом мою любимую, ну всякое разное</p><p>А знаешь, что самое главное? что бы ни было, мы всегда были рядом. ты со мной, а я с тобой. хвостиком, как лисичка</p><p>прости, что я уезжаю постоянно. мне так грустно без тебя, кись. но осталось совсем чуть чуть и я уже приеду и буду тебя обнимать, пока не надоест (а мне не надоест) ну так если что</p><p>ты мой самый любимый лучик света. ты для меня всё, это правда так</p><p>люблю тебя бесконечно сильно</p><p>В новом 2027 году я хочу пожелать тебе проще относиться ко всему в жизни, как бы противно и обычно это не звучало, но это очень важно, чтобы меньше накручивала себя, чтобы больше было поводов улыбнуться, порадоваться, посмеяться, желаю тебе оставаться такой же прекрасной, красивой, замечательной девушкой в мире, хочу отблагодарить за ещё один прекрасный год, проведенный с тобой, я очень сильно тебя люблю родная моя</p><p>Хочу ещё пожелать тебе саморазвиваться, искать новых знакомых, искать новые знакомства, начинать новые дела, проекты, а я всегда тебя поддержу и буду рядом</p><p>Я знаю как тебе не нравится отмечать Новый год, но я хочу, чтобы ты его начала хорошо, потому что в новом году все будет по другому, по новому ❤️</p><p>твой дорогой ❤️</p></div></div></section>
+
+<script>
+const $=s=>document.querySelector(s),S=[...document.querySelectorAll('section')],bar=$('#bar'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,nb='\u00a0';
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,nb),pl=n=>n%10===1&&n%100!==11?'день':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'дня':'дней';
+const DAYS=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2025,2,27))/864e5)};
+const HEART='M50 88C12 62 8 38 18 25 29 11 46 17 50 32 54 17 71 11 82 25 92 38 88 62 50 88Z';
+S.forEach((s,i)=>{bar.append(document.createElement('i'));s.querySelectorAll('.in>*').forEach((e,k)=>e.style.setProperty('--i',k))});
+document.querySelectorAll('.deco').forEach(d=>{d.setAttribute('viewBox','0 0 100 100');d.setAttribute('preserveAspectRatio','xMidYMid slice');d.innerHTML=[0,1,2,3,4,5,6].map(k=>{const z=.35+k*.38;return`<g transform="translate(${88-50*z} ${88-52*z}) scale(${z})"><path style="--k:${k}" d="${HEART}" stroke="${d.dataset.h}" stroke-width="5" opacity="${(.5-k*.055).toFixed(2)}" vector-effect="non-scaling-stroke"/></g>`}).join('')});
+/* ---- музыка: тихий перебор, у каждого слайда свой аккорд ---- */
+let A=null,out,on=true,step=0,next=0,cur=-1;const CHD=[[50,57,61,66],[47,54,57,62],[43,50,54,59],[45,52,57,61]];
+const hz=n=>440*2**((n-69)/12);
+function note(n,t,d,v,ty='triangle'){const o=A.createOscillator(),g=A.createGain();o.type=ty;o.frequency.value=hz(n);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+function music(){if(A)return;try{if(navigator.audioSession)navigator.audioSession.type='playback';A=new(window.AudioContext||webkitAudioContext)();out=A.createGain();const c=A.createDynamicsCompressor();out.connect(c).connect(A.destination);out.gain.value=.9;next=A.currentTime+.1;setInterval(()=>{if(!on||A.state!=='running')return;if(next<A.currentTime)next=A.currentTime+.05;while(next<A.currentTime+.5){const c=CHD[(step>>4)%4],k=step%16;if(!k){note(c[0],next,3.6,.13,'sine');note(c[0]+12,next,3.2,.05)}if(k%2===0||k===7||k===13)note(c[[0,2,1,3,2,1,3,2][k>>1]]+12+(k>9?12:0),next,1.3,.1);next+=.23;step++}},120);$('#snd').hidden=false}catch(e){A=null}}
+const pip=(n,v=.14)=>{if(A&&on&&A.state==='running')note(n,A.currentTime,.5,v)};
+$('#snd').onclick=e=>{e.stopPropagation();on=!on;$('#snd').classList.toggle('off',!on);if(A)out.gain.setTargetAtTime(on?.9:0,A.currentTime,.1)};
+const wake=()=>{if(A&&A.state!=='running'&&!document.hidden)A.resume().catch(()=>{})};addEventListener('pointerup',wake,true);addEventListener('touchend',wake,true);document.addEventListener('visibilitychange',()=>{if(!A)return;document.hidden?A.suspend():wake()});
+/* ---- счётчики ---- */
+function count(el,to,ms,f){const t0=performance.now();(function go(t){const k=RM?1:Math.min(1,Math.max(0,(t-t0)/ms)),v=Math.round(to*(1-(1-k)**4));el.textContent=fmt(v);if(f)f(k);if(k<1&&S[cur].contains(el))requestAnimationFrame(go);else el.textContent=fmt(to)})(t0)}
+/* ---- пузырьки сообщений заполняют экран ---- */
+function rain(){const c=$('#rain'),x=c.getContext('2d'),me=cur,w=c.width=innerWidth,h=c.height=innerHeight,u=Math.max(15,Math.min(w,h)/20),B=[],C=['#ff5a76','#fff0dc','#ffc94a'];let row=0;const T0=S[2].querySelector('.s').getBoundingClientRect().bottom+u*1.6;
+ for(let y=h-u*.8;y>T0;y-=u*1.15,row++)for(let X=row%2?-u:u*.2;X<w;){const L=u*(1.6+Math.random()*3);B.push({x:X,y,L,c:C[Math.random()*3|0],d:row*170+Math.random()*900});X+=L+u*.35}
+ const t0=performance.now();(function go(t){x.clearRect(0,0,w,h);let live=0;B.forEach(b=>{const k=RM?1:Math.min(1,Math.max(0,(t-t0-b.d)/600));if(k<1)live=1;if(!k)return;x.globalAlpha=.28+.5*((b.y-T0)/(h-T0));x.fillStyle=b.c;x.beginPath();const y=-u+(b.y+u)*(k*k);if(x.roundRect)x.roundRect(b.x,y,b.L,u*.85,u*.42);else x.rect(b.x,y,b.L,u*.85);x.fill()});if(live&&cur===me)requestAnimationFrame(go)})(t0)}
+/* ---- снег, после полуночи сердечки ---- */
+let hearts=false;function snow(){const c=$('#snow'),x=c.getContext('2d'),me=cur,w=c.width=innerWidth,h=c.height=innerHeight,P=Array.from({length:70},()=>({x:Math.random()*w,y:Math.random()*h,r:1.5+Math.random()*3.5,s:.3+Math.random()*.9})),H=new Path2D(HEART);
+ (function go(t){x.clearRect(0,0,w,h);P.forEach((p,i)=>{p.y+=p.s;p.x+=Math.sin(t/900+i)*.3;if(p.y>h+9)p.y=-9;if(hearts&&i%3===0){const z=p.r*.055;x.save();x.translate(p.x,p.y);x.scale(z,z);x.fillStyle='#ff5a76';x.fill(H);x.restore()}else{x.fillStyle='#fff0dccc';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}});if(cur===me&&!RM)requestAnimationFrame(go)})(0)}
+/* ---- переписка ---- */
+let ct=[];function chat(){ct.forEach(clearTimeout);const P=[...$('#chat').children];P.forEach(p=>p.classList.remove('v'));ct=P.map((p,i)=>setTimeout(()=>{p.classList.add('v');pip(74+i*3)},RM?0:[900,2100,3300,4500,5700][i]))}
+/* ---- вопрос ---- */
+let solved=false;$('#quiz').onclick=e=>{const b=e.target.closest('button');if(!b||solved)return;const i=[...$('#quiz').children].indexOf(b);if(i<2){b.classList.add('no');$('#qa').textContent=i?'Ближе. Но бери ещё больше.':'Ты нас недооцениваешь.';pip(57)}else{solved=true;b.classList.add('ok');[69,73,76,81].forEach((n,k)=>setTimeout(()=>pip(n),k*110));$('#qa').textContent='12 137. Это почти 19 раз в день, и мне всё равно мало. Первым написал я: 29 марта 2025‑го, в 03:02 ночи.'}};
+$('#flip').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.o)return;b.dataset.o=1;b.classList.add('t');pip(76);setTimeout(()=>{b.classList.add('o');b.innerHTML='';b.append(b.dataset.t);const s=document.createElement('small');s.textContent=b.dataset.s;b.append(s);b.classList.remove('t')},RM?0:280)};
+/* ---- карточка на память ---- */
+let blob=null;async function card(){await Promise.all(['800 80px Unbounded','500 40px Onest'].map(f=>document.fonts.load(f,'Софа 12')));const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),H=new Path2D(HEART);x.fillStyle='#ff5a76';x.fillRect(0,0,1080,1920);
+ x.lineWidth=5;for(let k=0;k<8;k++){const z=3+k*3.2;x.save();x.translate(900-50*z,330-52*z);x.scale(z,z);x.strokeStyle='#ffc94a';x.globalAlpha=.75-k*.08;x.lineWidth=26/z;x.stroke(H);x.restore()}
+ const T=(s,y,z,col='#2a0713',f='800',fam='Unbounded')=>{x.fillStyle=col;x.font=`${f} ${z}px ${fam}`;try{x.letterSpacing=fam==='Unbounded'?-z*.045+'px':'0px'}catch(e){}x.fillText(s,84,y)};
+ T('София',570,138);T('и Кирюша',710,138);T('наш 2026',800,60,'#7a0f2b');
+ [[fmt(DAYS()),pl(DAYS())+' вместе'],['338'+nb+'935','сообщений'],['12'+nb+'137','раз «люблю»'],['№ 1','поступила абсолютно сама']].forEach(([a,b],i)=>{const y=1010+i*208;T(a,y,118,'#fff0dc');T(b,y+58,42,'#2a0713','600','Onest')});
+ $('#card').src=c.toDataURL('image/png');blob=await new Promise(r=>c.toBlob(r,'image/png'))}
+$('#save').onclick=async()=>{if(!blob)return;const f=new File([blob],'наш-2026.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click()};
+/* ---- письмо в полночь по часам её телефона ---- */
+const Q=new URLSearchParams(location.search),NY=Q.has('open')?0:+new Date(2027,0,1),can=()=>Date.now()>=NY;let was=null;
+function tick(){const l=NY-Date.now(),k=can();if(!k){const p=n=>String(n).padStart(2,'0'),s=Math.ceil(l/1e3);$('#cd').textContent=[s/3600|0,(s/60|0)%60,s%60].map(p).join(':')}
+ if(k!==was){was=k;$('#env').classList.toggle('can',k);if(k){$('#cd').textContent='';$('#lt').textContent='Письмо для тебя';$('#ls').textContent='Нажми на конверт';hearts=true}}}
+setInterval(tick,250);tick();
+$('#env').onclick=()=>{if(!can()){$('#ls').textContent='Рано, кись. Ещё чуть-чуть';pip(57);return}$('#env').classList.add('go');[62,66,69,74,78,81].forEach((n,i)=>setTimeout(()=>pip(n),i*130));setTimeout(()=>$('#last').classList.add('open'),RM?0:650)};
+/* ---- листание ---- */
+const ENTER={1:()=>{const d=DAYS();$('#dw').textContent=pl(d);count($('#days'),d,1500)},2:()=>{count($('#msg'),338935,3000);rain()},5:chat,9:card,10:snow};
+function show(i){if(i<0||i>=S.length||i===cur)return;S.forEach(s=>s.classList.remove('was'));if(cur>=0){S[cur].classList.remove('on');S[cur].classList.add('was')}cur=i;S[i].classList.add('on');[...bar.children].forEach((b,k)=>b.classList.toggle('d',k<=i));const c=getComputedStyle(S[i]).color;bar.style.color=$('#snd').style.color=c;document.querySelector('meta[name=theme-color]').content=getComputedStyle(S[i]).backgroundColor;(ENTER[i]||(()=>{}))()}
+let lock=0;const mv=d=>{const n=performance.now();if(n-lock<450)return;lock=n;show(cur+d)};
+$('#go').onclick=()=>{music();mv(1)};
+document.addEventListener('click',e=>{if(e.target.closest('button,#card,#let'))return;if(cur===0){music();return mv(1)}mv(e.clientX<innerWidth*.3?-1:1)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){music();mv(1)}if(e.key==='ArrowLeft')mv(-1)});
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(cur===2)rain();if(cur===10)snow()},200)});
+show(0);
+</script></body></html>

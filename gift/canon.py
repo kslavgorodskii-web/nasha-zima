@@ -41,8 +41,9 @@ V4=sh(['A5:.5 F#5:.25 G5:.25 A5:.5 F#5:.25 G5:.25','A5:.25 A4:.25 B4:.25 C#5:.25
  'F#5:.5 D5:.25 E5:.25 F#5:.5 F#4:.25 G4:.25','A4:.25 B4:.25 A4:.25 G4:.25 A4:.25 F#4:.25 G4:.25 A4:.25',
  'G4:.5 B4:.25 A4:.25 G4:.5 F#4:.25 E4:.25','F#4:.25 E4:.25 D4:.25 E4:.25 F#4:.25 G4:.25 A4:.25 B4:.25',
  'G4:.5 B4:.25 A4:.25 B4:.5 C#5:.25 D5:.25','A4:.25 B4:.25 C#5:.25 D5:.25 E5:.25 F#5:.25 G5:.25 A5:.25'])
-left(0,0);left(1,0);line(1,V1,.62);left(2,1);line(2,V2,.6);left(3,1);line(3,V3,.6);left(4,1);line(4,V4,.55);left(5,1);line(5,V2,.62,0);left(6,0);line(6,V1,.45,12)
-T=7*16*Q;L=int(T*SR);out=np.zeros((L+SR*9,2),np.float32)
+# только середина: восьмые, бег, спокойная тема в терцию — и по кругу
+left(0,1);line(0,V3,.6);left(1,1);line(1,V4,.55);left(2,1);line(2,V2,.62)
+T=3*16*Q;L=int(T*SR);out=np.zeros((L+SR*9,2),np.float32)
 for t,n,d,v in ev:
     k=min(KEYS,key=lambda z:abs(z-n));s=S[8 if v>.5 else 6,k];r=2**((n-k)/12)
     m=min(int((d+2.2)*SR),int(len(s)/r)-2);x=np.arange(m)*r;i=x.astype(int);f=(x-i)[:,None];a=s[i]*(1-f)+s[i+1]*f
@@ -57,7 +58,7 @@ mix=np.zeros((M,2));mix[:len(out)]+=out;mix+=wet*.28
 loop=mix[:L].copy();tail=mix[L:2*L];loop[:len(tail)]+=tail;loop*=.8/np.abs(loop).max()
 (loop*32767).astype('<i2').tofile('/tmp/claude-0/s/320620167372/scratchpad/canon.raw');print('сек',T,'rms дБ',20*np.log10(np.sqrt((loop**2).mean())),'ноты',len(ev))
 # проверка: какие ноты громче всего в каждой половине такта
-for c in(1,3):
+for c in(0,2):
     for i in range(8):
         a=loop[int((c*16+i*2)*Q*SR):int((c*16+i*2+1.9)*Q*SR)].mean(1);f=np.abs(np.fft.rfft(a*np.hanning(len(a)),1<<18));fr=np.fft.rfftfreq(1<<18,1/SR)
         g={n:f[(fr>440*2**((n-69-.3)/12))&(fr<440*2**((n-69+.3)/12))].max() for n in range(38,86)};top=sorted(g,key=g.get)[-6:]

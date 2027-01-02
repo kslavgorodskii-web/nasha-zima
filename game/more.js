@@ -383,11 +383,14 @@ function title(){const s=stage(),d=cur();if(!s||!act())return null;const T=(d<td
 function heat(){if(stage()!==1||scene!=='world'||M.id!=='rostov'||MG||CS||dCur||mapOpen||choiceOpen||MORE.on()||busy)return'';const n=near();if(!n||n.d>=NEAR)return'';const d=n.d;return `<span style="color:${d<70?'#ff8a6a':d<120?'#ffb347':d<175?'#ffe07a':'#a8d0ff'}">${d<70?'Горячо!':d<120?'Тепло':d<175?'Теплее…':'Прохладно'}</span>`}
 /* картинка-пазл: собранные кусочки видны, но размыты. Проявится после слова */
 let pzT=0,url=null,ud=-1;const pz=document.createElement('div');pz.id='pz';document.body.append(pz);
-async function photo(d){if(ud===d)return url;ud=d;url=null;try{await PH.ready;if(PH.on&&PH.has(d+1))url=await PH.url(d+1)}catch(e){}return url}
+async function photo(d){if(ud===d)return url;try{await PH.ready;if(PH.on&&PH.has(d+1)){const u=await PH.url(d+1);if(url)URL.revokeObjectURL(url);url=u;ud=d;return u}}catch(e){}/* слово ещё не ввели или нет связи: в следующий раз попробуем снова */return null}
 async function show(last){const d=cur();if(d<0)return;const u=await photo(d),q=g(d).p;pz.innerHTML=`<div class="pt">Фото дня · ${q.length} из 6</div><div class="pg"><div class="pi${u?'':' nt'}"${u?` style="background-image:url(${u})"`:''}>${u?'':'♥ ♥ ♥'}</div>${[0,1,2,3,4,5].map(i=>`<i class="${q.includes(i)?'o':''}${i===last?' n':''}" style="left:${i%3*33.34}%;top:${(i/3|0)*50}%">${q.includes(i)?'':'?'}</i>`).join('')}</div><div class="ps">${q.length<6?'Проявится, когда узнаешь слово дня':'Собрали всё! Осталось проявить'}</div>`;pz.className='on';clearTimeout(pzT);pzT=setTimeout(()=>pz.className='',3400)}
 function got(i,d=cur()){if(d<0||g(d).p.includes(i))return;g(d).p.push(i);st.hearts+=3;save();sfx('reward');for(let k=0;k<10;k++)spawnW('heart');show(i);const n=g(d).p.length;if(n===6)afterQ.push(()=>talk('@* Все шесть кусочков на месте. +3 ♥','@С а почему оно размытое?',dayDone(d)?'Проявится после слова дня':'Проявится после слова дня. А слово — после трёх дел дома'));else MORE.note(`Кусочек ${n} из 6 · +3 ♥`)}
 /* два кусочка из шести Кирюша просто так не отдаёт */
 let ask=0;function dare(e){const d=cur(),k=GAMES[(d*2+(e.i>2?1:0))%GAMES.length],G=MORE.MD[k],n=G.md[0];MORE.start({id:'pc',n:'Кусочек фото',h:2,in:null,s:[{t:'mini',g:k,need:n,txt:`${G.n}: набери ${n}`}],out:['Ладно, держи. Заслужила'],cb:()=>got(e.i,d)},2)}
+/* сказали «Потом», но стоим у кусочка: сыграть можно кнопкой, отходить не надо */
+const RE={lit:1,label:'Сыграть за кусочек',run:()=>{const n=near();if(n&&n.d<45&&MORE.free()&&!MORE.on())dare(n.e)}};
+function again(){if(!ask||stage()!==1||scene!=='world'||M.id!=='rostov'||MORE.on()||afterQ.length)return null;const n=near();return n&&n.d<45&&(n.e.i===1||n.e.i===4)?RE:null}
 function open3(){const d=cur(),q=g(d);if(!q.a){q.a=nowT();save()}}
 let tk=0;function tick(){if(++tk%6)return;
   const s=stage(),e=document.getElementById('dw'),vis=s===3&&!MG&&!CS&&!dCur&&!mapOpen&&!cardOpen&&!choiceOpen&&scene!=='title'&&chl.style.display!=='flex';e.style.display=vis?'block':'none';
@@ -407,7 +410,7 @@ function word(){const d=cur();if(stage()!==3)return;open3();const t=d===DL||d<td
 /* список дня в «Делах» */
 function panel(){const d=cur();if(d<0)return'';const s=stage(),q=g(d),L=[['Кусочки фото',q.p.length>=6,`${q.p.length}/6`],['Три дела дома',dayDone(d),decorDone()?`${3-(dayDone(d)?0:DAYS[d].slice(0,3).filter(k=>!(st.days[d]||{})[k]).length)}/3`:'сначала укрась дом'],['Слово дня',!!q.w,s===3?'':'🔒'],[d===tdy()&&d<DL?'Открытка и глава дня':'Открытка',!!q.w,'🔒']];
   return `<div class="gn">${d<tdy()?'Можно догнать: '+dayDate(d):`День ${d+1} · по порядку`}</div>`+L.map(([n,ok,t],i)=>`<div class="gf ${ok?'ok':''}"><span>${ok?'✓':i+1+'.'} ${n}</span>${ok?'':i===2&&s===3?'<button id="dqW">Ввести</button>':`<em>${t}</em>`}</div>`).join('')}
-return{cur,stage,gate,hold,target,title,heat,tick,word,panel,pcs,left,got,note:i=>NOTES[i+1],W,g}})();
+return{cur,stage,again,gate,hold,target,title,heat,tick,word,panel,pcs,left,got,note:i=>NOTES[i+1],W,g}})();
 
 /* ==== Кирюша видит прогресс: только после того, как сам сказал об этом Софе в игре, и пока она не выключила ==== */
 const SHARE=(()=>{

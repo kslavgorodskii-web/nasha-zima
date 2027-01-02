@@ -614,11 +614,14 @@ function title(){const s=stage(),d=cur();if(!s||!act())return null;const T=(d<td
 function heat(){if(stage()!==1||scene!=='world'||M.id!=='rostov'||MG||CS||dCur||mapOpen||choiceOpen||MORE.on()||busy)return'';const n=near();if(!n||n.d>=NEAR)return'';const d=n.d;return `<span style="color:${d<70?'#ff8a6a':d<120?'#ffb347':d<175?'#ffe07a':'#a8d0ff'}">${d<70?'Горячо!':d<120?'Тепло':d<175?'Теплее…':'Прохладно'}</span>`}
 /* картинка-пазл: собранные кусочки видны, но размыты. Проявится после слова */
 let pzT=0,url=null,ud=-1;const pz=document.createElement('div');pz.id='pz';document.body.append(pz);
-async function photo(d){if(ud===d)return url;ud=d;url=null;try{await PH.ready;if(PH.on&&PH.has(d+1))url=await PH.url(d+1)}catch(e){}return url}
+async function photo(d){if(ud===d)return url;try{await PH.ready;if(PH.on&&PH.has(d+1)){const u=await PH.url(d+1);if(url)URL.revokeObjectURL(url);url=u;ud=d;return u}}catch(e){}/* слово ещё не ввели или нет связи: в следующий раз попробуем снова */return null}
 async function show(last){const d=cur();if(d<0)return;const u=await photo(d),q=g(d).p;pz.innerHTML=`<div class="pt">Фото дня · ${q.length} из 6</div><div class="pg"><div class="pi${u?'':' nt'}"${u?` style="background-image:url(${u})"`:''}>${u?'':'♥ ♥ ♥'}</div>${[0,1,2,3,4,5].map(i=>`<i class="${q.includes(i)?'o':''}${i===last?' n':''}" style="left:${i%3*33.34}%;top:${(i/3|0)*50}%">${q.includes(i)?'':'?'}</i>`).join('')}</div><div class="ps">${q.length<6?'Проявится, когда узнаешь слово дня':'Собрали всё! Осталось проявить'}</div>`;pz.className='on';clearTimeout(pzT);pzT=setTimeout(()=>pz.className='',3400)}
 function got(i,d=cur()){if(d<0||g(d).p.includes(i))return;g(d).p.push(i);st.hearts+=3;save();sfx('reward');for(let k=0;k<10;k++)spawnW('heart');show(i);const n=g(d).p.length;if(n===6)afterQ.push(()=>talk('@* Все шесть кусочков на месте. +3 ♥','@С а почему оно размытое?',dayDone(d)?'Проявится после слова дня':'Проявится после слова дня. А слово — после трёх дел дома'));else MORE.note(`Кусочек ${n} из 6 · +3 ♥`)}
 /* два кусочка из шести Кирюша просто так не отдаёт */
 let ask=0;function dare(e){const d=cur(),k=GAMES[(d*2+(e.i>2?1:0))%GAMES.length],G=MORE.MD[k],n=G.md[0];MORE.start({id:'pc',n:'Кусочек фото',h:2,in:null,s:[{t:'mini',g:k,need:n,txt:`${G.n}: набери ${n}`}],out:['Ладно, держи. Заслужила'],cb:()=>got(e.i,d)},2)}
+/* сказали «Потом», но стоим у кусочка: сыграть можно кнопкой, отходить не надо */
+const RE={lit:1,label:'Сыграть за кусочек',run:()=>{const n=near();if(n&&n.d<45&&MORE.free()&&!MORE.on())dare(n.e)}};
+function again(){if(!ask||stage()!==1||scene!=='world'||M.id!=='rostov'||MORE.on()||afterQ.length)return null;const n=near();return n&&n.d<45&&(n.e.i===1||n.e.i===4)?RE:null}
 function open3(){const d=cur(),q=g(d);if(!q.a){q.a=nowT();save()}}
 let tk=0;function tick(){if(++tk%6)return;
   const s=stage(),e=document.getElementById('dw'),vis=s===3&&!MG&&!CS&&!dCur&&!mapOpen&&!cardOpen&&!choiceOpen&&scene!=='title'&&chl.style.display!=='flex';e.style.display=vis?'block':'none';
@@ -638,7 +641,7 @@ function word(){const d=cur();if(stage()!==3)return;open3();const t=d===DL||d<td
 /* список дня в «Делах» */
 function panel(){const d=cur();if(d<0)return'';const s=stage(),q=g(d),L=[['Кусочки фото',q.p.length>=6,`${q.p.length}/6`],['Три дела дома',dayDone(d),decorDone()?`${3-(dayDone(d)?0:DAYS[d].slice(0,3).filter(k=>!(st.days[d]||{})[k]).length)}/3`:'сначала укрась дом'],['Слово дня',!!q.w,s===3?'':'🔒'],[d===tdy()&&d<DL?'Открытка и глава дня':'Открытка',!!q.w,'🔒']];
   return `<div class="gn">${d<tdy()?'Можно догнать: '+dayDate(d):`День ${d+1} · по порядку`}</div>`+L.map(([n,ok,t],i)=>`<div class="gf ${ok?'ok':''}"><span>${ok?'✓':i+1+'.'} ${n}</span>${ok?'':i===2&&s===3?'<button id="dqW">Ввести</button>':`<em>${t}</em>`}</div>`).join('')}
-return{cur,stage,gate,hold,target,title,heat,tick,word,panel,pcs,left,got,note:i=>NOTES[i+1],W,g}})();
+return{cur,stage,again,gate,hold,target,title,heat,tick,word,panel,pcs,left,got,note:i=>NOTES[i+1],W,g}})();
 
 /* ==== Кирюша видит прогресс: только после того, как сам сказал об этом Софе в игре, и пока она не выключила ==== */
 const SHARE=(()=>{
@@ -1228,7 +1231,7 @@ const PH=(()=>{let key=null,list=null;const un=s=>Uint8Array.from(atob(s),c=>c.c
   const open=async(k,b)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28)));
   const url=async n=>URL.createObjectURL(new Blob([await open(key,await get(n))],{type:'image/jpeg'}));
   const frame=async()=>{if(list.includes('frame'))FRAME.src=await url('frame')};
-  const ready=(async()=>{try{const r=await fetch('p/list.json',{cache:'no-cache'});list=r.ok?await r.json():[];const s=localStorage.getItem('nz_key');if(s&&list.length){const k=await crypto.subtle.importKey('raw',un(s),'AES-GCM',true,['decrypt']);try{await open(k,await get('ok'));key=k;await frame()}catch(e){if(e.name==='OperationError')localStorage.removeItem('nz_key')}}}catch(e){list=list||[]}})();
+  const ready=(async()=>{try{const r=await fetch('p/list.json',{cache:'no-cache'});list=r.ok?await r.json():[];const s=localStorage.getItem('nz_key');if(s&&list.length){const k=await crypto.subtle.importKey('raw',un(s),'AES-GCM',true,['decrypt']);try{await open(k,await get('ok'));key=k;await frame()}catch(e){if(e.name==='OperationError')localStorage.removeItem('nz_key');else key=k}}}catch(e){list=list||[]}})();
   const enter=async w=>{const b=await get('ok'),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(w.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'')),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},base,{name:'AES-GCM',length:256},true,['decrypt']);
     try{await open(k,b)}catch(e){return false}key=k;localStorage.setItem('nz_key',btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw',k)))));frame().catch(()=>{});return true};
   return{ready,url,enter,has:n=>!!list&&list.includes(String(n)),get on(){return!!key}}})();
@@ -1772,7 +1775,7 @@ const trainTo=()=>{const s=curStep();if(s&&s.map&&s.map!=='rostov')return s.map;
 function trainGo(to){if(to==='?')to=trainTo();if(to==='?'){busy=true;afterQ.push(()=>askChoice({q:'Куда едем?',opts:[['В Москву',['Домой, на нашу улицу ♥']],['В Сочи',['К морю!']]],cb:i=>{to=i?'sochi':'moscow'}}),()=>{busy=false;trainGo(to)});return}if(MORE.on()||MORE.timed()){say('Сначала доделаем миссию ♥',2.6);return}busy=true;afterQ.push(()=>playCut(to==='sochi'?'rideSochi':to==='moscow'?'rideMsk':M.id==='moscow'?'rideMskHome':'rideHome'),()=>{travel(to);busy=false})}
 const MSKPL=[['home',{lit:1,mini:'cook',label:'Пожарить сырники'}],['metro',{lit:1,mini:'metro',label:'Прокатиться на метро'}],['snowman',{lit:1,mini:'snow',label:'Поиграть в снежки'}]];
 const KEXACT={lit:1,shop:'kex',label:'Заглянуть в Кекс'};
-function litNear(){if(dCur)return;let bd=1;const go=(x,y,r,a)=>{const d=Math.hypot(x-p.x,(y-p.y)*1.1)/r;if(d<bd){bd=d;nearAct=a}};
+function litNear(){if(dCur)return;{const a=DAYQ.again();if(a){nearAct=a;return}}let bd=1;const go=(x,y,r,a)=>{const d=Math.hypot(x-p.x,(y-p.y)*1.1)/r;if(d<bd){bd=d;nearAct=a}};
   (M.id==='sochi'?[{x:597,y:256}]:M.id==='rostov'&&FUN?FUN.lit:[]).forEach(l=>go(l.x,l.y,52,LITACT));
   const cs0=curStep();if(st.ch>2||cs0&&(cs0.map||'rostov')!==M.id){const q=M.id==='rostov'?M.spots.station:M.spots.arrive;TRAINACT.rostov.label={sochi:'Поезд в Сочи',moscow:'Поезд в Москву','?':'Поезд'}[trainTo()];go(q.x,q.y,M.id==='sochi'?40:46,TRAINACT[M.id])}
   if(M.id==='moscow'&&!busy&&!MORE.on())MSKPL.forEach(q=>{const c=M.spots[q[0]];if(!curStep()||curStep().at!==q[0])go(c.x,c.y,44,q[1])});
@@ -1809,7 +1812,7 @@ bGift.onclick=e=>{e.stopPropagation();openGifts()};
 const PARKS=[['Парк Революции',3230,362,4200,500],['Парк Революции',3230,544,4200,946],['Парк Горького',910,544,1440,946]];let parkIn='';
 const parkT={};function parkTick(){if(M.id!=='rostov')return;const x=p.x/2,y=p.y/2,q=PARKS.find(r=>x>r[1]&&x<r[3]&&y>r[2]&&y<r[4]),n=q?q[0]:'';if(n&&n!==parkIn&&!busy&&!dCur&&!(t-(parkT[n]??-1e3)<120)){parkT[n]=t;chapter(n,2.2)}if(n||!(y>=500&&y<=544&&x>3230))parkIn=n}
 function dayGift(){if(dCur||busy||choiceOpen||cardOpen||!st.intro)return;const d=new Date(nowT()),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(st.dayG===k)return;st.dayG=k;st.hearts+=10;save();sfx('reward');for(let i=0;i<12;i++)spawnW('heart');say('Ты зашла сегодня — держи 10 ♥',5)}
-function funTick(dt){if(holdT>0){holdT-=dt;if(holdT<=0)HOLD=null}if(scene!=='world'||CS||MG)return;dayGift();parkTick();nearAct=null;funInit();litNear();if(M.id!=='rostov'){litT=Math.max(0,litT-dt);return}litT=Math.max(0,litT-dt);bumpCD-=dt;litCD-=dt;
+function funTick(dt){if(holdT>0){holdT-=dt;if(holdT<=0)HOLD=null}if(scene!=='world'||CS||MG)return;/* слово дня ввели на улице — открытка открывается прямо тут, а не только дома */if(pendingCard!==null&&MORE.free()&&!MORE.on()&&!afterQ.length&&chl.style.display!=='flex'){openCard(pendingCard);pendingCard=null}if(cardOpen){nearAct=null;return}dayGift();parkTick();nearAct=null;funInit();litNear();if(M.id!=='rostov'){litT=Math.max(0,litT-dt);return}litT=Math.max(0,litT-dt);bumpCD-=dt;litCD-=dt;
   FUN.cats.forEach(c=>{if(st.cats.includes(c.id))return;if(Math.hypot(c.x-p.x,c.y-p.y)<22){st.cats.push(c.id);st.hearts+=3;save();sfx('ok');for(let k=0;k<6;k++)spawnW('heart');
     const n=st.cats.length;if(n===1||n===10)talk('@С мяяяу ♥');say(n<10?`Мяу! Ещё одна кися (${n}/10). Но главная кися — ты ♥`:'Все 10 кись найдены! Но самая любимая кися — всё равно ты ♥',3.5);if(n===10){st.hearts+=20;save()}}});
   FUN.dogs.forEach(d=>{d.x+=d.dir*22*dt;if(Math.abs(d.x-d.x0)>90)d.dir*=-1;d.bark=Math.max(0,d.bark-dt);
@@ -2356,12 +2359,12 @@ function tasksUI(){if(scene==='title'||MG||mapOpen||CS){tasksEl.style.display='n
   h+=`<div class="ht">♥ ${st.hearts||0} · кисы ${(st.cats||[]).length}/10 · наше ${(st.our||[]).length}/${OUR.length}${litT>0?' · бежим '+Math.ceil(litT):''}</div>`;if(h!==tasksHtml){tasksHtml=h;tasksEl.innerHTML=h}tasksEl.style.display='block'}
 /* фото на открытке: если слово ещё не вводили — под текстом маленький замочек */
 let cardN=0;const cardIm=cardEl.querySelector('.cp'),cardL=cardEl.querySelector('.cl'),cardW=cardL.querySelector('input'),cardB=cardL.querySelector('button'),cardM=cardL.querySelector('small');
-function cardPhoto(n){cardN=n;const cb=cardEl.querySelector('.cb');cb.classList.remove('ph');cardL.style.display='none';if(cardIm.src.startsWith('blob:'))URL.revokeObjectURL(cardIm.src);cardIm.removeAttribute('src');
-  PH.ready.then(async()=>{if(cardN!==n||!PH.has(n))return;if(!PH.on){cardM.textContent='Тут спрятано фото. Секретное слово спроси у Кирюши ♥';cardL.style.display='flex';return}try{const u=await PH.url(n);if(cardN!==n)return;cardIm.onload=()=>{cb.classList.toggle('port',cardIm.naturalHeight>cardIm.naturalWidth);cb.classList.add('ph')};cardIm.src=u}catch(e){}})}
+function cardPhoto(n){cardN=n;const cb=cardEl.querySelector('.cb');cb.classList.remove('ph');cardL.style.display='none';cardEl.querySelector('.cn').onclick=null;if(cardIm.src.startsWith('blob:'))URL.revokeObjectURL(cardIm.src);cardIm.removeAttribute('src');
+  PH.ready.then(async()=>{if(cardN!==n||!PH.has(n))return;if(!PH.on){cardM.textContent='Тут спрятано фото. Секретное слово спроси у Кирюши ♥';cardL.style.display='flex';return}try{let u;for(let q=0;;q++)try{u=await PH.url(n);break}catch(e){if(q>2||cardN!==n)throw e;await new Promise(r=>setTimeout(r,900))}if(cardN!==n){URL.revokeObjectURL(u);return}cardIm.onload=()=>{cb.classList.toggle('port',cardIm.naturalHeight>cardIm.naturalWidth);cb.classList.add('ph')};cardIm.src=u}catch(e){if(cardN!==n)return;const q=cardEl.querySelector('.cn');q.textContent='Фото не загрузилось. Нажми сюда, попробуем ещё раз';q.style.display='block';q.onclick=()=>{q.onclick=null;q.style.display='none';cardPhoto(n)}}})}
 async function cardTry(){if(!cardW.value.trim()||cardB.disabled)return;cardB.disabled=true;cardM.textContent='Секунду…';let ok=false,net=false;try{ok=await PH.enter(cardW.value)}catch(e){net=true}cardB.disabled=false;if(ok){cardW.value='';cardW.blur();cardPhoto(cardN)}else cardM.textContent=net?'Нет интернета. Попробуй чуть позже':'Не то слово. Попробуй ещё раз ♥'}
 cardB.onclick=e=>{e.stopPropagation();cardTry()};['keydown','keyup','keypress'].forEach(k=>cardW.addEventListener(k,e=>{e.stopPropagation();if(k==='keydown'&&e.key==='Enter')cardTry()}));
 function openCard(i){cardOpen=true;cardPhoto(i+1);cardEl.querySelector('.ct').textContent=`Открытка ${i+1}`+(i<dayNow()-1?` · ${dayDate(i)}`:'');cardEl.querySelector('.cx').textContent=DAYS[i][3];{const n=cardEl.querySelector('.cn'),q=DAYQ.note(i);n.style.display='none';PH.ready.then(()=>{if(q&&!PH.has(i+1)&&cardN===i+1){n.textContent=q;n.style.display='block'}})}cardEl.style.display='flex';
-  for(let k=0;k<12;k++)spawn('heart',p.x,p.y-30)}
+  for(let k=0;k<12;k++)scene==='world'?spawnW('heart'):spawn('heart',p.x,p.y-30)}
 document.getElementById('cardok').onclick=e=>{e.stopPropagation();cardOpen=false;cardEl.style.display='none';delete st.card;ckpt('Открытка сохранена');
   const d=curDay();if(DAYQ.cur()>=0&&curStep())say('Глава дня открыта!',4);else if(d>=0)say(`Новые дела: день ${d+1}`,3)}
 const doneN=()=>ACTS.filter(a=>st.done[a.id]).length;
@@ -2374,7 +2377,7 @@ function setMusic(on){musicOn=on;if(!on)return;try{actx=actx||new(window.AudioCo
     [[f,0.07,'triangle',0.9],[i%6===0?f/4:0,0.05,'sine',1.6]].forEach(([fr,vol,tp,dur])=>{if(!fr)return;const o=actx.createOscillator(),g=actx.createGain();o.type=tp;o.frequency.value=fr;
       g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(sndOut());o.start(t0);o.stop(t0+dur+0.05)});
     i++;setTimeout(tick,320)};tick()}
-function doAct(a){if(a.mini){if(!busy)startMini(a.mini);return}if(a.mis){MORE.start(a.mis);return}if(a.train){if(!busy)trainGo(a.train);return}if(a.our){openOur(a.our);return}if(a.lit){openShop(a.shop||'lit');return}
+function doAct(a){if(a.run){a.run();return}if(a.mini){if(!busy)startMini(a.mini);return}if(a.mis){MORE.start(a.mis);return}if(a.train){if(!busy)trainGo(a.train);return}if(a.our){openOur(a.our);return}if(a.lit){openShop(a.shop||'lit');return}
   if(a.id==='paint'){openPaint(a);return}
   if(a.need&&!st.done[a.need]){talk(a.needLine);return}
   const first=!st.done[a.id];
@@ -2625,7 +2628,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const o=do
 </script>
 <script>
 /* вернулись в игру, а на сайте новая версия — сохраняемся и перезапускаемся, один раз на версию и не посреди сцены */
-{const VER='edf17bbf0a';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
+{const VER='1923f46933';let ask=0;const fresh=async()=>{if(document.hidden||Date.now()-ask<20000)return;ask=Date.now();try{const r=await fetch('version.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===VER||sessionStorage.nz_ver===v)return;if(scene!=='title'&&(MORE.on()||MG||CS||dCur||busy||choiceOpen||cardOpen||pose||CAFE))return;sessionStorage.nz_ver=v;posSave();location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);setInterval(()=>{if(scene==='title')fresh()},60000)}/* посреди прогулки сама не перезапускается */
 </script>
 </body>
